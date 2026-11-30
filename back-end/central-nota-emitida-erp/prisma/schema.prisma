@@ -1,0 +1,75 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum StatusConsumoApi {
+  PENDENTE
+  CONSUMIDA
+  ERRO
+}
+
+model ErpIntegrado {
+  id                 String              @id @default(uuid())
+  codigo             String              @unique @db.VarChar(40) // ex: "ERP_PLANNER", "ERP_SUMMER"
+  nome               String              @db.VarChar(100)
+  cnpjPadrao         String              @db.VarChar(14)
+  razaoSocialPadrao  String              @db.VarChar(150)
+  iePadrao           String              @default("ISENTO") @db.VarChar(20)
+  ufPadrao           String              @default("SP") @db.VarChar(2)
+  seriePadrao        String              @default("1") @db.VarChar(3)
+  ultimoNumeroNota   Int                 @default(0)
+  intervaloSegundos  Int                 @default(1200) // 1200s = 20 min (pode reduzir para 10s nos testes)
+  ativo              Boolean             @default(true)
+  tiposNota          ErpTipoNotaConfig[]
+  notasEmitidas      NotaFiscalEmitida[]
+  createdAt          DateTime            @default(now())
+
+  @@map("erps_integrados")
+}
+
+model ErpTipoNotaConfig {
+  id                String              @id @default(uuid())
+  erpId             String
+  erp               ErpIntegrado        @relation(fields: [erpId], references: [id], onDelete: Cascade)
+  codigoTipo        String              @db.VarChar(60) // ex: "VENDA_ESTADUAL", "DEVOLUCAO_MERCADORIA"
+  naturezaOperacao  String              @db.VarChar(120)
+  cfop              String              @db.VarChar(4)
+  finalidadeNfe     String              @default("1") @db.VarChar(1) // 1=Normal, 4=Devolução
+  exigeReferencia   Boolean             @default(false) // true para devoluções
+  ativo             Boolean             @default(true)
+  notasEmitidas     NotaFiscalEmitida[]
+
+  @@unique([erpId, codigoTipo])
+  @@map("erp_tipos_nota_config")
+}
+
+model NotaFiscalEmitida {
+  id                  String            @id @default(uuid())
+  chaveAcesso         String            @unique @db.VarChar(44)
+  numeroNota          Int
+  serie               String            @default("1") @db.VarChar(3)
+  erpId               String
+  erp                 ErpIntegrado      @relation(fields: [erpId], references: [id])
+  tipoNotaConfigId    String
+  tipoNotaConfig      ErpTipoNotaConfig @relation(fields: [tipoNotaConfigId], references: [id])
+  cnpjEmitente        String            @db.VarChar(14)
+  nomeEmitente        String            @db.VarChar(150)
+  cnpjDestinatario    String            @db.VarChar(14)
+  nomeDestinatario    String            @db.VarChar(150)
+  valorTotal          Decimal           @db.Decimal(12, 2)
+  chaveReferenciada   String?           @db.VarChar(44)
+  xmlConteudo         String            @db.Text
+  statusConsumo       StatusConsumoApi  @default(PENDENTE)
+  consumidaEm         DateTime?
+  dataEmissao         DateTime          @default(now())
+  createdAt           DateTime          @default(now())
+
+  @@index([erpId, dataEmissao])
+  @@index([statusConsumo])
+  @@map("notas_fiscais_emitidas")
+}

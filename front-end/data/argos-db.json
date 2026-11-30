@@ -1,0 +1,1972 @@
+{
+  "adminClaimed": false,
+  "users": [
+    {
+      "id": "usr-a04e2bd8b292",
+      "name": "rafael",
+      "email": "teste@teste.com",
+      "department": "Logistico",
+      "role": "colaborador",
+      "salt": "0d83478a22e4b4e97426130ca3b2f608",
+      "passwordHash": "1bc6e2cdddacd75cd768042ebe0b5859dd926a2dd4340c8ec7125c043f3c6f2a9da1c7db4e602d9729cf9826f6420fbf46190419f6ac17a2290dd5f82e26ec49",
+      "createdAt": "2026-11-29T22:49:21.973Z"
+    }
+  ],
+  "tickets": [
+    {
+      "id": "tkt-466046e99cc4",
+      "code": "ARG-2026-424",
+      "productName": "Tomate selecionado + Maca nacional",
+      "cargoCategory": "organicos",
+      "origin": "Atibaia (SP)",
+      "destination": "REDE SUPERMERCADOS VALE VERDE LTDA - SP",
+      "driverName": "Tatiane Gomes Lima",
+      "vehiclePlate": "VRD-1D55",
+      "dockId": "DOCA-03",
+      "weightKg": 315,
+      "targetTempC": 2,
+      "currentTempC": 2.1,
+      "status": "entregue",
+      "priority": "normal",
+      "departureTime": "21:05",
+      "estimatedArrival": "00:05",
+      "routeProgress": 1,
+      "notes": "Composto automaticamente pelas NF-e após encoste na Portaria (PRT-2026-120).",
+      "transportNoteNumbers": [
+        104,
+        107
+      ],
+      "createdById": "motor-triagem",
+      "createdByName": "Motor de Triagem",
+      "createdAt": "2026-11-30T00:05:31.051Z",
+      "updatedAt": "2026-11-30T00:06:35.703Z"
+    },
+    {
+      "id": "tkt-4ab53d5af7c3",
+      "code": "ARG-2026-423",
+      "productName": "Pepino fresco + Maca nacional + Tomate selecionado",
+      "cargoCategory": "organicos",
+      "origin": "Atibaia (SP)",
+      "destination": "MERCADO MUNICIPAL SAO PAULO LTDA - MG",
+      "driverName": "Aline Ferreira Santos",
+      "vehiclePlate": "HGR-5A20",
+      "dockId": "DOCA-04",
+      "weightKg": 258,
+      "targetTempC": 2,
+      "currentTempC": 2.1,
+      "status": "entregue",
+      "priority": "normal",
+      "departureTime": "21:05",
+      "estimatedArrival": "00:05",
+      "routeProgress": 1,
+      "notes": "Composto automaticamente pelas NF-e após encoste na Portaria (PRT-2026-118).",
+      "transportNoteNumbers": [
+        106,
+        105,
+        108
+      ],
+      "createdById": "motor-triagem",
+      "createdByName": "Motor de Triagem",
+      "createdAt": "2026-11-30T00:05:24.563Z",
+      "updatedAt": "2026-11-30T00:14:14.454Z"
+    },
+    {
+      "id": "tkt-ae8cb93e8fe8",
+      "code": "ARG-2026-422",
+      "productName": "Pepino fresco + Cenoura fresca + Maca nacional + Tomate selecionado",
+      "cargoCategory": "folhosas",
+      "origin": "Cerca Eletrônica Hub Argos",
+      "destination": "ATACADAO CENTRAL HORTIFRUTI S/A - MG + REDE SUPERMERCADOS VALE VERDE LTDA - MG + ATACADAO CENTRAL HORTIFRUTI S/A - SP + MERCADO MUNICIPAL SAO PAULO LTDA - SP",
+      "driverName": "Marcos Vinícius Prado",
+      "vehiclePlate": "ARG-9C41",
+      "dockId": "DOCA-01",
+      "weightKg": 733,
+      "targetTempC": 3,
+      "currentTempC": 3.1,
+      "status": "entregue",
+      "priority": "normal",
+      "departureTime": "21:05",
+      "estimatedArrival": "00:05",
+      "routeProgress": 1,
+      "notes": "Composto automaticamente pelas NF-e após encoste na Portaria (PRT-2026-117).",
+      "transportNoteNumbers": [
+        106,
+        105,
+        107,
+        109,
+        108
+      ],
+      "createdById": "motor-triagem",
+      "createdByName": "Motor de Triagem",
+      "createdAt": "2026-11-30T00:05:10.186Z",
+      "updatedAt": "2026-11-30T00:14:16.138Z"
+    }
+  ],
+  "nextTicketSeq": 425,
+  "gateEntries": [
+    {
+      "id": "gate-788a5d6ebdb2",
+      "protocol": "PRT-2026-123",
+      "vehiclePlate": "FRT-6B83",
+      "fleetType": "terceirizada",
+      "vehicleCombination": "cavalo_carreta",
+      "trailerPlate": "RBG-7D44",
+      "cameraId": "CAM-LPR-01",
+      "cameraConfidence": 98.5,
+      "driverName": "Diego Rocha Nogueira",
+      "driverPhone": "(19) 99105-7732",
+      "carrierName": "AgroRota Refrigerada",
+      "driverDocument": "CNH 05129384712",
+      "productName": "Pepino fresco + Cenoura fresca",
+      "cargoCategory": "folhosas",
+      "origin": "ATACADAO CENTRAL HORTIFRUTI S/A - MG",
+      "destination": "ATACADAO CENTRAL HORTIFRUTI S/A - MG",
+      "estimatedWeightKg": 147,
+      "targetTempC": 3,
+      "priority": "normal",
+      "status": "liberado",
+      "assignedDockId": "DOCA-01",
+      "linkedTicketId": null,
+      "triageNoteIds": [
+        "295d1137-f7ed-4781-9fb5-d2d97d967320"
+      ],
+      "arrivedAt": "2026-11-30T00:14:40.033Z",
+      "registeredAt": "2026-11-30T00:26:41.883Z",
+      "calledAt": "2026-11-30T00:26:43.634Z",
+      "dockedAt": "2026-11-30T00:27:26.808Z",
+      "riskAssessment": {
+        "status": "aprovado",
+        "releaseCode": "GR-LIB-2026-518",
+        "score": 100,
+        "checklist": {
+          "cavaloOk": true,
+          "carretaOk": true,
+          "condutorOk": true,
+          "rntrcValid": true,
+          "rastreadorAtivo": true
+        },
+        "reason": "Análise GR aprovada para Cavalo, Carreta e Condutor.",
+        "analystName": "rafael",
+        "decidedAt": "2026-11-30T00:14:42.555Z",
+        "smsDispatchedAt": "2026-11-30T00:14:42.555Z"
+      },
+      "whatsappLogs": [
+        {
+          "id": "wa-2bbfdd82",
+          "direction": "enviada",
+          "text": "Portaria ARGOS: Veículo Terceiro FRT-6B83 + Carreta RBG-7D44 (PRT-2026-123) enviado para Análise de Risco (Raia 5 - GR). SMS e WhatsApp serão disparados após liberação.",
+          "timestamp": "2026-11-30T00:14:40.033Z"
+        },
+        {
+          "id": "wa-003d43e9",
+          "direction": "enviada",
+          "text": "ARGOS GR & Portaria [SMS + WhatsApp]: Olá, Diego Rocha Nogueira! Liberação de Risco GR-LIB-2026-518 APROVADA para FRT-6B83 + Carreta RBG-7D44 (PRT-2026-123). Acesse o link do sistema para finalizar o cadastro de carga e receber o direcionamento de doca.",
+          "timestamp": "2026-11-30T00:14:42.555Z"
+        },
+        {
+          "id": "wa-389d355e",
+          "direction": "recebida",
+          "text": "Cadastro concluído: Pepino fresco + Cenoura fresca · 147 kg · Baú 3.0°C · Doc CNH 05129384712.",
+          "timestamp": "2026-11-30T00:26:41.883Z"
+        },
+        {
+          "id": "wa-85ba5df9",
+          "direction": "enviada",
+          "text": "ARGOS Portaria: Cadastro confirmado (PRT-2026-123). Nota(s) fiscal(is) da Triagem: NF 109 (série 1). Você entrou na fila do pátio — assim que uma doca vagar, enviaremos o número da doca por aqui.",
+          "timestamp": "2026-11-30T00:26:41.883Z"
+        },
+        {
+          "id": "wa-8569a524",
+          "direction": "enviada",
+          "text": "ARGOS Portaria: Diego Rocha Nogueira, a DOCA-01 acaba de vagar! Avance com o veículo FRT-6B83 pela balança rodoviária e encoste na DOCA-01 (PRT-2026-123).",
+          "timestamp": "2026-11-30T00:26:43.634Z"
+        },
+        {
+          "id": "wa-f19499ad",
+          "direction": "enviada",
+          "text": "ARGOS Portaria: Encoste confirmado na DOCA-01. A viagem será aberta quando houver nota da Triagem com placa e itens correspondentes.",
+          "timestamp": "2026-11-30T00:27:26.808Z"
+        }
+      ]
+    },
+    {
+      "id": "gate-5680c9b610bc",
+      "protocol": "PRT-2026-122",
+      "vehiclePlate": "FRT-6B83",
+      "fleetType": "terceirizada",
+      "vehicleCombination": "cavalo_carreta",
+      "trailerPlate": "RBG-7D44",
+      "cameraId": "CAM-LPR-01",
+      "cameraConfidence": 98.4,
+      "driverName": "Diego Rocha Nogueira",
+      "driverPhone": "(19) 99105-7732",
+      "carrierName": "AgroRota Refrigerada",
+      "driverDocument": "CNH 05129384712",
+      "productName": "",
+      "cargoCategory": "folhosas",
+      "origin": "",
+      "destination": "Hub Argos Holambra (SP)",
+      "estimatedWeightKg": 0,
+      "targetTempC": 3,
+      "priority": "normal",
+      "status": "aguardando_whatsapp",
+      "assignedDockId": null,
+      "linkedTicketId": null,
+      "triageNoteIds": [],
+      "arrivedAt": "2026-11-30T00:13:36.559Z",
+      "registeredAt": null,
+      "calledAt": null,
+      "dockedAt": null,
+      "riskAssessment": {
+        "status": "aprovado",
+        "releaseCode": "GR-LIB-2026-517",
+        "score": 100,
+        "checklist": {
+          "cavaloOk": true,
+          "carretaOk": true,
+          "condutorOk": true,
+          "rntrcValid": true,
+          "rastreadorAtivo": true
+        },
+        "reason": "Análise GR aprovada para Cavalo, Carreta e Condutor.",
+        "analystName": "rafael",
+        "decidedAt": "2026-11-30T00:13:40.419Z",
+        "smsDispatchedAt": "2026-11-30T00:13:40.419Z"
+      },
+      "whatsappLogs": [
+        {
+          "id": "wa-3e15bfea",
+          "direction": "enviada",
+          "text": "Portaria ARGOS: Veículo Terceiro FRT-6B83 + Carreta RBG-7D44 (PRT-2026-122) enviado para Análise de Risco (Raia 5 - GR). SMS e WhatsApp serão disparados após liberação.",
+          "timestamp": "2026-11-30T00:13:36.559Z"
+        },
+        {
+          "id": "wa-baa9979c",
+          "direction": "enviada",
+          "text": "ARGOS GR & Portaria [SMS + WhatsApp]: Olá, Diego Rocha Nogueira! Liberação de Risco GR-LIB-2026-517 APROVADA para FRT-6B83 + Carreta RBG-7D44 (PRT-2026-122). Acesse o link do sistema para finalizar o cadastro de carga e receber o direcionamento de doca.",
+          "timestamp": "2026-11-30T00:13:40.419Z"
+        }
+      ]
+    },
+    {
+      "id": "gate-6c8313ed286f",
+      "protocol": "PRT-2026-121",
+      "vehiclePlate": "FRT-6B83",
+      "fleetType": "terceirizada",
+      "vehicleCombination": "cavalo_carreta",
+      "trailerPlate": "RBG-7D44",
+      "cameraId": "CAM-LPR-01",
+      "cameraConfidence": 98.3,
+      "driverName": "Diego Rocha Nogueira",
+      "driverPhone": "(19) 99105-7732",
+      "carrierName": "AgroRota Refrigerada",
+      "driverDocument": "CNH 05129384712",
+      "productName": "Alface Hidropônica Crespa",
+      "cargoCategory": "folhosas",
+      "origin": "Holambra (SP)",
+      "destination": "Hub Argos Holambra (SP)",
+      "estimatedWeightKg": 4600,
+      "targetTempC": 2.5,
+      "priority": "normal",
+      "status": "liberado",
+      "assignedDockId": "DOCA-05",
+      "linkedTicketId": null,
+      "triageNoteIds": [],
+      "arrivedAt": "2026-11-30T00:03:44.039Z",
+      "registeredAt": "2026-11-30T00:04:59.445Z",
+      "calledAt": "2026-11-30T00:05:00.783Z",
+      "dockedAt": "2026-11-30T00:05:02.234Z",
+      "riskAssessment": {
+        "status": "aprovado",
+        "releaseCode": "GR-LIB-2026-516",
+        "score": 100,
+        "checklist": {
+          "cavaloOk": true,
+          "carretaOk": true,
+          "condutorOk": true,
+          "rntrcValid": true,
+          "rastreadorAtivo": true
+        },
+        "reason": "Análise GR aprovada para Cavalo, Carreta e Condutor.",
+        "analystName": "rafael",
+        "decidedAt": "2026-11-30T00:03:48.979Z",
+        "smsDispatchedAt": "2026-11-30T00:03:48.979Z"
+      },
+      "whatsappLogs": [
+        {
+          "id": "wa-a044ebf6",
+          "direction": "enviada",
+          "text": "Portaria ARGOS: Veículo Terceiro FRT-6B83 + Carreta RBG-7D44 (PRT-2026-121) enviado para Análise de Risco (Raia 5 - GR). SMS e WhatsApp serão disparados após liberação.",
+          "timestamp": "2026-11-30T00:03:44.039Z"
+        },
+        {
+          "id": "wa-8a3d7f53",
+          "direction": "enviada",
+          "text": "ARGOS GR & Portaria [SMS + WhatsApp]: Olá, Diego Rocha Nogueira! Liberação de Risco GR-LIB-2026-516 APROVADA para FRT-6B83 + Carreta RBG-7D44 (PRT-2026-121). Acesse o link do sistema para finalizar o cadastro de carga e receber o direcionamento de doca.",
+          "timestamp": "2026-11-30T00:03:48.979Z"
+        },
+        {
+          "id": "wa-b283d3e2",
+          "direction": "recebida",
+          "text": "Cadastro concluído: Alface Hidropônica Crespa · 4.600 kg · Baú 2.5°C · Doc CNH 05129384712.",
+          "timestamp": "2026-11-30T00:04:59.445Z"
+        },
+        {
+          "id": "wa-722d7b2c",
+          "direction": "enviada",
+          "text": "ARGOS Portaria: Cadastro confirmado (PRT-2026-121). Você entrou na fila do pátio — assim que uma doca vagar, enviaremos o número da doca por aqui.",
+          "timestamp": "2026-11-30T00:04:59.445Z"
+        },
+        {
+          "id": "wa-7ed0b26b",
+          "direction": "enviada",
+          "text": "ARGOS Portaria: Diego Rocha Nogueira, a DOCA-05 acaba de vagar! Avance com o veículo FRT-6B83 pela balança rodoviária e encoste na DOCA-05 (PRT-2026-121).",
+          "timestamp": "2026-11-30T00:05:00.783Z"
+        },
+        {
+          "id": "wa-968c45e7",
+          "direction": "enviada",
+          "text": "ARGOS Portaria: Encoste confirmado na DOCA-05. A viagem será aberta quando houver nota da Triagem com placa e itens correspondentes.",
+          "timestamp": "2026-11-30T00:05:02.234Z"
+        }
+      ]
+    },
+    {
+      "id": "gate-b141088eee47",
+      "protocol": "PRT-2026-120",
+      "vehiclePlate": "VRD-1D55",
+      "fleetType": "terceirizada",
+      "vehicleCombination": "simples",
+      "trailerPlate": null,
+      "cameraId": "CAM-LPR-01",
+      "cameraConfidence": 98.2,
+      "driverName": "Tatiane Gomes Lima",
+      "driverPhone": "(21) 99631-8049",
+      "carrierName": "SulSudeste HortiTrans",
+      "driverDocument": "CNH 06381920451",
+      "productName": "Morango Orgânico de Atibaia",
+      "cargoCategory": "organicos",
+      "origin": "Atibaia (SP)",
+      "destination": "Hub Argos Holambra (SP)",
+      "estimatedWeightKg": 5800,
+      "targetTempC": 2,
+      "priority": "normal",
+      "status": "liberado",
+      "assignedDockId": "DOCA-03",
+      "linkedTicketId": "tkt-466046e99cc4",
+      "triageNoteIds": [],
+      "arrivedAt": "2026-11-29T23:55:25.417Z",
+      "registeredAt": "2026-11-29T23:55:48.234Z",
+      "calledAt": "2026-11-29T23:55:53.299Z",
+      "dockedAt": "2026-11-29T23:56:02.738Z",
+      "riskAssessment": {
+        "status": "aprovado",
+        "releaseCode": "GR-LIB-2026-513",
+        "score": 100,
+        "checklist": {
+          "cavaloOk": true,
+          "carretaOk": true,
+          "condutorOk": true,
+          "rntrcValid": true,
+          "rastreadorAtivo": true
+        },
+        "reason": "Análise GR aprovada para Cavalo, Carreta e Condutor.",
+        "analystName": "rafael",
+        "decidedAt": "2026-11-29T23:55:29.307Z",
+        "smsDispatchedAt": "2026-11-29T23:55:29.307Z"
+      },
+      "whatsappLogs": [
+        {
+          "id": "wa-d3cc405a",
+          "direction": "enviada",
+          "text": "Portaria ARGOS: Veículo Terceiro VRD-1D55 (PRT-2026-120) enviado para Análise de Risco (Raia 5 - GR). SMS e WhatsApp serão disparados após liberação.",
+          "timestamp": "2026-11-29T23:55:25.417Z"
+        },
+        {
+          "id": "wa-220f5b3e",
+          "direction": "enviada",
+          "text": "ARGOS GR & Portaria [SMS + WhatsApp]: Olá, Tatiane Gomes Lima! Liberação de Risco GR-LIB-2026-513 APROVADA para VRD-1D55 (PRT-2026-120). Acesse o link do sistema para finalizar o cadastro de carga e receber o direcionamento de doca.",
+          "timestamp": "2026-11-29T23:55:29.307Z"
+        },
+        {
+          "id": "wa-3a6c808c",
+          "direction": "recebida",
+          "text": "Cadastro concluído: Morango Orgânico de Atibaia · 5.800 kg · Baú 2.0°C · Doc CNH 06381920451.",
+          "timestamp": "2026-11-29T23:55:48.234Z"
+        },
+        {
+          "id": "wa-c65bd855",
+          "direction": "enviada",
+          "text": "ARGOS Portaria: Cadastro confirmado (PRT-2026-120). Você entrou na fila do pátio — assim que uma doca vagar, enviaremos o número da doca por aqui.",
+          "timestamp": "2026-11-29T23:55:48.234Z"
+        },
+        {
+          "id": "wa-1ff94b43",
+          "direction": "enviada",
+          "text": "ARGOS Portaria: Tatiane Gomes Lima, a DOCA-03 acaba de vagar! Avance com o veículo VRD-1D55 pela balança rodoviária e encoste na DOCA-03 (PRT-2026-120).",
+          "timestamp": "2026-11-29T23:55:53.299Z"
+        },
+        {
+          "id": "wa-a92db616",
+          "direction": "enviada",
+          "text": "ARGOS Portaria: Encoste confirmado na DOCA-03. A viagem será aberta quando houver nota da Triagem com placa e itens correspondentes.",
+          "timestamp": "2026-11-29T23:56:02.738Z"
+        }
+      ]
+    },
+    {
+      "id": "gate-1a6be3c77593",
+      "protocol": "PRT-2026-119",
+      "vehiclePlate": "FRT-6B83",
+      "fleetType": "terceirizada",
+      "vehicleCombination": "cavalo_carreta",
+      "trailerPlate": "RBG-7D44",
+      "cameraId": "CAM-LPR-01",
+      "cameraConfidence": 99.6,
+      "driverName": "Diego Rocha Nogueira",
+      "driverPhone": "(19) 99105-7732",
+      "carrierName": "AgroRota Refrigerada",
+      "driverDocument": "CNH 05129384712",
+      "productName": "Alface Hidropônica Crespa",
+      "cargoCategory": "folhosas",
+      "origin": "Holambra (SP)",
+      "destination": "Hub Argos Holambra (SP)",
+      "estimatedWeightKg": 4600,
+      "targetTempC": 2.5,
+      "priority": "normal",
+      "status": "liberado",
+      "assignedDockId": "DOCA-02",
+      "linkedTicketId": null,
+      "triageNoteIds": [],
+      "arrivedAt": "2026-11-29T23:55:23.793Z",
+      "registeredAt": "2026-11-29T23:55:51.317Z",
+      "calledAt": "2026-11-29T23:55:51.929Z",
+      "dockedAt": "2026-11-29T23:56:03.661Z",
+      "riskAssessment": {
+        "status": "aprovado",
+        "releaseCode": "GR-LIB-2026-514",
+        "score": 100,
+        "checklist": {
+          "cavaloOk": true,
+          "carretaOk": true,
+          "condutorOk": true,
+          "rntrcValid": true,
+          "rastreadorAtivo": true
+        },
+        "reason": "Análise GR aprovada para Cavalo, Carreta e Condutor.",
+        "analystName": "rafael",
+        "decidedAt": "2026-11-29T23:55:30.337Z",
+        "smsDispatchedAt": "2026-11-29T23:55:30.337Z"
+      },
+      "whatsappLogs": [
+        {
+          "id": "wa-03bf55f4",
+          "direction": "enviada",
+          "text": "Portaria ARGOS: Veículo Terceiro FRT-6B83 + Carreta RBG-7D44 (PRT-2026-119) enviado para Análise de Risco (Raia 5 - GR). SMS e WhatsApp serão disparados após liberação.",
+          "timestamp": "2026-11-29T23:55:23.793Z"
+        },
+        {
+          "id": "wa-18568999",
+          "direction": "enviada",
+          "text": "ARGOS GR & Portaria [SMS + WhatsApp]: Olá, Diego Rocha Nogueira! Liberação de Risco GR-LIB-2026-514 APROVADA para FRT-6B83 + Carreta RBG-7D44 (PRT-2026-119). Acesse o link do sistema para finalizar o cadastro de carga e receber o direcionamento de doca.",
+          "timestamp": "2026-11-29T23:55:30.337Z"
+        },
+        {
+          "id": "wa-d84d95a2",
+          "direction": "recebida",
+          "text": "Cadastro concluído: Alface Hidropônica Crespa · 4.600 kg · Baú 2.5°C · Doc CNH 05129384712.",
+          "timestamp": "2026-11-29T23:55:51.317Z"
+        },
+        {
+          "id": "wa-e5a5b04b",
+          "direction": "enviada",
+          "text": "ARGOS Portaria: Cadastro confirmado (PRT-2026-119). Você entrou na fila do pátio — assim que uma doca vagar, enviaremos o número da doca por aqui.",
+          "timestamp": "2026-11-29T23:55:51.317Z"
+        },
+        {
+          "id": "wa-244f9abc",
+          "direction": "enviada",
+          "text": "ARGOS Portaria: Diego Rocha Nogueira, a DOCA-02 acaba de vagar! Avance com o veículo FRT-6B83 pela balança rodoviária e encoste na DOCA-02 (PRT-2026-119).",
+          "timestamp": "2026-11-29T23:55:51.929Z"
+        },
+        {
+          "id": "wa-07583f58",
+          "direction": "enviada",
+          "text": "ARGOS Portaria: Encoste confirmado na DOCA-02. A viagem será aberta quando houver nota da Triagem com placa e itens correspondentes.",
+          "timestamp": "2026-11-29T23:56:03.661Z"
+        }
+      ]
+    },
+    {
+      "id": "gate-9ad2de8b4f6a",
+      "protocol": "PRT-2026-118",
+      "vehiclePlate": "HGR-5A20",
+      "fleetType": "terceirizada",
+      "vehicleCombination": "cavalo_carreta",
+      "trailerPlate": "CRT-4J18",
+      "cameraId": "CAM-LPR-01",
+      "cameraConfidence": 99.5,
+      "driverName": "Aline Ferreira Santos",
+      "driverPhone": "(11) 98744-2901",
+      "carrierName": "VerdeExpresso Logística",
+      "driverDocument": "CNH 07294815504",
+      "productName": "Morango Orgânico de Atibaia",
+      "cargoCategory": "organicos",
+      "origin": "Atibaia (SP)",
+      "destination": "Hub Argos Holambra (SP)",
+      "estimatedWeightKg": 5800,
+      "targetTempC": 2,
+      "priority": "normal",
+      "status": "liberado",
+      "assignedDockId": "DOCA-04",
+      "linkedTicketId": "tkt-4ab53d5af7c3",
+      "triageNoteIds": [],
+      "arrivedAt": "2026-11-29T23:55:21.560Z",
+      "registeredAt": "2026-11-29T23:55:56.313Z",
+      "calledAt": "2026-11-29T23:55:57.195Z",
+      "dockedAt": "2026-11-29T23:56:04.113Z",
+      "riskAssessment": {
+        "status": "aprovado",
+        "releaseCode": "GR-LIB-2026-515",
+        "score": 100,
+        "checklist": {
+          "cavaloOk": true,
+          "carretaOk": true,
+          "condutorOk": true,
+          "rntrcValid": true,
+          "rastreadorAtivo": true
+        },
+        "reason": "Análise GR aprovada para Cavalo, Carreta e Condutor.",
+        "analystName": "rafael",
+        "decidedAt": "2026-11-29T23:55:30.799Z",
+        "smsDispatchedAt": "2026-11-29T23:55:30.799Z"
+      },
+      "whatsappLogs": [
+        {
+          "id": "wa-98803e49",
+          "direction": "enviada",
+          "text": "Portaria ARGOS: Veículo Terceiro HGR-5A20 + Carreta CRT-4J18 (PRT-2026-118) enviado para Análise de Risco (Raia 5 - GR). SMS e WhatsApp serão disparados após liberação.",
+          "timestamp": "2026-11-29T23:55:21.560Z"
+        },
+        {
+          "id": "wa-f3de04df",
+          "direction": "enviada",
+          "text": "ARGOS GR & Portaria [SMS + WhatsApp]: Olá, Aline Ferreira Santos! Liberação de Risco GR-LIB-2026-515 APROVADA para HGR-5A20 + Carreta CRT-4J18 (PRT-2026-118). Acesse o link do sistema para finalizar o cadastro de carga e receber o direcionamento de doca.",
+          "timestamp": "2026-11-29T23:55:30.799Z"
+        },
+        {
+          "id": "wa-ba14baec",
+          "direction": "recebida",
+          "text": "Cadastro concluído: Morango Orgânico de Atibaia · 5.800 kg · Baú 2.0°C · Doc CNH 07294815504.",
+          "timestamp": "2026-11-29T23:55:56.313Z"
+        },
+        {
+          "id": "wa-bff6d34d",
+          "direction": "enviada",
+          "text": "ARGOS Portaria: Cadastro confirmado (PRT-2026-118). Você entrou na fila do pátio — assim que uma doca vagar, enviaremos o número da doca por aqui.",
+          "timestamp": "2026-11-29T23:55:56.313Z"
+        },
+        {
+          "id": "wa-cabc0507",
+          "direction": "enviada",
+          "text": "ARGOS Portaria: Aline Ferreira Santos, a DOCA-04 acaba de vagar! Avance com o veículo HGR-5A20 pela balança rodoviária e encoste na DOCA-04 (PRT-2026-118).",
+          "timestamp": "2026-11-29T23:55:57.195Z"
+        },
+        {
+          "id": "wa-4b8d2e3d",
+          "direction": "enviada",
+          "text": "ARGOS Portaria: Encoste confirmado na DOCA-04. A viagem será aberta quando houver nota da Triagem com placa e itens correspondentes.",
+          "timestamp": "2026-11-29T23:56:04.113Z"
+        }
+      ]
+    },
+    {
+      "id": "gate-e4bb8e7d5f57",
+      "protocol": "PRT-2026-117",
+      "vehiclePlate": "ARG-9C41",
+      "fleetType": "propria",
+      "vehicleCombination": "simples",
+      "trailerPlate": null,
+      "cameraId": "CAM-LPR-01",
+      "cameraConfidence": 99.4,
+      "driverName": "Marcos Vinícius Prado",
+      "driverPhone": "(19) 99812-4410",
+      "carrierName": "Frota Própria Argos Horti",
+      "driverDocument": "CNH 04829173620",
+      "productName": "Operação Frota Própria Argos",
+      "cargoCategory": "folhosas",
+      "origin": "Cerca Eletrônica Hub Argos",
+      "destination": "Hub Argos Holambra (SP)",
+      "estimatedWeightKg": 7500,
+      "targetTempC": 3,
+      "priority": "normal",
+      "status": "liberado",
+      "assignedDockId": "DOCA-01",
+      "linkedTicketId": "tkt-ae8cb93e8fe8",
+      "triageNoteIds": [],
+      "arrivedAt": "2026-11-29T23:55:17.522Z",
+      "registeredAt": "2026-11-29T23:55:17.522Z",
+      "calledAt": "2026-11-29T23:55:18.749Z",
+      "dockedAt": "2026-11-29T23:56:04.635Z",
+      "riskAssessment": {
+        "status": "aprovado",
+        "releaseCode": "FROTA-PROPRIA-AUTO",
+        "score": 100,
+        "checklist": {
+          "cavaloOk": true,
+          "carretaOk": true,
+          "condutorOk": true,
+          "rntrcValid": true,
+          "rastreadorAtivo": true
+        },
+        "reason": "Frota própria da casa — liberação automática via Cerca Eletrônica.",
+        "analystName": "Cerca Eletrônica Argos",
+        "decidedAt": "2026-11-29T23:55:17.522Z",
+        "smsDispatchedAt": null
+      },
+      "whatsappLogs": [
+        {
+          "id": "wa-da818209",
+          "direction": "enviada",
+          "text": "Cerca Eletrônica ARGOS: Frota Própria ARG-9C41 (PRT-2026-117) com entrada automática confirmada direto para alocação de doca.",
+          "timestamp": "2026-11-29T23:55:17.522Z"
+        },
+        {
+          "id": "wa-c5a74db0",
+          "direction": "enviada",
+          "text": "ARGOS Portaria: Marcos Vinícius Prado, a DOCA-01 acaba de vagar! Avance com o veículo ARG-9C41 pela balança rodoviária e encoste na DOCA-01 (PRT-2026-117).",
+          "timestamp": "2026-11-29T23:55:18.749Z"
+        },
+        {
+          "id": "wa-c8d950a7",
+          "direction": "enviada",
+          "text": "ARGOS Portaria: Encoste confirmado na DOCA-01. A viagem será aberta quando houver nota da Triagem com placa e itens correspondentes.",
+          "timestamp": "2026-11-29T23:56:04.635Z"
+        }
+      ]
+    },
+    {
+      "id": "gate-21b5833324f9",
+      "protocol": "PRT-2026-116",
+      "vehiclePlate": "VRD-1D55",
+      "fleetType": "terceirizada",
+      "vehicleCombination": "simples",
+      "trailerPlate": null,
+      "cameraId": "CAM-LPR-01",
+      "cameraConfidence": 99.3,
+      "driverName": "Tatiane Gomes Lima",
+      "driverPhone": "(21) 99631-8049",
+      "carrierName": "SulSudeste HortiTrans",
+      "driverDocument": "CNH 06381920451",
+      "productName": "Alface Hidropônica Crespa",
+      "cargoCategory": "folhosas",
+      "origin": "Holambra (SP)",
+      "destination": "Hub Argos Holambra (SP)",
+      "estimatedWeightKg": 4600,
+      "targetTempC": 2.5,
+      "priority": "normal",
+      "status": "liberado",
+      "assignedDockId": "DOCA-01",
+      "linkedTicketId": "tkt-756627a16a75",
+      "triageNoteIds": [],
+      "arrivedAt": "2026-11-29T23:03:55.295Z",
+      "registeredAt": "2026-11-29T23:04:24.585Z",
+      "calledAt": "2026-11-29T23:04:32.523Z",
+      "dockedAt": "2026-11-29T23:05:21.361Z",
+      "riskAssessment": {
+        "status": "aprovado",
+        "releaseCode": "GR-LIB-2026-510",
+        "score": 100,
+        "checklist": {
+          "cavaloOk": true,
+          "carretaOk": true,
+          "condutorOk": true,
+          "rntrcValid": true,
+          "rastreadorAtivo": true
+        },
+        "reason": "Análise GR aprovada para Cavalo, Carreta e Condutor.",
+        "analystName": "rafael",
+        "decidedAt": "2026-11-29T23:04:02.013Z",
+        "smsDispatchedAt": "2026-11-29T23:04:02.013Z"
+      },
+      "whatsappLogs": [
+        {
+          "id": "wa-fb4b6810",
+          "direction": "enviada",
+          "text": "Portaria ARGOS: Veículo Terceiro VRD-1D55 (PRT-2026-116) enviado para Análise de Risco (Raia 5 - GR). SMS e WhatsApp serão disparados após liberação.",
+          "timestamp": "2026-11-29T23:03:55.295Z"
+        },
+        {
+          "id": "wa-5e196ff6",
+          "direction": "enviada",
+          "text": "ARGOS GR & Portaria [SMS + WhatsApp]: Olá, Tatiane Gomes Lima! Liberação de Risco GR-LIB-2026-510 APROVADA para VRD-1D55 (PRT-2026-116). Acesse o link do sistema para finalizar o cadastro de carga e receber o direcionamento de doca.",
+          "timestamp": "2026-11-29T23:04:02.013Z"
+        },
+        {
+          "id": "wa-fa3144c9",
+          "direction": "recebida",
+          "text": "Cadastro concluído: Alface Hidropônica Crespa · 4.600 kg · Baú 2.5°C · Doc CNH 06381920451.",
+          "timestamp": "2026-11-29T23:04:24.585Z"
+        },
+        {
+          "id": "wa-c04bfa26",
+          "direction": "enviada",
+          "text": "ARGOS Portaria: Cadastro confirmado (PRT-2026-116). Você entrou na fila do pátio — assim que uma doca vagar, enviaremos o número da doca por aqui.",
+          "timestamp": "2026-11-29T23:04:24.585Z"
+        },
+        {
+          "id": "wa-8860a8b8",
+          "direction": "enviada",
+          "text": "ARGOS Portaria: Tatiane Gomes Lima, a DOCA-01 acaba de vagar! Avance com o veículo VRD-1D55 pela balança rodoviária e encoste na DOCA-01 (PRT-2026-116).",
+          "timestamp": "2026-11-29T23:04:32.523Z"
+        },
+        {
+          "id": "wa-f3dd330d",
+          "direction": "enviada",
+          "text": "ARGOS Portaria: Encoste confirmado na DOCA-01. Ticket ARG-2026-418 aberto automaticamente para operação em doca.",
+          "timestamp": "2026-11-29T23:05:21.361Z"
+        }
+      ]
+    },
+    {
+      "id": "gate-d440794ab32c",
+      "protocol": "PRT-2026-115",
+      "vehiclePlate": "FRT-6B83",
+      "fleetType": "terceirizada",
+      "vehicleCombination": "cavalo_carreta",
+      "trailerPlate": "RBG-7D44",
+      "cameraId": "CAM-LPR-01",
+      "cameraConfidence": 99.2,
+      "driverName": "Diego Rocha Nogueira",
+      "driverPhone": "(19) 99105-7732",
+      "carrierName": "AgroRota Refrigerada",
+      "driverDocument": "CNH 05129384712",
+      "productName": "Morango Orgânico de Atibaia",
+      "cargoCategory": "organicos",
+      "origin": "Atibaia (SP)",
+      "destination": "Hub Argos Holambra (SP)",
+      "estimatedWeightKg": 5800,
+      "targetTempC": 2,
+      "priority": "normal",
+      "status": "liberado",
+      "assignedDockId": "DOCA-02",
+      "linkedTicketId": "tkt-bf42a61b0f5e",
+      "triageNoteIds": [],
+      "arrivedAt": "2026-11-29T23:03:53.623Z",
+      "registeredAt": "2026-11-29T23:04:27.529Z",
+      "calledAt": "2026-11-29T23:04:33.024Z",
+      "dockedAt": "2026-11-29T23:05:22.142Z",
+      "riskAssessment": {
+        "status": "aprovado",
+        "releaseCode": "GR-LIB-2026-511",
+        "score": 100,
+        "checklist": {
+          "cavaloOk": true,
+          "carretaOk": true,
+          "condutorOk": true,
+          "rntrcValid": true,
+          "rastreadorAtivo": true
+        },
+        "reason": "Análise GR aprovada para Cavalo, Carreta e Condutor.",
+        "analystName": "rafael",
+        "decidedAt": "2026-11-29T23:04:02.394Z",
+        "smsDispatchedAt": "2026-11-29T23:04:02.394Z"
+      },
+      "whatsappLogs": [
+        {
+          "id": "wa-5d72dd7e",
+          "direction": "enviada",
+          "text": "Portaria ARGOS: Veículo Terceiro FRT-6B83 + Carreta RBG-7D44 (PRT-2026-115) enviado para Análise de Risco (Raia 5 - GR). SMS e WhatsApp serão disparados após liberação.",
+          "timestamp": "2026-11-29T23:03:53.623Z"
+        },
+        {
+          "id": "wa-0aceee22",
+          "direction": "enviada",
+          "text": "ARGOS GR & Portaria [SMS + WhatsApp]: Olá, Diego Rocha Nogueira! Liberação de Risco GR-LIB-2026-511 APROVADA para FRT-6B83 + Carreta RBG-7D44 (PRT-2026-115). Acesse o link do sistema para finalizar o cadastro de carga e receber o direcionamento de doca.",
+          "timestamp": "2026-11-29T23:04:02.394Z"
+        },
+        {
+          "id": "wa-1e9ed238",
+          "direction": "recebida",
+          "text": "Cadastro concluído: Morango Orgânico de Atibaia · 5.800 kg · Baú 2.0°C · Doc CNH 05129384712.",
+          "timestamp": "2026-11-29T23:04:27.529Z"
+        },
+        {
+          "id": "wa-fff68f04",
+          "direction": "enviada",
+          "text": "ARGOS Portaria: Cadastro confirmado (PRT-2026-115). Você entrou na fila do pátio — assim que uma doca vagar, enviaremos o número da doca por aqui.",
+          "timestamp": "2026-11-29T23:04:27.529Z"
+        },
+        {
+          "id": "wa-679f1921",
+          "direction": "enviada",
+          "text": "ARGOS Portaria: Diego Rocha Nogueira, a DOCA-02 acaba de vagar! Avance com o veículo FRT-6B83 pela balança rodoviária e encoste na DOCA-02 (PRT-2026-115).",
+          "timestamp": "2026-11-29T23:04:33.024Z"
+        },
+        {
+          "id": "wa-8aa1bc54",
+          "direction": "enviada",
+          "text": "ARGOS Portaria: Encoste confirmado na DOCA-02. Ticket ARG-2026-419 aberto automaticamente para operação em doca.",
+          "timestamp": "2026-11-29T23:05:22.142Z"
+        }
+      ]
+    },
+    {
+      "id": "gate-69472b7467a7",
+      "protocol": "PRT-2026-114",
+      "vehiclePlate": "HGR-5A20",
+      "fleetType": "terceirizada",
+      "vehicleCombination": "cavalo_carreta",
+      "trailerPlate": "CRT-4J18",
+      "cameraId": "CAM-LPR-01",
+      "cameraConfidence": 99.1,
+      "driverName": "Aline Ferreira Santos",
+      "driverPhone": "(11) 98744-2901",
+      "carrierName": "VerdeExpresso Logística",
+      "driverDocument": "CNH 07294815504",
+      "productName": "Morango Orgânico de Atibaia",
+      "cargoCategory": "organicos",
+      "origin": "Atibaia (SP)",
+      "destination": "Hub Argos Holambra (SP)",
+      "estimatedWeightKg": 5800,
+      "targetTempC": 2,
+      "priority": "normal",
+      "status": "liberado",
+      "assignedDockId": "DOCA-03",
+      "linkedTicketId": "tkt-fe580e459400",
+      "triageNoteIds": [],
+      "arrivedAt": "2026-11-29T23:03:52.200Z",
+      "registeredAt": "2026-11-29T23:04:30.592Z",
+      "calledAt": "2026-11-29T23:04:33.625Z",
+      "dockedAt": "2026-11-29T23:05:23.263Z",
+      "riskAssessment": {
+        "status": "aprovado",
+        "releaseCode": "GR-LIB-2026-512",
+        "score": 100,
+        "checklist": {
+          "cavaloOk": true,
+          "carretaOk": true,
+          "condutorOk": true,
+          "rntrcValid": true,
+          "rastreadorAtivo": true
+        },
+        "reason": "Análise GR aprovada para Cavalo, Carreta e Condutor.",
+        "analystName": "rafael",
+        "decidedAt": "2026-11-29T23:04:02.577Z",
+        "smsDispatchedAt": "2026-11-29T23:04:02.577Z"
+      },
+      "whatsappLogs": [
+        {
+          "id": "wa-97c36aa8",
+          "direction": "enviada",
+          "text": "Portaria ARGOS: Veículo Terceiro HGR-5A20 + Carreta CRT-4J18 (PRT-2026-114) enviado para Análise de Risco (Raia 5 - GR). SMS e WhatsApp serão disparados após liberação.",
+          "timestamp": "2026-11-29T23:03:52.200Z"
+        },
+        {
+          "id": "wa-035ef204",
+          "direction": "enviada",
+          "text": "ARGOS GR & Portaria [SMS + WhatsApp]: Olá, Aline Ferreira Santos! Liberação de Risco GR-LIB-2026-512 APROVADA para HGR-5A20 + Carreta CRT-4J18 (PRT-2026-114). Acesse o link do sistema para finalizar o cadastro de carga e receber o direcionamento de doca.",
+          "timestamp": "2026-11-29T23:04:02.577Z"
+        },
+        {
+          "id": "wa-b7300047",
+          "direction": "recebida",
+          "text": "Cadastro concluído: Morango Orgânico de Atibaia · 5.800 kg · Baú 2.0°C · Doc CNH 07294815504.",
+          "timestamp": "2026-11-29T23:04:30.592Z"
+        },
+        {
+          "id": "wa-148c11af",
+          "direction": "enviada",
+          "text": "ARGOS Portaria: Cadastro confirmado (PRT-2026-114). Você entrou na fila do pátio — assim que uma doca vagar, enviaremos o número da doca por aqui.",
+          "timestamp": "2026-11-29T23:04:30.592Z"
+        },
+        {
+          "id": "wa-890bead2",
+          "direction": "enviada",
+          "text": "ARGOS Portaria: Aline Ferreira Santos, a DOCA-03 acaba de vagar! Avance com o veículo HGR-5A20 pela balança rodoviária e encoste na DOCA-03 (PRT-2026-114).",
+          "timestamp": "2026-11-29T23:04:33.625Z"
+        },
+        {
+          "id": "wa-49e412d3",
+          "direction": "enviada",
+          "text": "ARGOS Portaria: Encoste confirmado na DOCA-03. Ticket ARG-2026-420 aberto automaticamente para operação em doca.",
+          "timestamp": "2026-11-29T23:05:23.263Z"
+        }
+      ]
+    },
+    {
+      "id": "gate-c0094e80030b",
+      "protocol": "PRT-2026-113",
+      "vehiclePlate": "ARG-9C41",
+      "fleetType": "propria",
+      "vehicleCombination": "simples",
+      "trailerPlate": null,
+      "cameraId": "CAM-LPR-01",
+      "cameraConfidence": 99,
+      "driverName": "Marcos Vinícius Prado",
+      "driverPhone": "(19) 99812-4410",
+      "carrierName": "Frota Própria Argos Horti",
+      "driverDocument": "CNH 04829173620",
+      "productName": "Operação Frota Própria Argos",
+      "cargoCategory": "folhosas",
+      "origin": "Cerca Eletrônica Hub Argos",
+      "destination": "Hub Argos Holambra (SP)",
+      "estimatedWeightKg": 7500,
+      "targetTempC": 3,
+      "priority": "normal",
+      "status": "liberado",
+      "assignedDockId": "DOCA-04",
+      "linkedTicketId": "tkt-4f8c613b5f02",
+      "triageNoteIds": [],
+      "arrivedAt": "2026-11-29T23:03:50.408Z",
+      "registeredAt": "2026-11-29T23:03:50.408Z",
+      "calledAt": "2026-11-29T23:04:34.257Z",
+      "dockedAt": "2026-11-29T23:05:23.865Z",
+      "riskAssessment": {
+        "status": "aprovado",
+        "releaseCode": "FROTA-PROPRIA-AUTO",
+        "score": 100,
+        "checklist": {
+          "cavaloOk": true,
+          "carretaOk": true,
+          "condutorOk": true,
+          "rntrcValid": true,
+          "rastreadorAtivo": true
+        },
+        "reason": "Frota própria da casa — liberação automática via Cerca Eletrônica.",
+        "analystName": "Cerca Eletrônica Argos",
+        "decidedAt": "2026-11-29T23:03:50.408Z",
+        "smsDispatchedAt": null
+      },
+      "whatsappLogs": [
+        {
+          "id": "wa-7e0b3e44",
+          "direction": "enviada",
+          "text": "Cerca Eletrônica ARGOS: Frota Própria ARG-9C41 (PRT-2026-113) com entrada automática confirmada direto para alocação de doca.",
+          "timestamp": "2026-11-29T23:03:50.408Z"
+        },
+        {
+          "id": "wa-0e3c1ab4",
+          "direction": "enviada",
+          "text": "ARGOS Portaria: Marcos Vinícius Prado, a DOCA-04 acaba de vagar! Avance com o veículo ARG-9C41 pela balança rodoviária e encoste na DOCA-04 (PRT-2026-113).",
+          "timestamp": "2026-11-29T23:04:34.257Z"
+        },
+        {
+          "id": "wa-05a846d5",
+          "direction": "enviada",
+          "text": "ARGOS Portaria: Encoste confirmado na DOCA-04. Ticket ARG-2026-421 aberto automaticamente para operação em doca.",
+          "timestamp": "2026-11-29T23:05:23.865Z"
+        }
+      ]
+    },
+    {
+      "id": "gate-bf49634ca4f2",
+      "protocol": "PRT-2026-112",
+      "vehiclePlate": "VRD-1D55",
+      "fleetType": "terceirizada",
+      "vehicleCombination": "simples",
+      "trailerPlate": null,
+      "cameraId": "CAM-LPR-01",
+      "cameraConfidence": 98.9,
+      "driverName": "Tatiane Gomes Lima",
+      "driverPhone": "(21) 99631-8049",
+      "carrierName": "SulSudeste HortiTrans",
+      "driverDocument": "CNH 06381920451",
+      "productName": "Alface Hidropônica Crespa",
+      "cargoCategory": "folhosas",
+      "origin": "Holambra (SP)",
+      "destination": "Hub Argos Holambra (SP)",
+      "estimatedWeightKg": 4600,
+      "targetTempC": 2.5,
+      "priority": "normal",
+      "status": "liberado",
+      "assignedDockId": "DOCA-07",
+      "linkedTicketId": "tkt-8f3bc9c90d28",
+      "triageNoteIds": [],
+      "arrivedAt": "2026-11-29T22:37:30.060Z",
+      "registeredAt": "2026-11-29T22:50:36.902Z",
+      "calledAt": "2026-11-29T22:50:38.161Z",
+      "dockedAt": "2026-11-29T22:50:38.712Z",
+      "riskAssessment": {
+        "status": "aprovado",
+        "releaseCode": "GR-LIB-2026-507",
+        "score": 100,
+        "checklist": {
+          "cavaloOk": true,
+          "carretaOk": true,
+          "condutorOk": true,
+          "rntrcValid": true,
+          "rastreadorAtivo": true
+        },
+        "reason": "Análise GR aprovada para Cavalo, Carreta e Condutor.",
+        "analystName": "Rafael Barboza",
+        "decidedAt": "2026-11-29T22:37:34.615Z",
+        "smsDispatchedAt": "2026-11-29T22:37:34.615Z"
+      },
+      "whatsappLogs": [
+        {
+          "id": "wa-46583172",
+          "direction": "enviada",
+          "text": "Portaria ARGOS: Veículo Terceiro VRD-1D55 (PRT-2026-112) enviado para Análise de Risco (Raia 5 - GR). SMS e WhatsApp serão disparados após liberação.",
+          "timestamp": "2026-11-29T22:37:30.060Z"
+        },
+        {
+          "id": "wa-a7019d7a",
+          "direction": "enviada",
+          "text": "ARGOS GR & Portaria [SMS + WhatsApp]: Olá, Tatiane Gomes Lima! Liberação de Risco GR-LIB-2026-507 APROVADA para VRD-1D55 (PRT-2026-112). Acesse o link do sistema para finalizar o cadastro de carga e receber o direcionamento de doca.",
+          "timestamp": "2026-11-29T22:37:34.615Z"
+        },
+        {
+          "id": "wa-f30fd3fc",
+          "direction": "recebida",
+          "text": "Cadastro concluído: Alface Hidropônica Crespa · 4.600 kg · Baú 2.5°C · Doc CNH 06381920451.",
+          "timestamp": "2026-11-29T22:50:36.902Z"
+        },
+        {
+          "id": "wa-a0e22261",
+          "direction": "enviada",
+          "text": "ARGOS Portaria: Cadastro confirmado (PRT-2026-112). Você entrou na fila do pátio — assim que uma doca vagar, enviaremos o número da doca por aqui.",
+          "timestamp": "2026-11-29T22:50:36.902Z"
+        },
+        {
+          "id": "wa-46950bfd",
+          "direction": "enviada",
+          "text": "ARGOS Portaria: Tatiane Gomes Lima, a DOCA-07 acaba de vagar! Avance com o veículo VRD-1D55 pela balança rodoviária e encoste na DOCA-07 (PRT-2026-112).",
+          "timestamp": "2026-11-29T22:50:38.161Z"
+        },
+        {
+          "id": "wa-2cc433fc",
+          "direction": "enviada",
+          "text": "ARGOS Portaria: Encoste confirmado na DOCA-07. Ticket ARG-2026-414 aberto automaticamente para operação em doca.",
+          "timestamp": "2026-11-29T22:50:38.712Z"
+        }
+      ]
+    },
+    {
+      "id": "gate-e648b5a3dcbd",
+      "protocol": "PRT-2026-111",
+      "vehiclePlate": "FRT-6B83",
+      "fleetType": "terceirizada",
+      "vehicleCombination": "cavalo_carreta",
+      "trailerPlate": "RBG-7D44",
+      "cameraId": "CAM-LPR-01",
+      "cameraConfidence": 98.8,
+      "driverName": "Diego Rocha Nogueira",
+      "driverPhone": "(19) 99105-7732",
+      "carrierName": "AgroRota Refrigerada",
+      "driverDocument": "CNH 05129384712",
+      "productName": "Alface Hidropônica Crespa",
+      "cargoCategory": "folhosas",
+      "origin": "Holambra (SP)",
+      "destination": "Hub Argos Holambra (SP)",
+      "estimatedWeightKg": 4600,
+      "targetTempC": 2.5,
+      "priority": "normal",
+      "status": "liberado",
+      "assignedDockId": "DOCA-01",
+      "linkedTicketId": "tkt-0f3e5ada52bc",
+      "triageNoteIds": [],
+      "arrivedAt": "2026-11-29T22:37:28.587Z",
+      "registeredAt": "2026-11-29T22:56:44.781Z",
+      "calledAt": "2026-11-29T22:56:45.791Z",
+      "dockedAt": "2026-11-29T22:56:56.231Z",
+      "riskAssessment": {
+        "status": "aprovado",
+        "releaseCode": "GR-LIB-2026-508",
+        "score": 100,
+        "checklist": {
+          "cavaloOk": true,
+          "carretaOk": true,
+          "condutorOk": true,
+          "rntrcValid": true,
+          "rastreadorAtivo": true
+        },
+        "reason": "Análise GR aprovada para Cavalo, Carreta e Condutor.",
+        "analystName": "Rafael Barboza",
+        "decidedAt": "2026-11-29T22:37:35.905Z",
+        "smsDispatchedAt": "2026-11-29T22:37:35.905Z"
+      },
+      "whatsappLogs": [
+        {
+          "id": "wa-ae86a859",
+          "direction": "enviada",
+          "text": "Portaria ARGOS: Veículo Terceiro FRT-6B83 + Carreta RBG-7D44 (PRT-2026-111) enviado para Análise de Risco (Raia 5 - GR). SMS e WhatsApp serão disparados após liberação.",
+          "timestamp": "2026-11-29T22:37:28.587Z"
+        },
+        {
+          "id": "wa-6a5e83ed",
+          "direction": "enviada",
+          "text": "ARGOS GR & Portaria [SMS + WhatsApp]: Olá, Diego Rocha Nogueira! Liberação de Risco GR-LIB-2026-508 APROVADA para FRT-6B83 + Carreta RBG-7D44 (PRT-2026-111). Acesse o link do sistema para finalizar o cadastro de carga e receber o direcionamento de doca.",
+          "timestamp": "2026-11-29T22:37:35.905Z"
+        },
+        {
+          "id": "wa-4faabafb",
+          "direction": "recebida",
+          "text": "Cadastro concluído: Alface Hidropônica Crespa · 4.600 kg · Baú 2.5°C · Doc CNH 05129384712.",
+          "timestamp": "2026-11-29T22:56:44.781Z"
+        },
+        {
+          "id": "wa-983c831b",
+          "direction": "enviada",
+          "text": "ARGOS Portaria: Cadastro confirmado (PRT-2026-111). Você entrou na fila do pátio — assim que uma doca vagar, enviaremos o número da doca por aqui.",
+          "timestamp": "2026-11-29T22:56:44.781Z"
+        },
+        {
+          "id": "wa-8db25345",
+          "direction": "enviada",
+          "text": "ARGOS Portaria: Diego Rocha Nogueira, a DOCA-01 acaba de vagar! Avance com o veículo FRT-6B83 pela balança rodoviária e encoste na DOCA-01 (PRT-2026-111).",
+          "timestamp": "2026-11-29T22:56:45.791Z"
+        },
+        {
+          "id": "wa-ca559bac",
+          "direction": "enviada",
+          "text": "ARGOS Portaria: Encoste confirmado na DOCA-01. Ticket ARG-2026-415 aberto automaticamente para operação em doca.",
+          "timestamp": "2026-11-29T22:56:56.231Z"
+        }
+      ]
+    },
+    {
+      "id": "gate-d7534b5abf0f",
+      "protocol": "PRT-2026-110",
+      "vehiclePlate": "HGR-5A20",
+      "fleetType": "terceirizada",
+      "vehicleCombination": "cavalo_carreta",
+      "trailerPlate": "CRT-4J18",
+      "cameraId": "CAM-LPR-01",
+      "cameraConfidence": 98.7,
+      "driverName": "Aline Ferreira Santos",
+      "driverPhone": "(11) 98744-2901",
+      "carrierName": "VerdeExpresso Logística",
+      "driverDocument": "CNH 07294815504",
+      "productName": "Morango Orgânico de Atibaia",
+      "cargoCategory": "organicos",
+      "origin": "Atibaia (SP)",
+      "destination": "Hub Argos Holambra (SP)",
+      "estimatedWeightKg": 5800,
+      "targetTempC": 2,
+      "priority": "normal",
+      "status": "liberado",
+      "assignedDockId": "DOCA-02",
+      "linkedTicketId": "tkt-53544d805030",
+      "triageNoteIds": [],
+      "arrivedAt": "2026-11-29T22:37:27.114Z",
+      "registeredAt": "2026-11-29T22:56:48.736Z",
+      "calledAt": "2026-11-29T22:56:49.446Z",
+      "dockedAt": "2026-11-29T22:56:56.952Z",
+      "riskAssessment": {
+        "status": "aprovado",
+        "releaseCode": "GR-LIB-2026-509",
+        "score": 100,
+        "checklist": {
+          "cavaloOk": true,
+          "carretaOk": true,
+          "condutorOk": true,
+          "rntrcValid": true,
+          "rastreadorAtivo": true
+        },
+        "reason": "Análise GR aprovada para Cavalo, Carreta e Condutor.",
+        "analystName": "Rafael Barboza",
+        "decidedAt": "2026-11-29T22:37:36.367Z",
+        "smsDispatchedAt": "2026-11-29T22:37:36.367Z"
+      },
+      "whatsappLogs": [
+        {
+          "id": "wa-9ca4f57d",
+          "direction": "enviada",
+          "text": "Portaria ARGOS: Veículo Terceiro HGR-5A20 + Carreta CRT-4J18 (PRT-2026-110) enviado para Análise de Risco (Raia 5 - GR). SMS e WhatsApp serão disparados após liberação.",
+          "timestamp": "2026-11-29T22:37:27.114Z"
+        },
+        {
+          "id": "wa-3843aa34",
+          "direction": "enviada",
+          "text": "ARGOS GR & Portaria [SMS + WhatsApp]: Olá, Aline Ferreira Santos! Liberação de Risco GR-LIB-2026-509 APROVADA para HGR-5A20 + Carreta CRT-4J18 (PRT-2026-110). Acesse o link do sistema para finalizar o cadastro de carga e receber o direcionamento de doca.",
+          "timestamp": "2026-11-29T22:37:36.367Z"
+        },
+        {
+          "id": "wa-02a54dbc",
+          "direction": "recebida",
+          "text": "Cadastro concluído: Morango Orgânico de Atibaia · 5.800 kg · Baú 2.0°C · Doc CNH 07294815504.",
+          "timestamp": "2026-11-29T22:56:48.736Z"
+        },
+        {
+          "id": "wa-0af3b94c",
+          "direction": "enviada",
+          "text": "ARGOS Portaria: Cadastro confirmado (PRT-2026-110). Você entrou na fila do pátio — assim que uma doca vagar, enviaremos o número da doca por aqui.",
+          "timestamp": "2026-11-29T22:56:48.736Z"
+        },
+        {
+          "id": "wa-0947b6f7",
+          "direction": "enviada",
+          "text": "ARGOS Portaria: Aline Ferreira Santos, a DOCA-02 acaba de vagar! Avance com o veículo HGR-5A20 pela balança rodoviária e encoste na DOCA-02 (PRT-2026-110).",
+          "timestamp": "2026-11-29T22:56:49.446Z"
+        },
+        {
+          "id": "wa-eb3fb9f7",
+          "direction": "enviada",
+          "text": "ARGOS Portaria: Encoste confirmado na DOCA-02. Ticket ARG-2026-416 aberto automaticamente para operação em doca.",
+          "timestamp": "2026-11-29T22:56:56.952Z"
+        }
+      ]
+    },
+    {
+      "id": "gate-0753c67c6e71",
+      "protocol": "PRT-2026-109",
+      "vehiclePlate": "ARG-9C41",
+      "fleetType": "propria",
+      "vehicleCombination": "simples",
+      "trailerPlate": null,
+      "cameraId": "CAM-LPR-01",
+      "cameraConfidence": 98.6,
+      "driverName": "Marcos Vinícius Prado",
+      "driverPhone": "(19) 99812-4410",
+      "carrierName": "Frota Própria Argos Horti",
+      "driverDocument": "CNH 04829173620",
+      "productName": "Operação Frota Própria Argos",
+      "cargoCategory": "folhosas",
+      "origin": "Cerca Eletrônica Hub Argos",
+      "destination": "Hub Argos Holambra (SP)",
+      "estimatedWeightKg": 7500,
+      "targetTempC": 3,
+      "priority": "normal",
+      "status": "liberado",
+      "assignedDockId": "DOCA-06",
+      "linkedTicketId": "tkt-ef0963055444",
+      "triageNoteIds": [],
+      "arrivedAt": "2026-11-29T22:37:25.262Z",
+      "registeredAt": "2026-11-29T22:37:25.262Z",
+      "calledAt": "2026-11-29T22:37:44.664Z",
+      "dockedAt": "2026-11-29T22:50:18.084Z",
+      "riskAssessment": {
+        "status": "aprovado",
+        "releaseCode": "FROTA-PROPRIA-AUTO",
+        "score": 100,
+        "checklist": {
+          "cavaloOk": true,
+          "carretaOk": true,
+          "condutorOk": true,
+          "rntrcValid": true,
+          "rastreadorAtivo": true
+        },
+        "reason": "Frota própria da casa — liberação automática via Cerca Eletrônica.",
+        "analystName": "Cerca Eletrônica Argos",
+        "decidedAt": "2026-11-29T22:37:25.262Z",
+        "smsDispatchedAt": null
+      },
+      "whatsappLogs": [
+        {
+          "id": "wa-4670d734",
+          "direction": "enviada",
+          "text": "Cerca Eletrônica ARGOS: Frota Própria ARG-9C41 (PRT-2026-109) com entrada automática confirmada direto para alocação de doca.",
+          "timestamp": "2026-11-29T22:37:25.262Z"
+        },
+        {
+          "id": "wa-5a854485",
+          "direction": "enviada",
+          "text": "ARGOS Portaria: Marcos Vinícius Prado, a DOCA-06 acaba de vagar! Avance com o veículo ARG-9C41 pela balança rodoviária e encoste na DOCA-06 (PRT-2026-109).",
+          "timestamp": "2026-11-29T22:37:44.664Z"
+        },
+        {
+          "id": "wa-f639f9df",
+          "direction": "enviada",
+          "text": "ARGOS Portaria: Encoste confirmado na DOCA-06. Ticket ARG-2026-408 aberto automaticamente para operação em doca.",
+          "timestamp": "2026-11-29T22:50:18.084Z"
+        }
+      ]
+    },
+    {
+      "id": "gate-531298899a45",
+      "protocol": "PRT-2026-108",
+      "vehiclePlate": "VRD-1D55",
+      "fleetType": "terceirizada",
+      "vehicleCombination": "simples",
+      "trailerPlate": null,
+      "cameraId": "CAM-LPR-01",
+      "cameraConfidence": 98.5,
+      "driverName": "Tatiane Gomes Lima",
+      "driverPhone": "(21) 99631-8049",
+      "carrierName": "SulSudeste HortiTrans",
+      "driverDocument": "CNH 06381920451",
+      "productName": "Morango Orgânico de Atibaia",
+      "cargoCategory": "organicos",
+      "origin": "Atibaia (SP)",
+      "destination": "Hub Argos Holambra (SP)",
+      "estimatedWeightKg": 5800,
+      "targetTempC": 2,
+      "priority": "normal",
+      "status": "liberado",
+      "assignedDockId": "DOCA-05",
+      "linkedTicketId": "tkt-43532dcf0d9f",
+      "triageNoteIds": [],
+      "arrivedAt": "2026-11-29T22:20:18.816Z",
+      "registeredAt": "2026-11-29T22:20:55.810Z",
+      "calledAt": "2026-11-29T22:37:44.103Z",
+      "dockedAt": "2026-11-29T22:50:18.864Z",
+      "riskAssessment": {
+        "status": "aprovado",
+        "releaseCode": "GR-LIB-2026-504",
+        "score": 100,
+        "checklist": {
+          "cavaloOk": true,
+          "carretaOk": true,
+          "condutorOk": true,
+          "rntrcValid": true,
+          "rastreadorAtivo": true
+        },
+        "reason": "Análise GR aprovada para Cavalo, Carreta e Condutor.",
+        "analystName": "Rafael Barboza",
+        "decidedAt": "2026-11-29T22:20:22.418Z",
+        "smsDispatchedAt": "2026-11-29T22:20:22.418Z"
+      },
+      "whatsappLogs": [
+        {
+          "id": "wa-9faa29e8",
+          "direction": "enviada",
+          "text": "Portaria ARGOS: Veículo Terceiro VRD-1D55 (PRT-2026-108) enviado para Análise de Risco (Raia 5 - GR). SMS e WhatsApp serão disparados após liberação.",
+          "timestamp": "2026-11-29T22:20:18.816Z"
+        },
+        {
+          "id": "wa-1bfa0540",
+          "direction": "enviada",
+          "text": "ARGOS GR & Portaria [SMS + WhatsApp]: Olá, Tatiane Gomes Lima! Liberação de Risco GR-LIB-2026-504 APROVADA para VRD-1D55 (PRT-2026-108). Acesse o link do sistema para finalizar o cadastro de carga e receber o direcionamento de doca.",
+          "timestamp": "2026-11-29T22:20:22.418Z"
+        },
+        {
+          "id": "wa-e4a975f0",
+          "direction": "recebida",
+          "text": "Cadastro concluído: Morango Orgânico de Atibaia · 5.800 kg · Baú 2.0°C · Doc CNH 06381920451.",
+          "timestamp": "2026-11-29T22:20:55.810Z"
+        },
+        {
+          "id": "wa-e261d641",
+          "direction": "enviada",
+          "text": "ARGOS Portaria: Cadastro confirmado (PRT-2026-108). Você entrou na fila do pátio — assim que uma doca vagar, enviaremos o número da doca por aqui.",
+          "timestamp": "2026-11-29T22:20:55.810Z"
+        },
+        {
+          "id": "wa-27127c8b",
+          "direction": "enviada",
+          "text": "ARGOS Portaria: Tatiane Gomes Lima, a DOCA-05 acaba de vagar! Avance com o veículo VRD-1D55 pela balança rodoviária e encoste na DOCA-05 (PRT-2026-108).",
+          "timestamp": "2026-11-29T22:37:44.103Z"
+        },
+        {
+          "id": "wa-ed100ac9",
+          "direction": "enviada",
+          "text": "ARGOS Portaria: Encoste confirmado na DOCA-05. Ticket ARG-2026-409 aberto automaticamente para operação em doca.",
+          "timestamp": "2026-11-29T22:50:18.864Z"
+        }
+      ]
+    },
+    {
+      "id": "gate-d4949e455193",
+      "protocol": "PRT-2026-107",
+      "vehiclePlate": "FRT-6B83",
+      "fleetType": "terceirizada",
+      "vehicleCombination": "cavalo_carreta",
+      "trailerPlate": "RBG-7D44",
+      "cameraId": "CAM-LPR-01",
+      "cameraConfidence": 98.4,
+      "driverName": "Diego Rocha Nogueira",
+      "driverPhone": "(19) 99105-7732",
+      "carrierName": "AgroRota Refrigerada",
+      "driverDocument": "CNH 05129384712",
+      "productName": "Alface Hidropônica Crespa",
+      "cargoCategory": "folhosas",
+      "origin": "Holambra (SP)",
+      "destination": "Hub Argos Holambra (SP)",
+      "estimatedWeightKg": 4600,
+      "targetTempC": 2.5,
+      "priority": "normal",
+      "status": "liberado",
+      "assignedDockId": "DOCA-04",
+      "linkedTicketId": "tkt-0637cc5532c5",
+      "triageNoteIds": [],
+      "arrivedAt": "2026-11-29T22:20:17.034Z",
+      "registeredAt": "2026-11-29T22:20:59.075Z",
+      "calledAt": "2026-11-29T22:37:43.621Z",
+      "dockedAt": "2026-11-29T22:50:19.566Z",
+      "riskAssessment": {
+        "status": "aprovado",
+        "releaseCode": "GR-LIB-2026-505",
+        "score": 100,
+        "checklist": {
+          "cavaloOk": true,
+          "carretaOk": true,
+          "condutorOk": true,
+          "rntrcValid": true,
+          "rastreadorAtivo": true
+        },
+        "reason": "Análise GR aprovada para Cavalo, Carreta e Condutor.",
+        "analystName": "Rafael Barboza",
+        "decidedAt": "2026-11-29T22:20:22.979Z",
+        "smsDispatchedAt": "2026-11-29T22:20:22.979Z"
+      },
+      "whatsappLogs": [
+        {
+          "id": "wa-aa2bc988",
+          "direction": "enviada",
+          "text": "Portaria ARGOS: Veículo Terceiro FRT-6B83 + Carreta RBG-7D44 (PRT-2026-107) enviado para Análise de Risco (Raia 5 - GR). SMS e WhatsApp serão disparados após liberação.",
+          "timestamp": "2026-11-29T22:20:17.034Z"
+        },
+        {
+          "id": "wa-73c0835a",
+          "direction": "enviada",
+          "text": "ARGOS GR & Portaria [SMS + WhatsApp]: Olá, Diego Rocha Nogueira! Liberação de Risco GR-LIB-2026-505 APROVADA para FRT-6B83 + Carreta RBG-7D44 (PRT-2026-107). Acesse o link do sistema para finalizar o cadastro de carga e receber o direcionamento de doca.",
+          "timestamp": "2026-11-29T22:20:22.979Z"
+        },
+        {
+          "id": "wa-a01fd7a6",
+          "direction": "recebida",
+          "text": "Cadastro concluído: Alface Hidropônica Crespa · 4.600 kg · Baú 2.5°C · Doc CNH 05129384712.",
+          "timestamp": "2026-11-29T22:20:59.075Z"
+        },
+        {
+          "id": "wa-4eaf8f72",
+          "direction": "enviada",
+          "text": "ARGOS Portaria: Cadastro confirmado (PRT-2026-107). Você entrou na fila do pátio — assim que uma doca vagar, enviaremos o número da doca por aqui.",
+          "timestamp": "2026-11-29T22:20:59.075Z"
+        },
+        {
+          "id": "wa-67755cbf",
+          "direction": "enviada",
+          "text": "ARGOS Portaria: Diego Rocha Nogueira, a DOCA-04 acaba de vagar! Avance com o veículo FRT-6B83 pela balança rodoviária e encoste na DOCA-04 (PRT-2026-107).",
+          "timestamp": "2026-11-29T22:37:43.621Z"
+        },
+        {
+          "id": "wa-90c56407",
+          "direction": "enviada",
+          "text": "ARGOS Portaria: Encoste confirmado na DOCA-04. Ticket ARG-2026-410 aberto automaticamente para operação em doca.",
+          "timestamp": "2026-11-29T22:50:19.566Z"
+        }
+      ]
+    },
+    {
+      "id": "gate-f5a023d5338f",
+      "protocol": "PRT-2026-106",
+      "vehiclePlate": "HGR-5A20",
+      "fleetType": "terceirizada",
+      "vehicleCombination": "cavalo_carreta",
+      "trailerPlate": "CRT-4J18",
+      "cameraId": "CAM-LPR-01",
+      "cameraConfidence": 98.3,
+      "driverName": "Aline Ferreira Santos",
+      "driverPhone": "(11) 98744-2901",
+      "carrierName": "VerdeExpresso Logística",
+      "driverDocument": "CNH 07294815504",
+      "productName": "Tomate Italiano Selecionado",
+      "cargoCategory": "legumes",
+      "origin": "Mogi Guaçu (SP)",
+      "destination": "Hub Argos Holambra (SP)",
+      "estimatedWeightKg": 13800,
+      "targetTempC": 8,
+      "priority": "normal",
+      "status": "liberado",
+      "assignedDockId": "DOCA-03",
+      "linkedTicketId": "tkt-3791ec8f2ff2",
+      "triageNoteIds": [],
+      "arrivedAt": "2026-11-29T22:20:14.591Z",
+      "registeredAt": "2026-11-29T22:21:04.479Z",
+      "calledAt": "2026-11-29T22:37:43.149Z",
+      "dockedAt": "2026-11-29T22:50:20.547Z",
+      "riskAssessment": {
+        "status": "aprovado",
+        "releaseCode": "GR-LIB-2026-506",
+        "score": 100,
+        "checklist": {
+          "cavaloOk": true,
+          "carretaOk": true,
+          "condutorOk": true,
+          "rntrcValid": true,
+          "rastreadorAtivo": true
+        },
+        "reason": "Análise GR aprovada para Cavalo, Carreta e Condutor.",
+        "analystName": "Rafael Barboza",
+        "decidedAt": "2026-11-29T22:20:23.180Z",
+        "smsDispatchedAt": "2026-11-29T22:20:23.180Z"
+      },
+      "whatsappLogs": [
+        {
+          "id": "wa-df6fa9af",
+          "direction": "enviada",
+          "text": "Portaria ARGOS: Veículo Terceiro HGR-5A20 + Carreta CRT-4J18 (PRT-2026-106) enviado para Análise de Risco (Raia 5 - GR). SMS e WhatsApp serão disparados após liberação.",
+          "timestamp": "2026-11-29T22:20:14.591Z"
+        },
+        {
+          "id": "wa-5e198814",
+          "direction": "enviada",
+          "text": "ARGOS GR & Portaria [SMS + WhatsApp]: Olá, Aline Ferreira Santos! Liberação de Risco GR-LIB-2026-506 APROVADA para HGR-5A20 + Carreta CRT-4J18 (PRT-2026-106). Acesse o link do sistema para finalizar o cadastro de carga e receber o direcionamento de doca.",
+          "timestamp": "2026-11-29T22:20:23.180Z"
+        },
+        {
+          "id": "wa-f3347ad2",
+          "direction": "recebida",
+          "text": "Cadastro concluído: Tomate Italiano Selecionado · 13.800 kg · Baú 8.0°C · Doc CNH 07294815504.",
+          "timestamp": "2026-11-29T22:21:04.479Z"
+        },
+        {
+          "id": "wa-a29e3e09",
+          "direction": "enviada",
+          "text": "ARGOS Portaria: Cadastro confirmado (PRT-2026-106). Você entrou na fila do pátio — assim que uma doca vagar, enviaremos o número da doca por aqui.",
+          "timestamp": "2026-11-29T22:21:04.479Z"
+        },
+        {
+          "id": "wa-07421da5",
+          "direction": "enviada",
+          "text": "ARGOS Portaria: Aline Ferreira Santos, a DOCA-03 acaba de vagar! Avance com o veículo HGR-5A20 pela balança rodoviária e encoste na DOCA-03 (PRT-2026-106).",
+          "timestamp": "2026-11-29T22:37:43.149Z"
+        },
+        {
+          "id": "wa-c115fb11",
+          "direction": "enviada",
+          "text": "ARGOS Portaria: Encoste confirmado na DOCA-03. Ticket ARG-2026-411 aberto automaticamente para operação em doca.",
+          "timestamp": "2026-11-29T22:50:20.547Z"
+        }
+      ]
+    },
+    {
+      "id": "gate-973e8ea53c4b",
+      "protocol": "PRT-2026-105",
+      "vehiclePlate": "ARG-9C41",
+      "fleetType": "propria",
+      "vehicleCombination": "simples",
+      "trailerPlate": null,
+      "cameraId": "CAM-LPR-01",
+      "cameraConfidence": 98.2,
+      "driverName": "Marcos Vinícius Prado",
+      "driverPhone": "(19) 99812-4410",
+      "carrierName": "Frota Própria Argos Horti",
+      "driverDocument": "CNH 04829173620",
+      "productName": "Operação Frota Própria Argos",
+      "cargoCategory": "folhosas",
+      "origin": "Cerca Eletrônica Hub Argos",
+      "destination": "Hub Argos Holambra (SP)",
+      "estimatedWeightKg": 7500,
+      "targetTempC": 3,
+      "priority": "normal",
+      "status": "liberado",
+      "assignedDockId": "DOCA-02",
+      "linkedTicketId": "tkt-c7b5ce2e4ce4",
+      "triageNoteIds": [],
+      "arrivedAt": "2026-11-29T22:20:12.061Z",
+      "registeredAt": "2026-11-29T22:20:12.061Z",
+      "calledAt": "2026-11-29T22:37:41.439Z",
+      "dockedAt": "2026-11-29T22:50:21.838Z",
+      "riskAssessment": {
+        "status": "aprovado",
+        "releaseCode": "FROTA-PROPRIA-AUTO",
+        "score": 100,
+        "checklist": {
+          "cavaloOk": true,
+          "carretaOk": true,
+          "condutorOk": true,
+          "rntrcValid": true,
+          "rastreadorAtivo": true
+        },
+        "reason": "Frota própria da casa — liberação automática via Cerca Eletrônica.",
+        "analystName": "Cerca Eletrônica Argos",
+        "decidedAt": "2026-11-29T22:20:12.061Z",
+        "smsDispatchedAt": null
+      },
+      "whatsappLogs": [
+        {
+          "id": "wa-41052f3c",
+          "direction": "enviada",
+          "text": "Cerca Eletrônica ARGOS: Frota Própria ARG-9C41 (PRT-2026-105) com entrada automática confirmada direto para alocação de doca.",
+          "timestamp": "2026-11-29T22:20:12.061Z"
+        },
+        {
+          "id": "wa-932e867e",
+          "direction": "enviada",
+          "text": "ARGOS Portaria: Marcos Vinícius Prado, a DOCA-02 acaba de vagar! Avance com o veículo ARG-9C41 pela balança rodoviária e encoste na DOCA-02 (PRT-2026-105).",
+          "timestamp": "2026-11-29T22:37:41.439Z"
+        },
+        {
+          "id": "wa-5dfef12f",
+          "direction": "enviada",
+          "text": "ARGOS Portaria: Encoste confirmado na DOCA-02. Ticket ARG-2026-412 aberto automaticamente para operação em doca.",
+          "timestamp": "2026-11-29T22:50:21.838Z"
+        }
+      ]
+    },
+    {
+      "id": "gate-seed-03",
+      "protocol": "PRT-2026-103",
+      "vehiclePlate": "LGT-8E19",
+      "fleetType": "terceirizada",
+      "vehicleCombination": "cavalo_carreta",
+      "trailerPlate": "MGS-2F91",
+      "cameraId": "CAM-LPR-01",
+      "cameraConfidence": 99.1,
+      "driverName": "Renato Silveira Costa",
+      "driverPhone": "(31) 99420-6118",
+      "carrierName": "Cadeia Fria Minas-SP",
+      "driverDocument": "CNH 03948172655",
+      "productName": "Morango Orgânico de Atibaia",
+      "cargoCategory": "organicos",
+      "origin": "Atibaia (SP)",
+      "destination": "Hub Argos Holambra (SP)",
+      "estimatedWeightKg": 5800,
+      "targetTempC": 2,
+      "priority": "alta",
+      "status": "liberado",
+      "assignedDockId": "DOCA-01",
+      "linkedTicketId": "tkt-931392c78365",
+      "triageNoteIds": [],
+      "arrivedAt": "2026-11-29T00:15:12.188Z",
+      "registeredAt": "2026-11-29T22:21:08.272Z",
+      "calledAt": "2026-11-29T22:37:40.928Z",
+      "dockedAt": "2026-11-29T22:50:22.319Z",
+      "riskAssessment": {
+        "status": "aprovado",
+        "releaseCode": "GR-LIB-2026-503",
+        "score": 100,
+        "checklist": {
+          "cavaloOk": true,
+          "carretaOk": true,
+          "condutorOk": true,
+          "rntrcValid": true,
+          "rastreadorAtivo": true
+        },
+        "reason": "Análise GR aprovada para Cavalo, Carreta e Condutor.",
+        "analystName": "Rafael Barboza",
+        "decidedAt": "2026-11-29T00:36:06.618Z",
+        "smsDispatchedAt": "2026-11-29T00:36:06.618Z"
+      },
+      "whatsappLogs": [
+        {
+          "id": "wa-seed-gr-1",
+          "direction": "enviada",
+          "text": "Portaria ARGOS: Conjunto Cavalo LGT-8E19 + Carreta MGS-2F91 encaminhado à Raia 5 (Gerenciamento de Risco). SMS e WhatsApp serão disparados após liberação GR.",
+          "timestamp": "2026-11-29T00:15:12.188Z"
+        },
+        {
+          "id": "wa-1a7b5331",
+          "direction": "enviada",
+          "text": "ARGOS GR & Portaria [SMS + WhatsApp]: Olá, Renato Silveira Costa! Liberação de Risco GR-LIB-2026-503 APROVADA para LGT-8E19 + Carreta MGS-2F91 (PRT-2026-103). Acesse o link do sistema para finalizar o cadastro de carga e receber o direcionamento de doca.",
+          "timestamp": "2026-11-29T00:36:06.618Z"
+        },
+        {
+          "id": "wa-cb85bb8e",
+          "direction": "recebida",
+          "text": "Cadastro concluído: Morango Orgânico de Atibaia · 5.800 kg · Baú 2.0°C · Doc CNH 03948172655.",
+          "timestamp": "2026-11-29T22:21:08.272Z"
+        },
+        {
+          "id": "wa-00bb8726",
+          "direction": "enviada",
+          "text": "ARGOS Portaria: Cadastro confirmado (PRT-2026-103). Você entrou na fila do pátio — assim que uma doca vagar, enviaremos o número da doca por aqui.",
+          "timestamp": "2026-11-29T22:21:08.272Z"
+        },
+        {
+          "id": "wa-60eceeb9",
+          "direction": "enviada",
+          "text": "ARGOS Portaria: Renato Silveira Costa, a DOCA-01 acaba de vagar! Avance com o veículo LGT-8E19 pela balança rodoviária e encoste na DOCA-01 (PRT-2026-103).",
+          "timestamp": "2026-11-29T22:37:40.928Z"
+        },
+        {
+          "id": "wa-4a277146",
+          "direction": "enviada",
+          "text": "ARGOS Portaria: Encoste confirmado na DOCA-01. Ticket ARG-2026-413 aberto automaticamente para operação em doca.",
+          "timestamp": "2026-11-29T22:50:22.319Z"
+        }
+      ]
+    },
+    {
+      "id": "gate-seed-01",
+      "protocol": "PRT-2026-101",
+      "vehiclePlate": "FRT-6B83",
+      "fleetType": "terceirizada",
+      "vehicleCombination": "cavalo_carreta",
+      "trailerPlate": "RBG-7D44",
+      "cameraId": "CAM-LPR-01",
+      "cameraConfidence": 99.4,
+      "driverName": "Diego Rocha Nogueira",
+      "driverPhone": "(19) 99105-7732",
+      "carrierName": "AgroRota Refrigerada",
+      "driverDocument": "CNH 05129384712",
+      "productName": "Manga Palmer Exportação",
+      "cargoCategory": "frutas",
+      "origin": "Vale do São Francisco (PE)",
+      "destination": "Hub Argos Holambra (SP)",
+      "estimatedWeightKg": 15600,
+      "targetTempC": 9.5,
+      "priority": "alta",
+      "status": "liberado",
+      "assignedDockId": "DOCA-01",
+      "linkedTicketId": "tkt-eb805ee4dee1",
+      "triageNoteIds": [],
+      "arrivedAt": "2026-11-28T23:07:12.872Z",
+      "registeredAt": "2026-11-28T23:11:12.872Z",
+      "calledAt": "2026-11-29T00:04:06.185Z",
+      "dockedAt": "2026-11-29T00:45:59.390Z",
+      "riskAssessment": {
+        "status": "aprovado",
+        "releaseCode": "GR-LIB-2026-501",
+        "score": 100,
+        "checklist": {
+          "cavaloOk": true,
+          "carretaOk": true,
+          "condutorOk": true,
+          "rntrcValid": true,
+          "rastreadorAtivo": true
+        },
+        "reason": "Liberação validada pela Central de Gerenciamento de Risco.",
+        "analystName": "Central GR Argos",
+        "decidedAt": "2026-11-28T23:07:12.872Z",
+        "smsDispatchedAt": "2026-11-28T23:07:12.872Z"
+      },
+      "whatsappLogs": [
+        {
+          "id": "wa-seed-1",
+          "direction": "enviada",
+          "text": "Olá, Diego Rocha Nogueira! A câmera da Portaria ARGOS IA Logistic identificou o veículo FRT-6B83 (Protocolo PRT-2026-101). Complete seu cadastro de carga e temperatura pelo WhatsApp para entrar na fila de docas refrigeradas.",
+          "timestamp": "2026-11-28T23:07:12.872Z"
+        },
+        {
+          "id": "wa-seed-2",
+          "direction": "recebida",
+          "text": "Cadastro confirmado via WhatsApp: Manga Palmer Exportação · 15.600 kg · Baú a 9.5°C · CNH 05129384712. Aguardando liberação de doca.",
+          "timestamp": "2026-11-28T23:11:12.872Z"
+        },
+        {
+          "id": "wa-2b7e463a",
+          "direction": "enviada",
+          "text": "ARGOS Portaria: Diego Rocha Nogueira, a DOCA-01 acaba de vagar! Avance com o veículo FRT-6B83 pela balança rodoviária e encoste na DOCA-01 (PRT-2026-101).",
+          "timestamp": "2026-11-29T00:04:06.185Z"
+        },
+        {
+          "id": "wa-b6cb6b1d",
+          "direction": "enviada",
+          "text": "ARGOS Portaria: Encoste confirmado na DOCA-01. Ticket ARG-2026-407 aberto automaticamente para operação em doca.",
+          "timestamp": "2026-11-29T00:45:59.390Z"
+        }
+      ]
+    },
+    {
+      "id": "gate-seed-02",
+      "protocol": "PRT-2026-102",
+      "vehiclePlate": "HGR-5A20",
+      "fleetType": "terceirizada",
+      "vehicleCombination": "cavalo_carreta",
+      "trailerPlate": "CRT-4J18",
+      "cameraId": "CAM-LPR-01",
+      "cameraConfidence": 98.9,
+      "driverName": "Aline Ferreira Santos",
+      "driverPhone": "(11) 98744-2901",
+      "carrierName": "VerdeExpresso Logística",
+      "driverDocument": "CNH 07294815504",
+      "productName": "Alface Hidropônica Crespa",
+      "cargoCategory": "folhosas",
+      "origin": "Holambra (SP)",
+      "destination": "Hub Argos Holambra (SP)",
+      "estimatedWeightKg": 4600,
+      "targetTempC": 2.5,
+      "priority": "normal",
+      "status": "liberado",
+      "assignedDockId": "DOCA-03",
+      "linkedTicketId": "tkt-8d7069267033",
+      "triageNoteIds": [],
+      "arrivedAt": "2026-11-28T23:21:12.872Z",
+      "registeredAt": "2026-11-29T22:56:53.019Z",
+      "calledAt": "2026-11-29T22:56:53.981Z",
+      "dockedAt": "2026-11-29T22:56:57.714Z",
+      "riskAssessment": {
+        "status": "aprovado",
+        "releaseCode": "GR-LIB-2026-502",
+        "score": 100,
+        "checklist": {
+          "cavaloOk": true,
+          "carretaOk": true,
+          "condutorOk": true,
+          "rntrcValid": true,
+          "rastreadorAtivo": true
+        },
+        "reason": "Liberação validada pela Central de Gerenciamento de Risco.",
+        "analystName": "Central GR Argos",
+        "decidedAt": "2026-11-28T23:21:12.872Z",
+        "smsDispatchedAt": "2026-11-28T23:21:12.872Z"
+      },
+      "whatsappLogs": [
+        {
+          "id": "wa-seed-3",
+          "direction": "enviada",
+          "text": "Olá, Aline Ferreira Santos! A câmera da Portaria ARGOS IA Logistic identificou o veículo HGR-5A20 (Protocolo PRT-2026-102). Complete seu cadastro de carga e temperatura pelo WhatsApp para entrar na fila de docas refrigeradas.",
+          "timestamp": "2026-11-28T23:21:12.872Z"
+        },
+        {
+          "id": "wa-c4d02b32",
+          "direction": "recebida",
+          "text": "Cadastro concluído: Alface Hidropônica Crespa · 4.600 kg · Baú 2.5°C · Doc CNH 07294815504.",
+          "timestamp": "2026-11-29T22:56:53.019Z"
+        },
+        {
+          "id": "wa-8b899e1b",
+          "direction": "enviada",
+          "text": "ARGOS Portaria: Cadastro confirmado (PRT-2026-102). Você entrou na fila do pátio — assim que uma doca vagar, enviaremos o número da doca por aqui.",
+          "timestamp": "2026-11-29T22:56:53.019Z"
+        },
+        {
+          "id": "wa-768c6d22",
+          "direction": "enviada",
+          "text": "ARGOS Portaria: Aline Ferreira Santos, a DOCA-03 acaba de vagar! Avance com o veículo HGR-5A20 pela balança rodoviária e encoste na DOCA-03 (PRT-2026-102).",
+          "timestamp": "2026-11-29T22:56:53.981Z"
+        },
+        {
+          "id": "wa-ed906ca8",
+          "direction": "enviada",
+          "text": "ARGOS Portaria: Encoste confirmado na DOCA-03. Ticket ARG-2026-417 aberto automaticamente para operação em doca.",
+          "timestamp": "2026-11-29T22:56:57.714Z"
+        }
+      ]
+    }
+  ],
+  "nextGateSeq": 124,
+  "riskNotifications": [],
+  "riskOccurrences": [
+    {
+      "id": "occ-seed-01",
+      "ticketId": "gps-base-02",
+      "ticketCode": "GPS-ARG-102",
+      "vehiclePlate": "HGR-5A20",
+      "driverName": "Aline Ferreira Santos",
+      "level": "moderado",
+      "category": "alerta_termico",
+      "summary": "Elevação de +1,7°C no baú refrigerado próximo a Guaratinguetá (Via Dutra).",
+      "actionTaken": "Central GR acionou condutora para checagem do termostato e vedação de porta.",
+      "createdBy": "Central GR Argos",
+      "createdAt": "2026-11-29T00:09:12.189Z",
+      "resolved": false
+    }
+  ],
+  "nextGrReleaseSeq": 519,
+  "mapClients": [
+    {
+      "id": "cli-seed-01",
+      "name": "CEASA Rio de Janeiro — Pavilhão 04",
+      "category": "ceasa_atacado",
+      "locationMode": "cep",
+      "cep": "21230-000",
+      "address": "Av. Brasil, 19001 — Irajá",
+      "cityState": "Rio de Janeiro - RJ",
+      "lat": -22.8331,
+      "lng": -43.3212,
+      "phone": "(21) 3372-4100",
+      "notes": "Recebimento diário de folhosas e legumes da Serra (02h às 08h).",
+      "createdBy": "Sistema ARGOS",
+      "createdAt": "2026-11-29T00:37:41.766Z"
+    },
+    {
+      "id": "cli-seed-02",
+      "name": "Hortifruti Serra Teresópolis",
+      "category": "hortifruti",
+      "locationMode": "cep",
+      "cep": "25953-000",
+      "address": "Av. Lúcio Meira — Várzea",
+      "cityState": "Teresópolis - RJ",
+      "lat": -22.4123,
+      "lng": -42.9657,
+      "phone": "(21) 2642-8810",
+      "notes": "Doca lateral refrigerada para descarga rápida.",
+      "createdBy": "Sistema ARGOS",
+      "createdAt": "2026-11-29T00:37:41.766Z"
+    },
+    {
+      "id": "cli-seed-03",
+      "name": "Atacadão Polo Nova Friburgo",
+      "category": "supermercado",
+      "locationMode": "cep",
+      "cep": "28610-001",
+      "address": "Av. Alberto Braune — Centro",
+      "cityState": "Nova Friburgo - RJ",
+      "lat": -22.2819,
+      "lng": -42.5311,
+      "phone": "(22) 2522-4490",
+      "notes": "Rota RJ-130 com coleta de orgânicos no retorno.",
+      "createdBy": "Sistema ARGOS",
+      "createdAt": "2026-11-29T00:37:41.766Z"
+    },
+    {
+      "id": "cli-seed-04",
+      "name": "Distribuidor Serra Petrópolis (Itaipava)",
+      "category": "distribuidor",
+      "locationMode": "latlng",
+      "cep": "25740-000",
+      "address": "Estrada União e Indústria — Itaipava",
+      "cityState": "Petrópolis - RJ",
+      "lat": -22.3921,
+      "lng": -43.1338,
+      "phone": "(24) 2222-3190",
+      "notes": "Ponto estratégico para redistribuição na BR-040.",
+      "createdBy": "Sistema ARGOS",
+      "createdAt": "2026-11-29T00:37:41.766Z"
+    }
+  ],
+  "savedRoutes": [],
+  "transportNoteLinks": [
+    {
+      "chaveAcesso": "35261198765432000198550010000001081195964336",
+      "ticketId": "tkt-ae8cb93e8fe8",
+      "linkedBy": "rafael",
+      "linkedAt": "2026-11-30T00:14:16.138Z"
+    },
+    {
+      "chaveAcesso": "35261112345678000195550010000001081708707010",
+      "ticketId": "tkt-4ab53d5af7c3",
+      "linkedBy": "rafael",
+      "linkedAt": "2026-11-30T00:14:14.454Z"
+    },
+    {
+      "chaveAcesso": "35261198765432000198550010000001091331570796",
+      "ticketId": "tkt-ae8cb93e8fe8",
+      "linkedBy": "rafael",
+      "linkedAt": "2026-11-30T00:14:12.672Z"
+    },
+    {
+      "chaveAcesso": "35261112345678000195550010000001091839418917",
+      "ticketId": "tkt-ae8cb93e8fe8",
+      "linkedBy": "rafael",
+      "linkedAt": "2026-11-30T00:14:10.891Z"
+    },
+    {
+      "chaveAcesso": "35261198765432000198550010000001071270919975",
+      "ticketId": "tkt-466046e99cc4",
+      "linkedBy": "rafael",
+      "linkedAt": "2026-11-30T00:06:19.876Z"
+    },
+    {
+      "chaveAcesso": "35261112345678000195550010000001071247820867",
+      "ticketId": "tkt-ae8cb93e8fe8",
+      "linkedBy": "rafael",
+      "linkedAt": "2026-11-30T00:06:17.724Z"
+    },
+    {
+      "chaveAcesso": "35261198765432000198550010000001041120992240",
+      "ticketId": "tkt-466046e99cc4",
+      "linkedBy": "rafael",
+      "linkedAt": "2026-11-30T00:05:31.051Z"
+    },
+    {
+      "chaveAcesso": "35261198765432000198550010000001051591758124",
+      "ticketId": "tkt-4ab53d5af7c3",
+      "linkedBy": "rafael",
+      "linkedAt": "2026-11-30T00:05:28.255Z"
+    },
+    {
+      "chaveAcesso": "35261112345678000195550010000001051169930526",
+      "ticketId": "tkt-ae8cb93e8fe8",
+      "linkedBy": "rafael",
+      "linkedAt": "2026-11-30T00:05:26.477Z"
+    },
+    {
+      "chaveAcesso": "35261198765432000198550010000001061709513656",
+      "ticketId": "tkt-4ab53d5af7c3",
+      "linkedBy": "rafael",
+      "linkedAt": "2026-11-30T00:05:24.562Z"
+    },
+    {
+      "chaveAcesso": "35261112345678000195550010000001061941384213",
+      "ticketId": "tkt-ae8cb93e8fe8",
+      "linkedBy": "rafael",
+      "linkedAt": "2026-11-30T00:05:10.185Z"
+    }
+  ]
+}

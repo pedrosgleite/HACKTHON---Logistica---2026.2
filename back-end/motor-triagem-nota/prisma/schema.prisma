@@ -1,0 +1,61 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum CategoriaTransporte {
+  ENTREGA
+  COLETA
+}
+
+enum TipoFrota {
+  PROPRIA
+  TERCEIRO
+}
+
+enum TipoOperacaoLogistica {
+  DISTRIBUICAO
+  TRANSFERENCIA
+  FILIAL
+}
+
+enum StatusTriagemNota {
+  TRIADA_PENDENTE // Nota aprovada na triagem, aguardando alocação automática a um ticket
+  EM_PROCESSAMENTO // Nota já selecionada/vinculada pelo módulo seguinte
+  CONCLUIDA       // Fluxo da nota finalizado
+  CANCELADA
+}
+
+model PainelNotaTransporte {
+  id                  String                @id @default(uuid())
+  chaveAcesso         String                @unique @db.VarChar(44)
+  erpOrigem           String
+  numeroNota          Int
+  serie               Int                   @default(1)
+  categoriaTransporte CategoriaTransporte   // Somente ENTREGA ou COLETA
+  tipoFrota           TipoFrota             // PROPRIA ou TERCEIRO
+  tipoOperacao        TipoOperacaoLogistica // DISTRIBUICAO, TRANSFERENCIA ou FILIAL
+  placaVeiculo        String?               @db.VarChar(10)
+  cnpjTransportadora  String?               @db.VarChar(14)
+  nomeTransportadora  String?
+  clienteOuDestino    String
+  ufDestino           String                @db.VarChar(2)
+  valorTotal          Decimal               @db.Decimal(12, 2)
+  pesoBrutoKg         Decimal               @db.Decimal(10, 3)
+  quantidadeVolumes   Int
+  itens               Json                  @default("[]")
+  itensExtraidosEm    DateTime?
+  statusNota          StatusTriagemNota     @default(TRIADA_PENDENTE)
+  dataEmissaoNota     DateTime
+  triadoEm            DateTime              @default(now())
+  atualizadoEm        DateTime              @updatedAt
+
+  @@index([categoriaTransporte, statusNota])
+  @@index([tipoFrota, tipoOperacao])
+  @@index([triadoEm])
+  @@map("painel_notas_transporte")
+}

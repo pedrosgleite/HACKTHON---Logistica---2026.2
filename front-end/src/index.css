@@ -1,0 +1,109 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-argos-navy: #071426;
+  --color-argos-deep: #0b1c33;
+  --color-argos-blue: #102a43;
+  --color-argos-surface: #13314f;
+  --color-argos-azure: #1677ff;
+  --color-argos-cyan: #36cfff;
+  --color-argos-white: #f4f7fb;
+
+  --font-display: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  --font-sans: "Inter", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    background-color: #071426;
+    color: #f4f7fb;
+    font-family: var(--font-sans);
+  }
+
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+}
+
+.argos-btn-glow {
+  box-shadow: 0 0 0 1px rgba(54, 207, 255, 0.28), 0 6px 20px -4px rgba(22, 119, 255, 0.42);
+}
+
+.argos-btn-glow:hover {
+  box-shadow: 0 0 0 1px rgba(54, 207, 255, 0.48), 0 8px 24px -3px rgba(22, 119, 255, 0.58);
+}
+
+.argos-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.argos-scrollbar::-webkit-scrollbar-track {
+  background: rgba(7, 20, 38, 0.6);
+}
+
+.argos-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(54, 207, 255, 0.24);
+  border-radius: 999px;
+}
+
+.argos-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(54, 207, 255, 0.42);
+}
+
+/* Leaflet GPS Map dark architectural theme overrides */
+.argos-leaflet-map.leaflet-container {
+  background-color: #071426;
+  font-family: var(--font-sans);
+}
+
+.argos-leaflet-map .leaflet-control-zoom {
+  border: 1px solid rgba(54, 207, 255, 0.25) !important;
+  border-radius: 12px !important;
+  overflow: hidden;
+  box-shadow: 0 10px 25px rgba(3, 10, 20, 0.55) !important;
+}
+
+.argos-leaflet-map .leaflet-control-zoom a {
+  background-color: #0b1c33 !important;
+  color: #cfe0f0 !important;
+  border-bottom: 1px solid rgba(54, 207, 255, 0.16) !important;
+  width: 32px !important;
+  height: 32px !important;
+  line-height: 32px !important;
+}
+
+.argos-leaflet-map .leaflet-control-zoom a:hover {
+  background-color: #102a43 !important;
+  color: #36cfff !important;
+}
+
+.argos-leaflet-map .leaflet-control-attribution {
+  background: rgba(7, 20, 38, 0.78) !important;
+  color: #7f9eb8 !important;
+  font-size: 10px !important;
+}
+
+.argos-leaflet-map .leaflet-control-attribution a {
+  color: #94b8d8 !important;
+}
+
+.argos-leaflet-map .leaflet-popup-content-wrapper,
+.argos-leaflet-map .leaflet-popup-tip {
+  background-color: #0b1c33 !important;
+  color: #f4f7fb !important;
+  border: 1px solid rgba(54, 207, 255, 0.28);
+  box-shadow: 0 16px 36px rgba(3, 10, 20, 0.7) !important;
+}
+
+.argos-leaflet-map .leaflet-popup-content {
+  margin: 12px 14px !important;
+}
+

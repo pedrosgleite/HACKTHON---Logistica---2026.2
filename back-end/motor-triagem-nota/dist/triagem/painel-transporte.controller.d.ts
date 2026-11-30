@@ -1,0 +1,53 @@
+import { PrismaService } from '../prisma/prisma.service';
+export declare class PainelTransporteController {
+    private readonly prisma;
+    constructor(prisma: PrismaService);
+    listarNotas(): import("@prisma/client").Prisma.PrismaPromise<{
+        valorTotal: import("@prisma/client/runtime/library").Decimal;
+        id: string;
+        chaveAcesso: string;
+        erpOrigem: string;
+        numeroNota: number;
+        serie: number;
+        categoriaTransporte: import("@prisma/client").$Enums.CategoriaTransporte;
+        tipoFrota: import("@prisma/client").$Enums.TipoFrota;
+        tipoOperacao: import("@prisma/client").$Enums.TipoOperacaoLogistica;
+        placaVeiculo: string | null;
+        cnpjTransportadora: string | null;
+        nomeTransportadora: string | null;
+        clienteOuDestino: string;
+        ufDestino: string;
+        pesoBrutoKg: import("@prisma/client/runtime/library").Decimal;
+        quantidadeVolumes: number;
+        itens: import("@prisma/client/runtime/library").JsonValue;
+        itensExtraidosEm: Date | null;
+        statusNota: import("@prisma/client").$Enums.StatusTriagemNota;
+        dataEmissaoNota: Date;
+        triadoEm: Date;
+        atualizadoEm: Date;
+    }[]>;
+    associarPlaca(id: string, placaInformada: unknown, token: string | undefined): Promise<{
+        valorTotal: import("@prisma/client/runtime/library").Decimal;
+        id: string;
+        chaveAcesso: string;
+        erpOrigem: string;
+        numeroNota: number;
+        serie: number;
+        categoriaTransporte: import("@prisma/client").$Enums.CategoriaTransporte;
+        tipoFrota: import("@prisma/client").$Enums.TipoFrota;
+        tipoOperacao: import("@prisma/client").$Enums.TipoOperacaoLogistica;
+        placaVeiculo: string | null;
+        cnpjTransportadora: string | null;
+        nomeTransportadora: string | null;
+        clienteOuDestino: string;
+        ufDestino: string;
+        pesoBrutoKg: import("@prisma/client/runtime/library").Decimal;
+        quantidadeVolumes: number;
+        itens: import("@prisma/client/runtime/library").JsonValue;
+        itensExtraidosEm: Date | null;
+        statusNota: import("@prisma/client").$Enums.StatusTriagemNota;
+        dataEmissaoNota: Date;
+        triadoEm: Date;
+        atualizadoEm: Date;
+    }>;
+}
