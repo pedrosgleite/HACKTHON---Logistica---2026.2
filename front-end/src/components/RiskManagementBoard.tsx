@@ -35,6 +35,7 @@ import type {
   RouteRiskLevel,
   RouteRiskOccurrence,
 } from '../types/logistics.ts';
+import { useLanguage } from '../i18n.tsx';
 
 interface RiskManagementBoardProps {
   gateEntries: GateEntry[];
@@ -72,6 +73,7 @@ export function RiskManagementBoard({
   onTrackVehicleInGps,
   onGoToPortaria,
 }: RiskManagementBoardProps) {
+  const { t } = useLanguage();
   const [section, setSection] = useState<RiskSection>('analise');
   const [queueFilter, setQueueFilter] = useState<QueueFilter>('pendentes');
   const [selectedEntryId, setSelectedEntryId] = useState<string | null>(null);
@@ -84,6 +86,7 @@ export function RiskManagementBoard({
   const [decisionFeedback, setDecisionFeedback] = useState<{
     tone: 'approved' | 'blocked';
     message: string;
+    values?: Record<string, string | number>;
   } | null>(null);
 
   // Preventive route monitoring occurrence form
@@ -171,11 +174,13 @@ export function RiskManagementBoard({
         decision === 'aprovado'
           ? {
               tone: 'approved',
-              message: `Liberação de Risco emitida para ${selectedEntry.vehiclePlate}. SMS e WhatsApp com link do sistema disparados ao condutor.`,
+              message: 'Liberação de Risco emitida para {plate}. SMS e WhatsApp com link do sistema disparados ao condutor.',
+              values: { plate: selectedEntry.vehiclePlate },
             }
           : {
               tone: 'blocked',
-              message: `Entrada de ${selectedEntry.vehiclePlate} bloqueada pelo GR. Notificação enviada ao ADM Logístico.`,
+              message: 'Entrada de {plate} bloqueada pelo GR. Notificação enviada ao ADM Logístico.',
+              values: { plate: selectedEntry.vehiclePlate },
             },
       );
       setDecisionReason('');
@@ -224,20 +229,20 @@ export function RiskManagementBoard({
         <div className="flex flex-wrap items-end justify-between gap-3 border-b border-[#36CFFF]/15 pb-3.5">
           <div>
             <p className="text-xs font-medium text-[#36CFFF]">
-              RAIA 5 · Central de Vigilância Argos Panoptes
+              {t('RAIA 5 · Central de Vigilância Argos Panoptes')}
             </p>
             <h1 className="mt-0.5 font-display text-xl font-bold text-[#F4F7FB]">
-              Gerenciamento de Risco (GR)
+              {t('Gerenciamento de Risco (GR)')}
             </h1>
             <p className="mt-0.5 text-xs text-[#94B8D8]">
-              Análise pré-entrada de Cavalo, Carreta e Condutor, liberação de SMS/WhatsApp, bloqueio com alerta ao ADM e monitoramento preventivo em rota.
+              {t('Análise pré-entrada de Cavalo, Carreta e Condutor, liberação de SMS/WhatsApp, bloqueio com alerta ao ADM e monitoramento preventivo em rota.')}
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5">
             <div
               role="tablist"
-              aria-label="Seções do Gerenciamento de Risco"
+              aria-label={t('Seções do Gerenciamento de Risco')}
               className="flex items-center gap-1 rounded-xl border border-[#36CFFF]/18 bg-[#0B1C33] p-1"
             >
               <button
@@ -252,7 +257,7 @@ export function RiskManagementBoard({
                 }`}
               >
                 <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Análise Pré-Entrada ({kpis.pendingAnalysis})</span>
+                <span>{t('Análise Pré-Entrada')} ({kpis.pendingAnalysis})</span>
               </button>
               <button
                 type="button"
@@ -266,7 +271,7 @@ export function RiskManagementBoard({
                 }`}
               >
                 <Radar className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Monitoramento em Rota ({kpis.monitoredInRoute})</span>
+                <span>{t('Monitoramento em Rota')} ({kpis.monitoredInRoute})</span>
               </button>
             </div>
 
@@ -280,7 +285,7 @@ export function RiskManagementBoard({
                 className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`}
                 aria-hidden="true"
               />
-              <span>Sincronizar</span>
+              <span>{t('Sincronizar')}</span>
             </button>
           </div>
         </div>
@@ -288,19 +293,19 @@ export function RiskManagementBoard({
         {/* Clean Unboxed KPI Strip */}
         <div className="grid grid-cols-2 gap-5 border-b border-[#36CFFF]/15 pb-3.5 md:grid-cols-4">
           <div>
-            <div className="text-xs text-[#94B8D8]">Aguardando Análise GR</div>
+            <div className="text-xs text-[#94B8D8]">{t('Aguardando Análise GR')}</div>
             <div className="mt-0.5 font-mono text-2xl font-semibold tabular-nums text-[#A78BFA]">
               {kpis.pendingAnalysis}
             </div>
           </div>
           <div className="border-l border-[#36CFFF]/12 pl-5">
-            <div className="text-xs text-[#94B8D8]">Liberações Emitidas</div>
+            <div className="text-xs text-[#94B8D8]">{t('Liberações Emitidas')}</div>
             <div className="mt-0.5 font-mono text-2xl font-semibold tabular-nums text-emerald-400">
               {kpis.approvedReleases}
             </div>
           </div>
           <div className="border-l border-[#36CFFF]/12 pl-5">
-            <div className="text-xs text-[#94B8D8]">Bloqueios (ADM Notificado)</div>
+            <div className="text-xs text-[#94B8D8]">{t('Bloqueios (ADM Notificado)')}</div>
             <div
               className={`mt-0.5 font-mono text-2xl font-semibold tabular-nums ${
                 kpis.blockedEntries > 0 ? 'text-rose-400' : 'text-[#94B8D8]'
@@ -310,12 +315,12 @@ export function RiskManagementBoard({
             </div>
           </div>
           <div className="border-l border-[#36CFFF]/12 pl-5">
-            <div className="text-xs text-[#94B8D8]">Viagens sob Vigilância GR</div>
+            <div className="text-xs text-[#94B8D8]">{t('Viagens sob Vigilância GR')}</div>
             <div className="mt-0.5 font-mono text-2xl font-semibold tabular-nums text-[#36CFFF]">
               {kpis.monitoredInRoute}
               {kpis.criticalRouteRisks > 0 && (
                 <span className="ml-2 text-xs font-medium text-rose-400">
-                  ({kpis.criticalRouteRisks} crítico)
+                  ({kpis.criticalRouteRisks} {t('crítico')})
                 </span>
               )}
             </div>
@@ -331,13 +336,13 @@ export function RiskManagementBoard({
                 : 'border-rose-400/35 bg-rose-950/35 text-rose-200'
             }`}
           >
-            <span>{decisionFeedback.message}</span>
+            <span>{t(decisionFeedback.message, decisionFeedback.values)}</span>
             <button
               type="button"
               onClick={() => setDecisionFeedback(null)}
               className="text-[11px] font-medium opacity-80 hover:opacity-100"
             >
-              Fechar
+              {t('Fechar')}
             </button>
           </div>
         )}
@@ -347,7 +352,7 @@ export function RiskManagementBoard({
             role="alert"
             className="rounded-xl border border-amber-400/35 bg-[#102A43] px-4 py-3 text-xs text-amber-300"
           >
-            {error}
+            {t(error)}
           </div>
         )}
 
@@ -355,14 +360,14 @@ export function RiskManagementBoard({
         {unreadNotifications.length > 0 && (
           <div
             role="region"
-            aria-label="Alertas de bloqueio GR enviados ao ADM Logístico"
+            aria-label={t('Alertas de bloqueio GR enviados ao ADM Logístico')}
             className="rounded-2xl border border-rose-400/35 bg-rose-950/30 p-4"
           >
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2 text-xs font-semibold text-rose-300">
                 <BellRing className="h-4 w-4" aria-hidden="true" />
                 <span>
-                  Notificações de Bloqueio enviadas ao ADM Logístico ({unreadNotifications.length})
+                  {t('Notificações de Bloqueio enviadas ao ADM Logístico')} ({unreadNotifications.length})
                 </span>
               </div>
             </div>
@@ -380,14 +385,14 @@ export function RiskManagementBoard({
                     <span className="text-[#94B8D8]">
                       ({noti.protocol} · {noti.driverName})
                     </span>
-                    <div className="mt-0.5 text-rose-200">Motivo GR: {noti.reason}</div>
+                    <div className="mt-0.5 text-rose-200">{t('Motivo GR:')} {t(noti.reason)}</div>
                   </div>
                   <button
                     type="button"
                     onClick={() => void onAcknowledgeNotification(noti.id)}
                     className="whitespace-nowrap rounded-lg border border-rose-400/35 bg-rose-950/60 px-3 py-1.5 text-[11px] font-medium text-rose-100 hover:bg-rose-900/60"
                   >
-                    Dar Ciência ADM
+                    {t('Dar Ciência ADM')}
                   </button>
                 </div>
               ))}
@@ -402,16 +407,16 @@ export function RiskManagementBoard({
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
             {/* Left Queue Column */}
             <section
-              aria-label="Fila de análise de risco de portaria"
+              aria-label={t('Fila de análise de risco de portaria')}
               className="flex flex-col rounded-2xl border border-[#36CFFF]/16 bg-[#0B1C33] p-5 lg:col-span-5"
             >
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#36CFFF]/12 pb-3.5">
                 <div>
                   <h2 className="font-display text-sm font-semibold text-[#F4F7FB]">
-                    Fila de Análise de Risco
+                    {t('Fila de Análise de Risco')}
                   </h2>
                   <p className="text-[11px] text-[#94B8D8]">
-                    Selecione um conjunto da portaria para emitir Liberação ou Bloqueio
+                    {t('Selecione um conjunto da portaria para emitir Liberação ou Bloqueio')}
                   </p>
                 </div>
               </div>
@@ -419,14 +424,14 @@ export function RiskManagementBoard({
               <div
                 className="mt-3 flex flex-wrap gap-1 rounded-xl border border-[#36CFFF]/15 bg-[#071426] p-1"
                 role="tablist"
-                aria-label="Filtrar fila de análise GR"
+                aria-label={t('Filtrar fila de análise GR')}
               >
                 {(
                   [
-                    { value: 'pendentes', label: `Pendentes (${kpis.pendingAnalysis})` },
-                    { value: 'bloqueados', label: `Bloqueados (${kpis.blockedEntries})` },
-                    { value: 'aprovados', label: 'Aprovados' },
-                    { value: 'todos', label: 'Todos' },
+                    { value: 'pendentes', label: `${t('Pendentes')} (${kpis.pendingAnalysis})` },
+                    { value: 'bloqueados', label: `${t('Bloqueados')} (${kpis.blockedEntries})` },
+                    { value: 'aprovados', label: t('Aprovados') },
+                    { value: 'todos', label: t('Todos') },
                   ] as { value: QueueFilter; label: string }[]
                 ).map((tab) => (
                   <button
@@ -449,7 +454,7 @@ export function RiskManagementBoard({
               <div className="argos-scrollbar mt-3 max-h-[540px] space-y-2.5 overflow-y-auto pr-1">
                 {filteredGateQueue.length === 0 ? (
                   <div className="rounded-xl border border-[#36CFFF]/12 bg-[#071426] px-4 py-8 text-center text-xs text-[#94B8D8]">
-                    Nenhum veículo neste filtro de análise GR. Registre uma chegada de terceiro na Portaria para iniciar nova análise.
+                    {t('Nenhum veículo neste filtro de análise GR. Registre uma chegada de terceiro na Portaria para iniciar nova análise.')}
                   </div>
                 ) : (
                   filteredGateQueue.map((entry) => {
@@ -487,10 +492,10 @@ export function RiskManagementBoard({
                             }`}
                           >
                             {grStatus === 'aprovado'
-                              ? entry.riskAssessment.releaseCode ?? 'Aprovado'
+                              ? entry.riskAssessment.releaseCode ?? t('Aprovado')
                               : grStatus === 'reprovado'
-                                ? 'Bloqueado GR'
-                                : 'Análise Pendente'}
+                                ? t('Bloqueado GR')
+                                : t('Análise Pendente')}
                           </span>
                         </div>
                         <div className="mt-1 text-xs font-medium text-[#E2ECF5]">
@@ -501,11 +506,11 @@ export function RiskManagementBoard({
                           <span>
                             {entry.protocol} ·{' '}
                             {entry.vehicleCombination === 'cavalo_carreta'
-                              ? 'Cavalo + Carreta'
-                              : 'Veículo Simples'}
+                              ? t('Cavalo + Carreta')
+                              : t('Veículo Simples')}
                           </span>
                           <span className={GATE_STATUS_META[entry.status].colorClass}>
-                            {GATE_STATUS_META[entry.status].label}
+                            {t(GATE_STATUS_META[entry.status].label)}
                           </span>
                         </div>
                       </button>
@@ -517,13 +522,13 @@ export function RiskManagementBoard({
 
             {/* Right Workstation Column */}
             <section
-              aria-label="Estação de análise de risco Cavalo, Carreta e Condutor"
+              aria-label={t('Estação de análise de risco Cavalo, Carreta e Condutor')}
               className="rounded-2xl border border-[#36CFFF]/18 bg-[#102A43] p-5 sm:p-6 lg:col-span-7"
             >
               {!selectedEntry ? (
                 <div className="flex h-full min-h-[360px] flex-col items-center justify-center text-center text-sm text-[#94B8D8]">
                   <ShieldCheck className="h-8 w-8 text-[#36CFFF]/50" aria-hidden="true" />
-                  <p className="mt-3">Selecione um registro à esquerda para auditar o risco.</p>
+                  <p className="mt-3">{t('Selecione um registro à esquerda para auditar o risco.')}</p>
                 </div>
               ) : (
                 <div className="space-y-5">
@@ -535,7 +540,7 @@ export function RiskManagementBoard({
                         </span>
                         {selectedEntry.trailerPlate && (
                           <span className="font-mono text-xs text-[#36CFFF]">
-                            Carreta {selectedEntry.trailerPlate}
+                            {t('Carreta')} {selectedEntry.trailerPlate}
                           </span>
                         )}
                         <span aria-hidden="true" className="text-[#5F7E9B]">
@@ -545,14 +550,14 @@ export function RiskManagementBoard({
                       </div>
                       <p className="mt-1 text-xs text-[#CFE0F0]">
                         {selectedEntry.fleetType === 'propria'
-                          ? 'Frota Própria (Da Casa)'
-                          : 'Frota Terceirizada'}{' '}
+                          ? t('Frota Própria (Da Casa)')
+                          : t('Frota Terceirizada')}{' '}
                         · {selectedEntry.carrierName}
                       </p>
                     </div>
 
                     <div className="text-right">
-                      <div className="text-[11px] text-[#94B8D8]">Score de Conformidade GR</div>
+                      <div className="text-[11px] text-[#94B8D8]">{t('Score de Conformidade GR')}</div>
                       <div
                         className={`font-mono text-2xl font-bold tabular-nums ${
                           liveScore >= 85
@@ -572,7 +577,7 @@ export function RiskManagementBoard({
                     <div className="rounded-xl border border-[#36CFFF]/15 bg-[#071426] p-3.5">
                       <div className="flex items-center gap-1.5 text-[11px] font-semibold text-[#36CFFF]">
                         <Truck className="h-3.5 w-3.5" aria-hidden="true" />
-                        <span>1. Cavalo Mecânico</span>
+                        <span>{t('1. Cavalo Mecânico')}</span>
                       </div>
                       <div className="mt-1.5 font-mono text-sm font-bold text-[#F4F7FB]">
                         {selectedEntry.vehiclePlate}
@@ -585,24 +590,24 @@ export function RiskManagementBoard({
                     <div className="rounded-xl border border-[#36CFFF]/15 bg-[#071426] p-3.5">
                       <div className="flex items-center gap-1.5 text-[11px] font-semibold text-[#36CFFF]">
                         <Truck className="h-3.5 w-3.5" aria-hidden="true" />
-                        <span>2. Carreta Acoplada</span>
+                        <span>{t('2. Carreta Acoplada')}</span>
                       </div>
                       <div className="mt-1.5 font-mono text-sm font-bold text-[#F4F7FB]">
                         {selectedHasTrailer && selectedEntry.trailerPlate
                           ? selectedEntry.trailerPlate
-                          : 'Sem Carreta'}
+                          : t('Sem Carreta')}
                       </div>
                       <div className="mt-0.5 text-[11px] text-[#94B8D8]">
                         {selectedHasTrailer
-                          ? 'Conjunto Cavalo + Carreta'
-                          : 'Veículo Simples / Só Cavalo'}
+                          ? t('Conjunto Cavalo + Carreta')
+                          : t('Veículo Simples / Só Cavalo')}
                       </div>
                     </div>
 
                     <div className="rounded-xl border border-[#36CFFF]/15 bg-[#071426] p-3.5">
                       <div className="flex items-center gap-1.5 text-[11px] font-semibold text-[#36CFFF]">
                         <UserCheck className="h-3.5 w-3.5" aria-hidden="true" />
-                        <span>3. Condutor</span>
+                        <span>{t('3. Condutor')}</span>
                       </div>
                       <div className="mt-1.5 truncate text-sm font-bold text-[#F4F7FB]">
                         {selectedEntry.driverName}
@@ -616,36 +621,42 @@ export function RiskManagementBoard({
                   {/* Interactive Risk Checklist */}
                   <div className="space-y-2.5 rounded-xl border border-[#36CFFF]/15 bg-[#071426] p-4">
                     <div className="text-xs font-semibold text-[#F4F7FB]">
-                      Checklist Obrigatório de Gerenciamento de Risco
+                      {t('Checklist Obrigatório de Gerenciamento de Risco')}
                     </div>
                     <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                       {(
                         [
                           {
                             key: 'cavaloOk',
-                            label: `Cavalo Mecânico (${selectedEntry.vehiclePlate}) sem sinistro/restrição`,
+                            label: t('Cavalo Mecânico ({plate}) sem sinistro/restrição', {
+                              plate: selectedEntry.vehiclePlate,
+                            }),
                             disabled: false,
                           },
                           {
                             key: 'carretaOk',
                             label: selectedHasTrailer
-                              ? `Carreta (${selectedEntry.trailerPlate ?? 'N/D'}) regularizada`
-                              : 'Carreta não aplicável (Veículo Simples)',
+                              ? t('Carreta ({plate}) regularizada', {
+                                  plate: selectedEntry.trailerPlate ?? 'N/D',
+                                })
+                              : t('Carreta não aplicável (Veículo Simples)'),
                             disabled: !selectedHasTrailer,
                           },
                           {
                             key: 'condutorOk',
-                            label: `Condutor (${selectedEntry.driverName}) — CNH e perfil validados`,
+                            label: t('Condutor ({name}) — CNH e perfil validados', {
+                              name: selectedEntry.driverName,
+                            }),
                             disabled: false,
                           },
                           {
                             key: 'rntrcValid',
-                            label: 'RNTRC / ANTT e cadastro da transportadora ativos',
+                            label: t('RNTRC / ANTT e cadastro da transportadora ativos'),
                             disabled: false,
                           },
                           {
                             key: 'rastreadorAtivo',
-                            label: 'Espelhamento de rastreador satelital validado',
+                            label: t('Espelhamento de rastreador satelital validado'),
                             disabled: false,
                           },
                         ] as { key: keyof RiskChecklist; label: string; disabled: boolean }[]
@@ -680,7 +691,7 @@ export function RiskManagementBoard({
                       })}
                     </div>
                     {decisionErrors.checklist && (
-                      <p className="text-xs text-amber-300">{decisionErrors.checklist}</p>
+                      <p className="text-xs text-amber-300">{t(decisionErrors.checklist)}</p>
                     )}
                   </div>
 
@@ -692,7 +703,7 @@ export function RiskManagementBoard({
                         <div className="flex items-center gap-2 font-semibold text-emerald-300">
                           <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
                           <span>
-                            Liberação de Risco Emitida:{' '}
+                            {t('Liberação de Risco Emitida:')}{' '}
                             <span className="font-mono">
                               {selectedEntry.riskAssessment?.releaseCode ?? 'APROVADO'}
                             </span>
@@ -700,11 +711,11 @@ export function RiskManagementBoard({
                         </div>
                         <p className="text-[#CFE0F0]">
                           {selectedEntry.riskAssessment?.reason ||
-                            'SMS e WhatsApp com link do sistema disparados ao condutor.'}
+                            t('SMS e WhatsApp com link do sistema disparados ao condutor.')}
                         </p>
                         <p className="text-[11px] text-[#94B8D8]">
-                          Analista: {selectedEntry.riskAssessment?.analystName ?? 'Central GR'} ·
-                          Status atual na Portaria: {GATE_STATUS_META[selectedEntry.status].label}
+                          {t('Analista:')} {selectedEntry.riskAssessment?.analystName ?? t('Central GR')} ·
+                          {t('Status atual na Portaria:')} {t(GATE_STATUS_META[selectedEntry.status].label)}
                         </p>
                       </div>
                       <button
@@ -712,7 +723,7 @@ export function RiskManagementBoard({
                         onClick={onGoToPortaria}
                         className="whitespace-nowrap rounded-xl border border-[#36CFFF]/35 bg-[#071426] px-3.5 py-2 text-xs font-semibold text-[#36CFFF] hover:border-[#36CFFF]/70"
                       >
-                        Acompanhar na Portaria
+                        {t('Acompanhar na Portaria')}
                       </button>
                     </div>
                   ) : (
@@ -720,13 +731,13 @@ export function RiskManagementBoard({
                       {selectedEntry.status === 'bloqueado_gr' && (
                         <div className="rounded-xl border border-rose-400/35 bg-rose-950/35 px-4 py-3 text-xs text-rose-200">
                           <div className="font-semibold text-rose-300">
-                            Entrada Bloqueada pelo Gerenciamento de Risco · ADM Logístico Notificado
+                            {t('Entrada Bloqueada pelo Gerenciamento de Risco · ADM Logístico Notificado')}
                           </div>
                           <p className="mt-0.5">
-                            Motivo registrado: {selectedEntry.riskAssessment?.reason}
+                            {t('Motivo registrado:')} {t(selectedEntry.riskAssessment?.reason ?? '')}
                           </p>
                           <p className="mt-1 text-[11px] text-rose-300/80">
-                            Caso a pendência seja regularizada, você pode reanalisar e emitir a liberação abaixo.
+                            {t('Caso a pendência seja regularizada, você pode reanalisar e emitir a liberação abaixo.')}
                           </p>
                         </div>
                       )}
@@ -736,18 +747,18 @@ export function RiskManagementBoard({
                           htmlFor="gr-decision-reason"
                           className="mb-1 block text-xs font-medium text-[#CFE0F0]"
                         >
-                          Parecer do Analista GR (obrigatório para reprovação/bloqueio)
+                          {t('Parecer do Analista GR (obrigatório para reprovação/bloqueio)')}
                         </label>
                         <textarea
                           id="gr-decision-reason"
                           rows={2}
                           value={decisionReason}
                           onChange={(e) => setDecisionReason(e.target.value)}
-                          placeholder="Ex.: Documentação validada sem restrições ou motivo detalhado do bloqueio para o ADM Logístico..."
+                          placeholder={t('Ex.: Documentação validada sem restrições ou motivo detalhado do bloqueio para o ADM Logístico...')}
                           className="w-full rounded-xl border border-[#36CFFF]/20 bg-[#071426] px-3.5 py-2 text-xs text-[#F4F7FB] placeholder:text-[#5F7E9B] focus:border-[#36CFFF] focus:outline-none"
                         />
                         {decisionErrors.reason && (
-                          <p className="mt-1 text-xs text-amber-300">{decisionErrors.reason}</p>
+                          <p className="mt-1 text-xs text-amber-300">{t(decisionErrors.reason)}</p>
                         )}
                       </div>
 
@@ -759,7 +770,7 @@ export function RiskManagementBoard({
                           className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl border border-rose-400/45 bg-rose-950/70 px-4 py-2.5 text-xs font-semibold text-rose-200 transition-colors hover:bg-rose-900/70 disabled:opacity-50"
                         >
                           <XCircle className="h-4 w-4" aria-hidden="true" />
-                          <span>Reprovar e Bloquear Entrada</span>
+                          <span>{t('Reprovar e Bloquear Entrada')}</span>
                         </button>
 
                         <button
@@ -769,7 +780,7 @@ export function RiskManagementBoard({
                           className="argos-btn-glow inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl bg-emerald-600 px-4 py-2.5 text-xs font-semibold text-[#F4F7FB] transition-colors hover:bg-emerald-500 disabled:opacity-50"
                         >
                           <ShieldCheck className="h-4 w-4" aria-hidden="true" />
-                          <span>Aprovar e Emitir Liberação (SMS + WhatsApp)</span>
+                          <span>{t('Aprovar e Emitir Liberação (SMS + WhatsApp)')}</span>
                         </button>
                       </div>
                     </div>
@@ -787,23 +798,23 @@ export function RiskManagementBoard({
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
             {/* Active In-Route Vehicles Preventive Risk Board */}
             <section
-              aria-label="Monitoramento preventivo de viagens em rota"
+              aria-label={t('Monitoramento preventivo de viagens em rota')}
               className="space-y-3 lg:col-span-7"
             >
               <div className="flex items-center justify-between">
                 <div>
                   <h2 className="font-display text-base font-semibold text-[#F4F7FB]">
-                    Monitoramento Preventivo em Trânsito ({activeRouteVehicles.length})
+                    {t('Monitoramento Preventivo em Trânsito')} ({activeRouteVehicles.length})
                   </h2>
                   <p className="text-xs text-[#94B8D8]">
-                    Avaliação contínua de risco pós-saída da portaria até o encerramento do ticket
+                    {t('Avaliação contínua de risco pós-saída da portaria até o encerramento do ticket')}
                   </p>
                 </div>
               </div>
 
               {activeRouteVehicles.length === 0 ? (
                 <div className="rounded-2xl border border-[#36CFFF]/15 bg-[#0B1C33] px-6 py-10 text-center text-sm text-[#94B8D8]">
-                  Nenhum caminhão em trânsito no momento.
+                  {t('Nenhum caminhão em trânsito no momento.')}
                 </div>
               ) : (
                 activeRouteVehicles.map((vehicle) => {
@@ -826,21 +837,21 @@ export function RiskManagementBoard({
                             <span
                               className={`rounded-md border px-2 py-0.5 text-[10px] font-semibold ${levelMeta.badgeClass}`}
                             >
-                              {levelMeta.label}
+                              {t(levelMeta.label)}
                             </span>
                             <span
                               className={`text-[11px] font-medium ${TICKET_STATUS_META[vehicle.status].colorClass}`}
                             >
-                              {TICKET_STATUS_META[vehicle.status].label}
+                              {t(TICKET_STATUS_META[vehicle.status].label)}
                             </span>
                           </div>
                           <div className="text-xs text-[#CFE0F0]">
-                            {vehicle.productName} · Motorista:{' '}
+                            {vehicle.productName} · {t('Motorista:')}{' '}
                             <span className="font-medium text-[#F4F7FB]">{vehicle.driverName}</span>
                           </div>
                           <div className="text-[11px] text-[#94B8D8]">
-                            {vehicle.highway} · Destino: {vehicle.destination} · {vehicle.dockId} (
-                            {dockMeta.shortTag})
+                            {vehicle.highway} · {t('Destino:')} {vehicle.destination} · {vehicle.dockId} (
+                            {t(dockMeta.shortTag)})
                           </div>
                         </div>
 
@@ -850,7 +861,7 @@ export function RiskManagementBoard({
                           className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg border border-[#36CFFF]/30 bg-[#102A43] px-3 py-1.5 text-xs font-medium text-[#36CFFF] hover:border-[#36CFFF]/65"
                         >
                           <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
-                          <span>Rastrear no GPS</span>
+                          <span>{t('Rastrear no GPS')}</span>
                         </button>
                       </div>
 
@@ -860,11 +871,11 @@ export function RiskManagementBoard({
                             className={`h-3.5 w-3.5 ${levelMeta.colorClass}`}
                             aria-hidden="true"
                           />
-                          <span>{risk.flags.join(' · ')}</span>
+                          <span>{risk.flags.map((flag) => t(flag)).join(' · ')}</span>
                         </div>
                         <div className="font-mono text-[#94B8D8] tabular-nums">
                           {vehicle.speedKmh} km/h · {vehicle.currentTempC.toFixed(1)}°C ·{' '}
-                          {vehicle.remainingDistanceKm} km rest.
+                          {vehicle.remainingDistanceKm} km {t('restantes')}
                         </div>
                       </div>
                     </article>
@@ -875,7 +886,7 @@ export function RiskManagementBoard({
 
             {/* Right Column: Log Preventive Risk Occurrence + Active Feed */}
             <section
-              aria-label="Registro de ações preventivas de risco em rota"
+              aria-label={t('Registro de ações preventivas de risco em rota')}
               className="space-y-4 lg:col-span-5"
             >
               <form
@@ -885,10 +896,10 @@ export function RiskManagementBoard({
               >
                 <div className="border-b border-[#36CFFF]/12 pb-3">
                   <h2 className="font-display text-sm font-semibold text-[#F4F7FB]">
-                    Registrar Ação Preventiva em Rota
+                    {t('Registrar Ação Preventiva em Rota')}
                   </h2>
                   <p className="text-[11px] text-[#94B8D8]">
-                    Documente checagens de risco, desvios ou alertas térmicos durante a viagem
+                    {t('Documente checagens de risco, desvios ou alertas térmicos durante a viagem')}
                   </p>
                 </div>
 
@@ -897,7 +908,7 @@ export function RiskManagementBoard({
                     htmlFor="gr-occ-vehicle"
                     className="mb-1 block text-xs font-medium text-[#CFE0F0]"
                   >
-                    Veículo em Trânsito *
+                    {t('Veículo em Trânsito')} *
                   </label>
                   <select
                     id="gr-occ-vehicle"
@@ -912,7 +923,7 @@ export function RiskManagementBoard({
                     ))}
                   </select>
                   {occErrors.ticketId && (
-                    <p className="mt-1 text-xs text-amber-300">{occErrors.ticketId}</p>
+                    <p className="mt-1 text-xs text-amber-300">{t(occErrors.ticketId)}</p>
                   )}
                 </div>
 
@@ -922,7 +933,7 @@ export function RiskManagementBoard({
                       htmlFor="gr-occ-cat"
                       className="mb-1 block text-xs font-medium text-[#CFE0F0]"
                     >
-                      Categoria
+                      {t('Categoria')}
                     </label>
                     <select
                       id="gr-occ-cat"
@@ -939,7 +950,7 @@ export function RiskManagementBoard({
                         ][]
                       ).map(([val, label]) => (
                         <option key={val} value={val}>
-                          {label}
+                          {t(label)}
                         </option>
                       ))}
                     </select>
@@ -950,7 +961,7 @@ export function RiskManagementBoard({
                       htmlFor="gr-occ-level"
                       className="mb-1 block text-xs font-medium text-[#CFE0F0]"
                     >
-                      Nível de Risco
+                      {t('Nível de Risco')}
                     </label>
                     <select
                       id="gr-occ-level"
@@ -958,9 +969,9 @@ export function RiskManagementBoard({
                       onChange={(e) => setOccLevel(e.target.value as RouteRiskLevel)}
                       className="w-full rounded-xl border border-[#36CFFF]/20 bg-[#071426] px-3 py-2 text-xs text-[#F4F7FB] focus:border-[#36CFFF] focus:outline-none"
                     >
-                      <option value="baixo">Baixo</option>
-                      <option value="moderado">Moderado</option>
-                      <option value="critico">Crítico</option>
+                      <option value="baixo">{t('Baixo')}</option>
+                      <option value="moderado">{t('Moderado')}</option>
+                      <option value="critico">{t('Crítico')}</option>
                     </select>
                   </div>
                 </div>
@@ -970,18 +981,18 @@ export function RiskManagementBoard({
                     htmlFor="gr-occ-summary"
                     className="mb-1 block text-xs font-medium text-[#CFE0F0]"
                   >
-                    Evento Observado *
+                    {t('Evento Observado')} *
                   </label>
                   <input
                     id="gr-occ-summary"
                     type="text"
                     value={occSummary}
                     onChange={(e) => setOccSummary(e.target.value)}
-                    placeholder="Ex.: Parada preventiva checada no KM 112 da Rod. Anhanguera"
+                    placeholder={t('Ex.: Parada preventiva checada no KM 112 da Rod. Anhanguera')}
                     className="w-full rounded-xl border border-[#36CFFF]/20 bg-[#071426] px-3.5 py-2 text-xs text-[#F4F7FB] placeholder:text-[#5F7E9B] focus:border-[#36CFFF] focus:outline-none"
                   />
                   {occErrors.summary && (
-                    <p className="mt-1 text-xs text-amber-300">{occErrors.summary}</p>
+                    <p className="mt-1 text-xs text-amber-300">{t(occErrors.summary)}</p>
                   )}
                 </div>
 
@@ -990,14 +1001,14 @@ export function RiskManagementBoard({
                     htmlFor="gr-occ-action"
                     className="mb-1 block text-xs font-medium text-[#CFE0F0]"
                   >
-                    Tratativa Preventiva
+                    {t('Tratativa Preventiva')}
                   </label>
                   <input
                     id="gr-occ-action"
                     type="text"
                     value={occAction}
                     onChange={(e) => setOccAction(e.target.value)}
-                    placeholder="Ex.: Contato realizado com condutor; temperatura estabilizada"
+                    placeholder={t('Ex.: Contato realizado com condutor; temperatura estabilizada')}
                     className="w-full rounded-xl border border-[#36CFFF]/20 bg-[#071426] px-3.5 py-2 text-xs text-[#F4F7FB] placeholder:text-[#5F7E9B] focus:border-[#36CFFF] focus:outline-none"
                   />
                 </div>
@@ -1007,19 +1018,19 @@ export function RiskManagementBoard({
                   disabled={submittingOcc || activeRouteVehicles.length === 0}
                   className="argos-btn-glow w-full rounded-xl bg-[#1677FF] px-4 py-2.5 text-xs font-semibold text-[#F4F7FB] hover:bg-[#2382ff] disabled:opacity-50"
                 >
-                  {submittingOcc ? 'Registrando...' : 'Registrar Evento no Monitoramento GR'}
+                  {submittingOcc ? t('Registrando...') : t('Registrar Evento no Monitoramento GR')}
                 </button>
               </form>
 
               {/* Recent Preventive Occurrences Feed */}
               <div className="rounded-2xl border border-[#36CFFF]/15 bg-[#0B1C33] p-5">
                 <h3 className="font-display text-sm font-semibold text-[#F4F7FB]">
-                  Ocorrências Preventivas ({occurrences.length})
+                  {t('Ocorrências Preventivas')} ({occurrences.length})
                 </h3>
                 <div className="argos-scrollbar mt-3 max-h-[320px] space-y-2.5 overflow-y-auto pr-1">
                   {occurrences.length === 0 ? (
                     <p className="text-xs text-[#94B8D8]">
-                      Nenhuma ocorrência registrada até o momento.
+                      {t('Nenhuma ocorrência registrada até o momento.')}
                     </p>
                   ) : (
                     occurrences.map((occ) => {
@@ -1039,12 +1050,12 @@ export function RiskManagementBoard({
                                 {occ.vehiclePlate}
                               </span>
                               <span className="text-[11px] text-[#94B8D8]">
-                                {RISK_OCCURRENCE_CATEGORY_LABELS[occ.category]}
+                                {t(RISK_OCCURRENCE_CATEGORY_LABELS[occ.category])}
                               </span>
                             </div>
                             {occ.resolved ? (
                               <span className="text-[10px] font-medium text-emerald-400">
-                                Resolvida
+                                {t('Resolvida')}
                               </span>
                             ) : (
                               <button
@@ -1052,13 +1063,13 @@ export function RiskManagementBoard({
                                 onClick={() => void onResolveOccurrence(occ.id)}
                                 className="rounded-md border border-emerald-400/35 bg-emerald-950/50 px-2 py-0.5 text-[10px] font-medium text-emerald-300 hover:bg-emerald-900/60"
                               >
-                                Encerrar
+                                {t('Encerrar')}
                               </button>
                             )}
                           </div>
                           <p className="mt-1.5 text-[#E2ECF5]">{occ.summary}</p>
                           <p className="mt-1 text-[11px] text-[#94B8D8]">
-                            Tratativa: {occ.actionTaken} · Por {occ.createdBy}
+                            {t('Tratativa:')} {occ.actionTaken} · {t('Por')} {occ.createdBy}
                           </p>
                         </div>
                       );

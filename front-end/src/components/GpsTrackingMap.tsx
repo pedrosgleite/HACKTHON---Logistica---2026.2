@@ -45,6 +45,7 @@ import {
 import {
   ClientsSidebarPanel,
   type ClientDraftState,
+  type LocalizedStatusMessage,
 } from './ClientsSidebarPanel.tsx';
 import {
   RoutesSidebarPanel,
@@ -59,6 +60,7 @@ import type {
   SavedRoute,
   TripTicket,
 } from '../types/logistics.ts';
+import { useLanguage } from '../i18n.tsx';
 
 interface GpsTrackingMapProps {
   tickets: TripTicket[];
@@ -272,6 +274,7 @@ export function GpsTrackingMap({
   onRefreshTickets,
   onFocusDockIn3D,
 }: GpsTrackingMapProps) {
+  const { t } = useLanguage();
   const mapContainerRef = useRef<HTMLDivElement | null>(null);
   const mapInstanceRef = useRef<L.Map | null>(null);
   const canvasRendererRef = useRef<L.Canvas | null>(null);
@@ -300,7 +303,7 @@ export function GpsTrackingMap({
   const [clients, setClients] = useState<MapClient[]>([]);
   const [clientDraft, setClientDraft] = useState<ClientDraftState>(INITIAL_CLIENT_DRAFT);
   const [lookingUpCep, setLookingUpCep] = useState(false);
-  const [cepStatusMsg, setCepStatusMsg] = useState<string | null>(null);
+  const [cepStatusMsg, setCepStatusMsg] = useState<LocalizedStatusMessage | null>(null);
   const [savingClient, setSavingClient] = useState(false);
   const [clientError, setClientError] = useState<string | null>(null);
 
@@ -613,7 +616,7 @@ export function GpsTrackingMap({
         });
 
         cm.bindTooltip(
-          `<strong>${escapeHtml(v.vehiclePlate)}</strong> · ${escapeHtml(v.driverName)}<br/>${escapeHtml(v.destination)} · ${v.speedKmh} km/h`,
+          `<strong>${escapeHtml(v.vehiclePlate)}</strong> · ${escapeHtml(v.driverName)}<br/>${escapeHtml(t('Destino:'))} ${escapeHtml(v.destination)} · ${v.speedKmh} km/h`,
           { direction: 'top', offset: [0, -6] },
         );
 
@@ -638,7 +641,7 @@ export function GpsTrackingMap({
         markerMap.delete(id);
       }
     }
-  }, [vehicles]);
+  }, [vehicles, t]);
 
   // Render Selected Vehicle DOM directional marker + split highway route
   useEffect(() => {
@@ -691,7 +694,7 @@ export function GpsTrackingMap({
         zIndexOffset: 700,
       });
       marker.bindTooltip(
-        `<strong>${escapeHtml(client.name)}</strong><br/>${escapeHtml(CLIENT_CATEGORY_LABELS[client.category])}${client.cep ? ` · CEP ${escapeHtml(client.cep)}` : ''}<br/>${escapeHtml(client.address)}`,
+        `<strong>${escapeHtml(client.name)}</strong><br/>${escapeHtml(t(CLIENT_CATEGORY_LABELS[client.category]))}${client.cep ? ` · CEP ${escapeHtml(client.cep)}` : ''}<br/>${escapeHtml(client.address)}`,
         { direction: 'top', offset: [0, -14] },
       );
       marker.on('click', () => {
@@ -702,7 +705,7 @@ export function GpsTrackingMap({
       });
       marker.addTo(clientsLayer);
     });
-  }, [clients]);
+  }, [clients, t]);
 
   // Render Saved Road-Following Routes + Active OSRM Preview Route
   useEffect(() => {
@@ -768,7 +771,11 @@ export function GpsTrackingMap({
       const startPt = previewRoute.geometry[0];
       const endPt = previewRoute.geometry[previewRoute.geometry.length - 1];
       L.marker(startPt, {
-        icon: createRouteEndpointIcon('A', routeDraft.startLabel || 'Início', '#22C55E'),
+        icon: createRouteEndpointIcon(
+          'A',
+          t(routeDraft.startLabel || 'Início'),
+          '#22C55E',
+        ),
         zIndexOffset: 1020,
       }).addTo(routesLayer);
       L.marker(endPt, {
@@ -776,7 +783,7 @@ export function GpsTrackingMap({
         zIndexOffset: 1020,
       }).addTo(routesLayer);
     }
-  }, [savedRoutes, activeRouteId, previewRoute, routeDraft.color, routeDraft.startLabel, routeDraft.endLabel]);
+  }, [savedRoutes, activeRouteId, previewRoute, routeDraft.color, routeDraft.startLabel, routeDraft.endLabel, t]);
 
   // --- Handlers ---
   const handleSelectVehicle = (v: GpsVehicleState) => {
@@ -831,13 +838,19 @@ export function GpsTrackingMap({
         lng: result.lng !== null ? result.lng.toFixed(6) : prev.lng,
       }));
       if (result.lat !== null && result.lng !== null) {
-        setCepStatusMsg(`Localizado via ${result.source}: ${result.cityState}`);
+        setCepStatusMsg({
+          source: 'Localizado via {source}: {city}',
+          values: { source: result.source, city: result.cityState },
+        });
         const map = mapInstanceRef.current;
         if (map) {
           map.flyTo([result.lat, result.lng], 13, { duration: 0.8 });
         }
       } else {
-        setCepStatusMsg(`Endereço localizado (${result.cityState}). Clique no mapa para ajustar o pino.`);
+        setCepStatusMsg({
+          source: 'Endereço localizado ({city}). Clique no mapa para ajustar o pino.',
+          values: { city: result.cityState },
+        });
       }
     } catch (err) {
       setClientError(
@@ -1066,7 +1079,7 @@ export function GpsTrackingMap({
           ref={mapContainerRef}
           data-testid="argos-gps-leaflet-map"
           className="argos-leaflet-map h-full w-full"
-          aria-label="Mapa interativo Leaflet de monitoramento GPS, rotas rodoviárias e clientes Argos"
+          aria-label={t('Mapa interativo Leaflet de monitoramento GPS, rotas rodoviárias e clientes Argos')}
         />
 
         {/* Map Pick Mode Floating Banner */}
@@ -1074,13 +1087,13 @@ export function GpsTrackingMap({
           <div className="pointer-events-auto absolute left-1/2 top-16 z-[470] flex -translate-x-1/2 items-center gap-3 rounded-xl border border-[#36CFFF] bg-[#071426]/95 px-4 py-2 text-xs text-[#F4F7FB] shadow-2xl">
             <Crosshair className="h-4 w-4 text-[#36CFFF]" aria-hidden="true" />
             <span>
-              Clique em qualquer ponto do mapa para definir{' '}
+              {t('Clique em qualquer ponto do mapa para definir')}{' '}
               <strong>
                 {mapPickMode === 'client'
-                  ? 'a localização do cliente'
+                  ? t('a localização do cliente')
                   : mapPickMode === 'route_start'
-                    ? 'o Ponto Inicial da rota'
-                    : 'o Ponto Final da rota'}
+                    ? t('o Ponto Inicial da rota')
+                    : t('o Ponto Final da rota')}
               </strong>
             </span>
             <button
@@ -1088,7 +1101,7 @@ export function GpsTrackingMap({
               onClick={() => setMapPickMode(null)}
               className="rounded-md border border-[#36CFFF]/30 px-2 py-0.5 text-[11px] text-[#94B8D8] hover:text-[#F4F7FB]"
             >
-              Cancelar
+              {t('Cancelar')}
             </button>
           </div>
         )}
@@ -1101,7 +1114,7 @@ export function GpsTrackingMap({
               GPS &amp; Rotas · Leaflet
             </span>
             <span className="font-mono text-[11px] text-[#36CFFF]" data-testid="gps-total-vehicles">
-              {vehicles.length} veículos
+              {vehicles.length} {t('veículos')}
             </span>
           </div>
 
@@ -1121,7 +1134,7 @@ export function GpsTrackingMap({
               ) : (
                 <Play className="h-3.5 w-3.5" aria-hidden="true" />
               )}
-              <span>{liveTracking ? 'Ao Vivo' : 'Pausado'}</span>
+              <span>{liveTracking ? t('Ao Vivo') : t('Pausado')}</span>
             </button>
 
             <button
@@ -1130,7 +1143,7 @@ export function GpsTrackingMap({
               className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg px-2.5 py-1.5 text-xs font-medium text-[#CFE0F0] hover:bg-[#102A43] hover:text-[#36CFFF]"
             >
               <Crosshair className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Enquadrar Frota</span>
+              <span>{t('Enquadrar Frota')}</span>
             </button>
 
             <button
@@ -1139,7 +1152,7 @@ export function GpsTrackingMap({
               className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg px-2.5 py-1.5 text-xs font-medium text-[#CFE0F0] hover:bg-[#102A43] hover:text-[#36CFFF]"
             >
               <MapPin className="h-3.5 w-3.5 text-[#36CFFF]" aria-hidden="true" />
-              <span>Nossa Filial</span>
+              <span>{t('Nossa Filial')}</span>
             </button>
 
             <button
@@ -1149,7 +1162,7 @@ export function GpsTrackingMap({
                 onRefreshTickets();
                 void fetchAllGeoData();
               }}
-              aria-label="Sincronizar frota, rotas e clientes"
+              aria-label={t('Sincronizar frota, rotas e clientes')}
               className="inline-flex items-center gap-1 rounded-lg px-2 py-1.5 text-xs text-[#94B8D8] hover:bg-[#102A43] hover:text-[#36CFFF] disabled:opacity-50"
             >
               <RefreshCw
@@ -1162,12 +1175,12 @@ export function GpsTrackingMap({
           {/* Native Multi-Map Style Selector (Noturno, Rodoviário, Satélite, Relevo) */}
           <div
             role="group"
-            aria-label="Selecionar estilo do mapa Leaflet"
+            aria-label={t('Selecionar estilo do mapa Leaflet')}
             className="pointer-events-auto flex items-center gap-1 rounded-xl border border-[#36CFFF]/22 bg-[#071426]/92 p-1 shadow-xl"
           >
             <span className="inline-flex items-center gap-1 pl-2 pr-1 text-[11px] font-medium text-[#94B8D8]">
               <Layers className="h-3.5 w-3.5 text-[#36CFFF]" aria-hidden="true" />
-              <span className="hidden xl:inline">Mapa:</span>
+              <span className="hidden xl:inline">{t('Mapa:')}</span>
             </span>
             {MAP_LAYER_OPTIONS.map((layer) => {
               const active = mapLayerId === layer.id;
@@ -1183,7 +1196,7 @@ export function GpsTrackingMap({
                       : 'text-[#CFE0F0] hover:bg-[#102A43] hover:text-[#36CFFF]'
                   }`}
                 >
-                  {layer.label}
+                  {t(layer.label)}
                 </button>
               );
             })}
@@ -1206,17 +1219,17 @@ export function GpsTrackingMap({
                   <span
                     className={`font-semibold ${TICKET_STATUS_META[selectedVehicle.status].colorClass}`}
                   >
-                    {TICKET_STATUS_META[selectedVehicle.status].label}
+                    {t(TICKET_STATUS_META[selectedVehicle.status].label)}
                   </span>
                   <span aria-hidden="true" className="text-[#5F7E9B]">
                     ·
                   </span>
                   <span className="font-mono text-[#94B8D8]">
-                    {selectedVehicle.dockId} ({DOCK_METADATA[selectedVehicle.dockId].shortTag})
+                    {selectedVehicle.dockId} ({t(DOCK_METADATA[selectedVehicle.dockId].shortTag)})
                   </span>
                 </div>
                 <div className="mt-1 text-xs text-[#CFE0F0]">
-                  {selectedVehicle.productName} · Motorista:{' '}
+                  {selectedVehicle.productName} · {t('Motorista:')}{' '}
                   <span className="font-medium text-[#F4F7FB]">
                     {selectedVehicle.driverName}
                   </span>{' '}
@@ -1233,12 +1246,12 @@ export function GpsTrackingMap({
                   className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg border border-[#36CFFF]/30 bg-[#102A43] px-3 py-1.5 text-xs font-medium text-[#36CFFF] hover:border-[#36CFFF]/60"
                 >
                   <Eye className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>Ver {selectedVehicle.dockId} no 3D</span>
+                  <span>{t('Ver {dock} no 3D', { dock: selectedVehicle.dockId })}</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => setShowTelemetryCard(false)}
-                  aria-label="Minimizar telemetria do veículo"
+                  aria-label={t('Minimizar telemetria do veículo')}
                   className="rounded-lg p-1.5 text-[#7F9EB8] hover:bg-[#102A43] hover:text-[#F4F7FB]"
                 >
                   <X className="h-3.5 w-3.5" aria-hidden="true" />
@@ -1250,7 +1263,7 @@ export function GpsTrackingMap({
               <div>
                 <div className="flex items-center gap-1 text-[11px] text-[#94B8D8]">
                   <Compass className="h-3 w-3 text-[#36CFFF]" aria-hidden="true" />
-                  <span>Coordenadas GPS</span>
+                  <span>{t('Coordenadas GPS')}</span>
                 </div>
                 <div className="mt-0.5 font-mono text-[11px] tabular-nums text-[#F4F7FB]">
                   {selectedVehicle.currentLat.toFixed(4)}, {selectedVehicle.currentLng.toFixed(4)}
@@ -1260,7 +1273,7 @@ export function GpsTrackingMap({
               <div>
                 <div className="flex items-center gap-1 text-[11px] text-[#94B8D8]">
                   <Gauge className="h-3 w-3 text-[#36CFFF]" aria-hidden="true" />
-                  <span>Velocidade / Rumo</span>
+                  <span>{t('Velocidade / Rumo')}</span>
                 </div>
                 <div className="mt-0.5 font-mono text-xs tabular-nums text-[#F4F7FB]">
                   {selectedVehicle.speedKmh} km/h · {selectedVehicle.headingDeg}°
@@ -1270,7 +1283,7 @@ export function GpsTrackingMap({
               <div>
                 <div className="flex items-center gap-1 text-[11px] text-[#94B8D8]">
                   <Truck className="h-3 w-3 text-[#36CFFF]" aria-hidden="true" />
-                  <span>Distância Restante</span>
+                  <span>{t('Distância Restante')}</span>
                 </div>
                 <div className="mt-0.5 font-mono text-xs tabular-nums text-[#F4F7FB]">
                   {selectedVehicle.remainingDistanceKm} km / {selectedVehicle.totalDistanceKm} km
@@ -1280,7 +1293,7 @@ export function GpsTrackingMap({
               <div>
                 <div className="flex items-center gap-1 text-[11px] text-[#94B8D8]">
                   <Thermometer className="h-3 w-3 text-[#36CFFF]" aria-hidden="true" />
-                  <span>Cadeia Fria Baú</span>
+                  <span>{t('Cadeia Fria Baú')}</span>
                 </div>
                 <div
                   className={`mt-0.5 font-mono text-xs tabular-nums ${
@@ -1297,7 +1310,7 @@ export function GpsTrackingMap({
                         : 'text-emerald-400'
                   }`}
                 >
-                  {selectedVehicle.currentTempC.toFixed(1)}°C (alvo{' '}
+                  {selectedVehicle.currentTempC.toFixed(1)}°C ({t('alvo')}{' '}
                   {selectedVehicle.targetTempC.toFixed(1)}°C)
                 </div>
               </div>
@@ -1308,7 +1321,7 @@ export function GpsTrackingMap({
 
       {/* Right Multi-Module Sidebar: Frota (500) · Rotas Rodoviárias · Clientes no Mapa */}
       <aside
-        aria-label="Painel de Frota, Rotas Rodoviárias e Clientes no Mapa"
+        aria-label={t('Painel de Frota, Rotas Rodoviárias e Clientes no Mapa')}
         className="flex h-[360px] w-full shrink-0 flex-col border-t border-[#36CFFF]/15 bg-[#0B1C33] lg:h-full lg:w-[410px] lg:border-l lg:border-t-0"
       >
         {/* Sidebar Header + 3 Module Tabs */}
@@ -1319,7 +1332,7 @@ export function GpsTrackingMap({
                 FILIAL {HUB_ARGOS_COORDS[0].toFixed(4)}, {HUB_ARGOS_COORDS[1].toFixed(4)}
               </div>
               <h1 className="mt-0.5 font-display text-base font-bold text-[#F4F7FB]">
-                Central GPS, Rotas &amp; Clientes
+                {t('Central GPS, Rotas & Clientes')}
               </h1>
             </div>
           </div>
@@ -1327,7 +1340,7 @@ export function GpsTrackingMap({
           {/* 3 Primary Sidebar Module Tabs */}
           <div
             role="tablist"
-            aria-label="Módulos do mapa logístico"
+            aria-label={t('Módulos do mapa logístico')}
             className="mt-3 grid grid-cols-3 gap-1 rounded-xl border border-[#36CFFF]/18 bg-[#071426] p-1"
           >
             <button
@@ -1345,7 +1358,7 @@ export function GpsTrackingMap({
               }`}
             >
               <Truck className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Frota ({vehicles.length})</span>
+              <span>{t('Frota')} ({vehicles.length})</span>
             </button>
 
             <button
@@ -1363,7 +1376,7 @@ export function GpsTrackingMap({
               }`}
             >
               <RouteIcon className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Rotas ({savedRoutes.length})</span>
+              <span>{t('Rotas')} ({savedRoutes.length})</span>
             </button>
 
             <button
@@ -1381,7 +1394,7 @@ export function GpsTrackingMap({
               }`}
             >
               <Building2 className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Clientes ({clients.length})</span>
+              <span>{t('Clientes')} ({clients.length})</span>
             </button>
           </div>
         </div>
@@ -1393,19 +1406,19 @@ export function GpsTrackingMap({
               {/* Compact Fleet Counters */}
               <div className="grid grid-cols-3 gap-3">
                 <div>
-                  <div className="text-[11px] text-[#94B8D8]">Em Rota</div>
+                  <div className="text-[11px] text-[#94B8D8]">{t('Em Rota')}</div>
                   <div className="font-mono text-base font-semibold tabular-nums text-emerald-400">
                     {onRoadCount}
                   </div>
                 </div>
                 <div className="border-l border-[#36CFFF]/12 pl-3">
-                  <div className="text-[11px] text-[#94B8D8]">Alertas</div>
+                  <div className="text-[11px] text-[#94B8D8]">{t('Alertas')}</div>
                   <div className="font-mono text-base font-semibold tabular-nums text-amber-300">
                     {alertCount}
                   </div>
                 </div>
                 <div className="border-l border-[#36CFFF]/12 pl-3">
-                  <div className="text-[11px] text-[#94B8D8]">Na Filial</div>
+                  <div className="text-[11px] text-[#94B8D8]">{t('Na Filial')}</div>
                   <div className="font-mono text-base font-semibold tabular-nums text-[#36CFFF]">
                     {atHubCount}
                   </div>
@@ -1425,8 +1438,8 @@ export function GpsTrackingMap({
                     setFleetSearch(e.target.value);
                     setVisibleFleetCount(30);
                   }}
-                  placeholder="Buscar placa, motorista, destino ou rodovia..."
-                  aria-label="Buscar nos 500 veículos"
+                  placeholder={t('Buscar placa, motorista, destino ou rodovia...')}
+                  aria-label={t('Buscar nos 500 veículos')}
                   className="w-full rounded-lg border border-[#36CFFF]/18 bg-[#071426] py-1.5 pl-8 pr-3 text-xs text-[#F4F7FB] placeholder-[#5F7E9B] focus:border-[#36CFFF] focus:outline-none"
                 />
               </div>
@@ -1435,14 +1448,14 @@ export function GpsTrackingMap({
               <div
                 className="mt-2.5 flex gap-1 rounded-lg border border-[#36CFFF]/14 bg-[#071426] p-1"
                 role="tablist"
-                aria-label="Filtrar frota no mapa GPS"
+                aria-label={t('Filtrar frota no mapa GPS')}
               >
                 {(
                   [
-                    { value: 'todos', label: 'Todos' },
-                    { value: 'em_rota', label: 'Em Rota' },
-                    { value: 'alerta', label: 'Alertas' },
-                    { value: 'hub', label: 'Filial' },
+                    { value: 'todos', label: t('Todos') },
+                    { value: 'em_rota', label: t('Em Rota') },
+                    { value: 'alerta', label: t('Alertas') },
+                    { value: 'hub', label: t('Filial') },
                   ] as { value: GpsFilter; label: string }[]
                 ).map((tab) => (
                   <button
@@ -1470,7 +1483,7 @@ export function GpsTrackingMap({
             <div className="argos-scrollbar flex-1 space-y-2 overflow-y-auto p-4">
               {visibleVehicles.length === 0 ? (
                 <div className="rounded-xl border border-[#36CFFF]/15 bg-[#071426] px-4 py-8 text-center text-xs text-[#94B8D8]">
-                  Nenhum veículo encontrado neste filtro.
+                  {t('Nenhum veículo encontrado neste filtro.')}
                 </div>
               ) : (
                 <>
@@ -1500,7 +1513,7 @@ export function GpsTrackingMap({
                             </span>
                           </div>
                           <span className="font-mono text-[11px] tabular-nums text-[#CFE0F0]">
-                            {v.speedKmh > 0 ? `${v.speedKmh} km/h` : 'Parado'}
+                            {v.speedKmh > 0 ? `${v.speedKmh} km/h` : t('Parado')}
                           </span>
                         </div>
 
@@ -1513,7 +1526,7 @@ export function GpsTrackingMap({
 
                         <div className="mt-1.5 flex items-center justify-between text-[11px]">
                           <span className={TICKET_STATUS_META[v.status].colorClass}>
-                            {TICKET_STATUS_META[v.status].label}
+                            {t(TICKET_STATUS_META[v.status].label)}
                           </span>
                           <span className="font-mono text-[#94B8D8]">
                             {v.dockId} ·{' '}
@@ -1524,7 +1537,7 @@ export function GpsTrackingMap({
                                   : 'text-emerald-400'
                               }
                             >
-                              {meta.shortTag}
+                              {t(meta.shortTag)}
                             </span>
                           </span>
                         </div>
@@ -1540,9 +1553,9 @@ export function GpsTrackingMap({
                         </div>
 
                         <div className="mt-1 flex items-center justify-between font-mono text-[10px] text-[#7F9EB8]">
-                          <span>{pct}% concluído</span>
+                          <span>{pct}% {t('concluído')}</span>
                           <span>
-                            {v.remainingDistanceKm} km · Prev. {v.estimatedArrival}
+                            {v.remainingDistanceKm} km · {t('Prev.')} {v.estimatedArrival}
                           </span>
                         </div>
                       </button>
@@ -1555,7 +1568,7 @@ export function GpsTrackingMap({
                       onClick={() => setVisibleFleetCount((prev) => prev + 30)}
                       className="w-full rounded-xl border border-[#36CFFF]/25 bg-[#071426] py-2.5 text-xs font-medium text-[#36CFFF] hover:border-[#36CFFF]/55 hover:bg-[#102A43]"
                     >
-                      Mostrar mais veículos ({visibleFleetCount} de {filteredVehicles.length})
+                      {t('Mostrar mais veículos ({visible} de {total})', { visible: visibleFleetCount, total: filteredVehicles.length })}
                     </button>
                   )}
                 </>

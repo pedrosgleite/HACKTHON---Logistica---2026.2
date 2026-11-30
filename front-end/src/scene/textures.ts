@@ -208,10 +208,11 @@ export function createDockSignTexture(
   label: string,
   operation: DockOperationType,
   maxAnisotropy: number,
+  translate: (source: string) => string,
 ): THREE.CanvasTexture {
   const [canvas, ctx] = makeCanvas(320, 128);
   const accent = operation === 'coleta' ? '#36CFFF' : '#34D399';
-  const subLabel = operation === 'coleta' ? 'COLETA · FRIA' : 'ENTREGA · FRIA';
+  const subLabel = translate(operation === 'coleta' ? 'COLETA · FRIA' : 'ENTREGA · FRIA');
 
   ctx.fillStyle = '#071426';
   ctx.fillRect(0, 0, 320, 128);

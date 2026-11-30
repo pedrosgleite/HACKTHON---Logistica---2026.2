@@ -45,6 +45,7 @@ export interface ArchitecturalSceneHandles {
 export function buildArgosArchitecturalComplex(
   maxAnisotropy: number,
   isSoftwareGl: boolean,
+  translate: (source: string) => string,
 ): ArchitecturalSceneHandles {
   const root = new THREE.Group();
   const cutawayRoofs: THREE.Object3D[] = [];
@@ -400,7 +401,9 @@ export function buildArgosArchitecturalComplex(
     parent.add(downlight);
 
     // High-contrast Dock Number + COLETA/ENTREGA · FRIA sign plate
-    const signTex = trackTex(createDockSignTexture(dockId, meta.operation, maxAnisotropy));
+    const signTex = trackTex(
+      createDockSignTexture(dockId, meta.operation, maxAnisotropy, translate),
+    );
     const signMat = trackMat(new THREE.MeshBasicMaterial({ map: signTex }));
     const sign = new THREE.Mesh(signGeo, signMat);
     sign.position.set(localX, 7.05, frontZ + 0.34);
@@ -561,8 +564,8 @@ export function buildArgosArchitecturalComplex(
 
   const coletaFasciaTex = trackTex(
     createBuildingFasciaSignTexture(
-      'GALPÃO FRIGORÍFICO',
-      '7 DOCAS DE COLETA · REFRIGERADAS (1°C a 8°C)',
+      translate('GALPÃO FRIGORÍFICO'),
+      translate('7 DOCAS DE COLETA · REFRIGERADAS (1°C a 8°C)'),
       '#36CFFF',
       maxAnisotropy,
     ),
@@ -777,8 +780,8 @@ export function buildArgosArchitecturalComplex(
 
   const entregaFasciaTex = trackTex(
     createBuildingFasciaSignTexture(
-      'FÁBRICA & EXPEDIÇÃO',
-      '3 DOCAS DE ENTREGA · REFRIGERADAS (1°C a 6°C)',
+      translate('FÁBRICA & EXPEDIÇÃO'),
+      translate('3 DOCAS DE ENTREGA · REFRIGERADAS (1°C a 6°C)'),
       '#34D399',
       maxAnisotropy,
     ),
@@ -917,8 +920,8 @@ export function buildArgosArchitecturalComplex(
   // High-contrast illuminated fascia sign across the enlarged Portaria front
   const gateFasciaTex = trackTex(
     createBuildingFasciaSignTexture(
-      'PORTARIA ARGOS · CONTROLE LPR',
-      'BALANÇA RODOVIÁRIA · ACESSO MONITORADO 24H',
+      translate('PORTARIA ARGOS · CONTROLE LPR'),
+      translate('BALANÇA RODOVIÁRIA · ACESSO MONITORADO 24H'),
       '#36CFFF',
       maxAnisotropy,
     ),

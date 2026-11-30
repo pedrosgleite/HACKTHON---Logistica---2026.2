@@ -8,6 +8,7 @@ import {
   type CorporateDepartment,
 } from "../types/logistics.ts";
 import { ARGOS_ACID_SQUARES_COLORS } from "../utils/acidSquaresConfig.ts";
+import { LanguagePicker, useLanguage } from "../i18n.tsx";
 import AcidSquares from "./AcidSquares.tsx";
 import { ArgosBrandMark } from "./ArgosBrandMark.tsx";
 import TechText from "./TechText.tsx";
@@ -34,6 +35,7 @@ const CAPABILITY_CARDS = [
 ] as const;
 
 export function AuthScreen({ onAuthenticated }: AuthScreenProps) {
+  const { t } = useLanguage();
   const [status, setStatus] = useState<AuthStatusResponse | null>(null);
   const [mode, setMode] = useState<AuthMode>("login");
   const [name, setName] = useState("");
@@ -127,9 +129,7 @@ export function AuthScreen({ onAuthenticated }: AuthScreenProps) {
       if (err instanceof ApiError) {
         setError(err.message);
       } else {
-        setError(
-          "Não foi possível conectar ao servidor Argos. Tente novamente.",
-        );
+        setError("Não foi possível conectar ao servidor Argos. Tente novamente.");
       }
     } finally {
       setSubmitting(false);
@@ -143,6 +143,9 @@ export function AuthScreen({ onAuthenticated }: AuthScreenProps) {
 
   return (
     <div className="relative min-h-screen w-full overflow-x-hidden bg-[#071426] text-[#F4F7FB]">
+      <div className="absolute right-6 top-6 z-20 sm:right-10 lg:right-14">
+        <LanguagePicker />
+      </div>
       {/* Full-Viewport Interactive AcidSquares WebGL Background in ARGOS Palette */}
       <div className="pointer-events-none fixed inset-0 z-0 min-h-[600px] w-full">
         <AcidSquares
@@ -204,7 +207,7 @@ export function AuthScreen({ onAuthenticated }: AuthScreenProps) {
                 <ArgosBrandMark size="sm" />
               </div>
               <div className="text-[11px] font-medium tracking-[0.2em] text-[#8FAAC4]">
-                PLATAFORMA LOGÍSTICA IA
+                {t("PLATAFORMA LOGÍSTICA IA")}
               </div>
             </div>
 
@@ -258,10 +261,10 @@ export function AuthScreen({ onAuthenticated }: AuthScreenProps) {
           {/* Bottom-Left Hero Editorial Block */}
           <div className="mt-14 max-w-[560px] lg:mt-0 lg:pb-2">
             <p className="text-xs font-medium tracking-wide text-[#7DD3FC]">
-              Central de comando logístico e rastreamento
+              {t("Central de comando logístico e rastreamento")}
             </p>
             <h1 className="mt-3 font-display text-3xl font-bold leading-[1.08] tracking-tight text-[#F4F7FB] [text-wrap:balance] sm:text-4xl lg:text-[46px]">
-              Monitore frotas e docas com menos etapas.
+              {t("Monitore frotas e docas com menos etapas.")}
             </h1>
 
             {/* 3 Compact Feature Cards Matching Reference Rhythm */}
@@ -272,10 +275,10 @@ export function AuthScreen({ onAuthenticated }: AuthScreenProps) {
                   className="rounded-xl border border-[#36CFFF]/14 bg-[#0B1B30]/88 px-4 py-3.5"
                 >
                   <div className="text-xs font-semibold text-[#F4F7FB]">
-                    {card.title}
+                    {t(card.title)}
                   </div>
                   <p className="mt-1 text-[11px] leading-snug text-[#94B8D8]">
-                    {card.description}
+                    {t(card.description)}
                   </p>
                 </div>
               ))}
@@ -288,14 +291,14 @@ export function AuthScreen({ onAuthenticated }: AuthScreenProps) {
           <div className="w-full max-w-[396px] rounded-2xl border border-[#36CFFF]/18 bg-[#0B1B30]/95 p-7 shadow-[0_24px_64px_-16px_rgba(2,8,20,0.85)] sm:p-8">
             <div className="mb-6">
               <p className="text-xs font-medium text-[#8FAAC4]">
-                Acesso seguro
+                {t("Acesso seguro")}
               </p>
               <h2 className="mt-1 font-display text-[22px] font-semibold tracking-tight text-[#F4F7FB]">
                 {mode === "bootstrap"
-                  ? "Configurar administrador"
+                  ? t("Configurar administrador")
                   : mode === "register"
-                    ? "Criar conta corporativa"
-                    : "Entrar na sala de controle"}
+                    ? t("Criar conta corporativa")
+                    : t("Entrar na sala de controle")}
               </h2>
             </div>
 
@@ -304,7 +307,7 @@ export function AuthScreen({ onAuthenticated }: AuthScreenProps) {
                 role="alert"
                 className="mb-5 rounded-xl border border-amber-400/35 bg-[#071426] px-3.5 py-2.5 text-xs leading-relaxed text-amber-300"
               >
-                {error}
+                {t(error)}
               </div>
             )}
 
@@ -316,7 +319,7 @@ export function AuthScreen({ onAuthenticated }: AuthScreenProps) {
                       htmlFor="auth-name"
                       className="mb-1.5 block text-xs font-medium text-[#B7CCE0]"
                     >
-                      Nome completo
+                      {t("Nome completo")}
                     </label>
                     <input
                       id="auth-name"
@@ -325,7 +328,7 @@ export function AuthScreen({ onAuthenticated }: AuthScreenProps) {
                       required
                       value={name}
                       onChange={(e) => setName(e.target.value)}
-                      placeholder="Ex.: Rafael Barboza"
+                      placeholder={t("Ex.: Rafael Barboza")}
                       className="w-full rounded-lg border border-[#36CFFF]/18 bg-[#071426] px-3.5 py-2.5 text-sm text-[#F4F7FB] placeholder:text-[#567491] focus:border-[#36CFFF] focus:outline-none"
                     />
                   </div>
@@ -335,7 +338,7 @@ export function AuthScreen({ onAuthenticated }: AuthScreenProps) {
                       htmlFor="auth-department"
                       className="mb-1.5 block text-xs font-medium text-[#B7CCE0]"
                     >
-                      Setor / Unidade
+                      {t("Setor / Unidade")}
                     </label>
                     <div className="relative">
                       <select
@@ -352,7 +355,7 @@ export function AuthScreen({ onAuthenticated }: AuthScreenProps) {
                             value={dept}
                             className="bg-[#071426] text-[#F4F7FB]"
                           >
-                            {dept}
+                            {t(dept)}
                           </option>
                         ))}
                       </select>
@@ -370,7 +373,7 @@ export function AuthScreen({ onAuthenticated }: AuthScreenProps) {
                   htmlFor="auth-email"
                   className="mb-1.5 block text-xs font-medium text-[#B7CCE0]"
                 >
-                  E-mail corporativo
+                  {t("E-mail corporativo")}
                 </label>
                 <input
                   id="auth-email"
@@ -379,7 +382,7 @@ export function AuthScreen({ onAuthenticated }: AuthScreenProps) {
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="colaborador@argos.log.br"
+                  placeholder={t("colaborador@argos.log.br")}
                   className="w-full rounded-lg border border-[#36CFFF]/18 bg-[#071426] px-3.5 py-2.5 text-sm text-[#F4F7FB] placeholder:text-[#567491] focus:border-[#36CFFF] focus:outline-none"
                 />
               </div>
@@ -389,7 +392,7 @@ export function AuthScreen({ onAuthenticated }: AuthScreenProps) {
                   htmlFor="auth-password"
                   className="mb-1.5 block text-xs font-medium text-[#B7CCE0]"
                 >
-                  Senha
+                  {t("Senha")}
                 </label>
                 <div className="relative">
                   <input
@@ -403,8 +406,8 @@ export function AuthScreen({ onAuthenticated }: AuthScreenProps) {
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder={
                       mode === "login"
-                        ? "Digite sua senha"
-                        : "Mínimo de 8 caracteres"
+                        ? t("Digite sua senha")
+                        : t("Mínimo de 8 caracteres")
                     }
                     className="w-full rounded-lg border border-[#36CFFF]/18 bg-[#071426] px-3.5 py-2.5 pr-11 text-sm text-[#F4F7FB] placeholder:text-[#567491] focus:border-[#36CFFF] focus:outline-none"
                   />
@@ -412,7 +415,7 @@ export function AuthScreen({ onAuthenticated }: AuthScreenProps) {
                     type="button"
                     onClick={() => setShowPassword((prev) => !prev)}
                     aria-label={
-                      showPassword ? "Ocultar senha" : "Mostrar senha"
+                      showPassword ? t("Ocultar senha") : t("Mostrar senha")
                     }
                     className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-md p-1.5 text-[#7F9EB8] transition-colors hover:text-[#36CFFF] focus-visible:outline-2 focus-visible:outline-[#36CFFF]"
                   >
@@ -432,12 +435,12 @@ export function AuthScreen({ onAuthenticated }: AuthScreenProps) {
               >
                 <span>
                   {submitting
-                    ? "Autenticando..."
+                    ? t("Autenticando...")
                     : mode === "bootstrap"
-                      ? "Definir administrador"
+                      ? t("Definir administrador")
                       : mode === "register"
-                        ? "Criar conta"
-                        : "Entrar"}
+                        ? t("Criar conta")
+                        : t("Entrar")}
                 </span>
                 {!submitting && (
                   <ChevronRight className="h-4 w-4" aria-hidden="true" />
@@ -449,24 +452,24 @@ export function AuthScreen({ onAuthenticated }: AuthScreenProps) {
             <div className="mt-5 flex flex-col items-center gap-2 text-center text-xs text-[#8FAAC4]">
               {mode === "login" ? (
                 <p>
-                  Novo colaborador?{" "}
+                  {t("Novo colaborador?")}{" "}
                   <button
                     type="button"
                     onClick={() => switchMode("register")}
                     className="font-medium text-[#7DD3FC] transition-colors hover:text-[#BAE6FD] hover:underline focus-visible:outline-2 focus-visible:outline-[#36CFFF]"
                   >
-                    Criar uma conta
+                    {t("Criar uma conta")}
                   </button>
                 </p>
               ) : (
                 <p>
-                  Já possui acesso?{" "}
+                  {t("Já possui acesso?")}{" "}
                   <button
                     type="button"
                     onClick={() => switchMode("login")}
                     className="font-medium text-[#7DD3FC] transition-colors hover:text-[#BAE6FD] hover:underline focus-visible:outline-2 focus-visible:outline-[#36CFFF]"
                   >
-                    Entrar na sala de controle
+                    {t("Entrar na sala de controle")}
                   </button>
                 </p>
               )}
@@ -477,14 +480,14 @@ export function AuthScreen({ onAuthenticated }: AuthScreenProps) {
                   onClick={() => switchMode("bootstrap")}
                   className="text-[11px] font-medium text-[#94B8D8] transition-colors hover:text-[#36CFFF] hover:underline"
                 >
-                  Configurar 1º acesso administrativo
+                  {t("Configurar 1º acesso administrativo")}
                 </button>
               )}
             </div>
 
             {status?.envPasscodeConfigured && mode === "login" && (
               <p className="mt-4 border-t border-[#36CFFF]/12 pt-3.5 text-center text-[11px] text-[#8FAAC4]">
-                Acesso administrativo ativo para{" "}
+                {t("Acesso administrativo ativo para")}{" "}
                 <span className="font-mono text-[#7DD3FC]">
                   admin@argos.log.br
                 </span>

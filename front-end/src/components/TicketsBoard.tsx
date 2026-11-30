@@ -28,6 +28,7 @@ import type {
   TripTicket,
 } from '../types/logistics.ts';
 import { TransportNotePlateAssignment } from './TransportNotePlateAssignment.tsx';
+import { useLanguage } from '../i18n.tsx';
 
 interface TicketsBoardProps {
   tickets: TripTicket[];
@@ -36,7 +37,10 @@ interface TicketsBoardProps {
   loading: boolean;
   error: string | null;
   noteAllocationError: string | null;
-  noteAllocationNotice: string | null;
+  noteAllocationNotice: {
+    source: string;
+    values?: Record<string, string | number>;
+  } | null;
   currentUser: AuthUser;
   busyTicketId: string | null;
   onRefresh: () => void | Promise<void>;
@@ -89,6 +93,7 @@ export function TicketsBoard({
   onAcknowledgeRiskNotification,
   onOpenRiskManagement,
 }: TicketsBoardProps) {
+  const { t, language } = useLanguage();
   const [filters, setFilters] = useState<TicketFilters>({
     status: 'todos',
     dockId: 'todas',
@@ -117,10 +122,10 @@ export function TicketsBoard({
         <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#36CFFF]/15 pb-5">
           <div>
             <p className="text-xs font-medium text-[#36CFFF]">
-              Operação em Tempo Real · API de Viagens Argos
+              {t('Operação em Tempo Real · API de Viagens Argos')}
             </p>
             <h1 className="mt-1 font-display text-2xl font-bold text-[#F4F7FB]">
-              Painel de Tickets de Viagem
+              {t('Painel de Tickets de Viagem')}
             </h1>
           </div>
           <div className="flex items-center gap-3">
@@ -134,7 +139,7 @@ export function TicketsBoard({
                 className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`}
                 aria-hidden="true"
               />
-              <span>Atualizar API</span>
+              <span>{t('Atualizar API')}</span>
             </button>
           </div>
         </div>
@@ -144,7 +149,7 @@ export function TicketsBoard({
             role="status"
             className="rounded-xl border border-emerald-400/25 bg-emerald-950/25 px-4 py-3 text-sm text-emerald-200"
           >
-            {noteAllocationNotice}
+            {t(noteAllocationNotice.source, noteAllocationNotice.values)}
           </div>
         )}
         {noteAllocationError && (
@@ -152,7 +157,7 @@ export function TicketsBoard({
             role="alert"
             className="rounded-xl border border-amber-400/30 bg-amber-950/25 px-4 py-3 text-sm text-amber-200"
           >
-            {noteAllocationError}
+            {t(noteAllocationError)}
           </div>
         )}
 
@@ -171,7 +176,7 @@ export function TicketsBoard({
               <div className="flex items-center gap-2 text-xs font-semibold text-rose-300">
                 <BellRing className="h-4 w-4" aria-hidden="true" />
                 <span>
-                  Alerta do Gerenciamento de Risco (GR) — {unreadGrAlerts.length} entrada(s) bloqueada(s) na portaria
+                  {t('Alerta do Gerenciamento de Risco (GR) — {count} entrada(s) bloqueada(s) na portaria', { count: unreadGrAlerts.length })}
                 </span>
               </div>
               {onOpenRiskManagement && (
@@ -180,7 +185,7 @@ export function TicketsBoard({
                   onClick={onOpenRiskManagement}
                   className="text-xs font-semibold text-[#36CFFF] hover:underline"
                 >
-                  Abrir Gerenciamento de Risco
+                  {t('Abrir Gerenciamento de Risco')}
                 </button>
               )}
             </div>
@@ -198,7 +203,7 @@ export function TicketsBoard({
                     <span className="text-[#94B8D8]">
                       · {alert.driverName} ({alert.protocol})
                     </span>
-                    <div className="mt-0.5 text-rose-200">{alert.reason}</div>
+                    <div className="mt-0.5 text-rose-200">{t(alert.reason)}</div>
                   </div>
                   {onAcknowledgeRiskNotification && (
                     <button
@@ -206,7 +211,7 @@ export function TicketsBoard({
                       onClick={() => void onAcknowledgeRiskNotification(alert.id)}
                       className="whitespace-nowrap rounded-lg border border-rose-400/35 bg-rose-950/60 px-3 py-1 text-[11px] font-medium text-rose-100 hover:bg-rose-900/60"
                     >
-                      Dar Ciência
+                      {t('Dar Ciência')}
                     </button>
                   )}
                 </div>
@@ -218,31 +223,31 @@ export function TicketsBoard({
         {/* Clean Unboxed Operational KPI Strip */}
         <div className="grid grid-cols-2 gap-6 border-b border-[#36CFFF]/15 pb-6 md:grid-cols-5">
           <div>
-            <div className="text-xs text-[#94B8D8]">Total de Tickets</div>
+            <div className="text-xs text-[#94B8D8]">{t('Total de Tickets')}</div>
             <div className="mt-1 font-mono text-2xl font-semibold tabular-nums text-[#F4F7FB]">
               {kpis.totalTickets}
             </div>
           </div>
           <div className="border-l border-[#36CFFF]/12 pl-5">
-            <div className="text-xs text-[#94B8D8]">Viagens em Rota</div>
+            <div className="text-xs text-[#94B8D8]">{t('Viagens em Rota')}</div>
             <div className="mt-1 font-mono text-2xl font-semibold tabular-nums text-[#22C55E]">
               {kpis.activeTrips}
             </div>
           </div>
           <div className="border-l border-[#36CFFF]/12 pl-5">
-            <div className="text-xs text-[#94B8D8]">Docas Ocupadas</div>
+            <div className="text-xs text-[#94B8D8]">{t('Docas Ocupadas')}</div>
             <div className="mt-1 font-mono text-2xl font-semibold tabular-nums text-[#36CFFF]">
               {kpis.occupiedDocksCount} / {DOCK_IDS.length}
             </div>
           </div>
           <div className="border-l border-[#36CFFF]/12 pl-5">
-            <div className="text-xs text-[#94B8D8]">Volume Total</div>
+            <div className="text-xs text-[#94B8D8]">{t('Volume Total')}</div>
             <div className="mt-1 font-mono text-2xl font-semibold tabular-nums text-[#F4F7FB]">
               {kpis.totalWeightTons.toFixed(1)} t
             </div>
           </div>
           <div className="border-l border-[#36CFFF]/12 pl-5">
-            <div className="text-xs text-[#94B8D8]">Alertas Térmicos</div>
+            <div className="text-xs text-[#94B8D8]">{t('Alertas Térmicos')}</div>
             <div
               className={`mt-1 font-mono text-2xl font-semibold tabular-nums ${
                 kpis.alertCount > 0 ? 'text-[#F59E0B]' : 'text-[#94B8D8]'
@@ -258,7 +263,7 @@ export function TicketsBoard({
           <div
             className="flex flex-wrap items-center gap-1 rounded-xl border border-[#36CFFF]/15 bg-[#0B1C33] p-1"
             role="tablist"
-            aria-label="Filtrar tickets por status"
+            aria-label={t('Filtrar tickets por status')}
           >
             {STATUS_TABS.map((tab) => (
               <button
@@ -276,7 +281,7 @@ export function TicketsBoard({
                     : 'text-[#94B8D8] hover:text-[#F4F7FB]'
                 }`}
               >
-                {tab.label}
+                {t(tab.label)}
               </button>
             ))}
           </div>
@@ -289,19 +294,19 @@ export function TicketsBoard({
               />
               <input
                 type="search"
-                aria-label="Buscar ticket, produto, motorista ou placa"
+                aria-label={t('Buscar ticket, produto, motorista ou placa')}
                 value={filters.search}
                 onChange={(e) => {
                   setCurrentPage(1);
                   setFilters((prev) => ({ ...prev, search: e.target.value }));
                 }}
-                placeholder="Buscar código, produto, placa..."
+                placeholder={t('Buscar código, produto, placa...')}
                 className="w-64 rounded-xl border border-[#36CFFF]/20 bg-[#102A43] py-2 pl-9 pr-3 text-xs text-[#F4F7FB] placeholder:text-[#7F9EB8] focus:border-[#36CFFF] focus:outline-none"
               />
             </div>
 
             <select
-              aria-label="Filtrar por doca"
+              aria-label={t('Filtrar por doca')}
               value={filters.dockId}
               onChange={(e) => {
                 setCurrentPage(1);
@@ -312,10 +317,10 @@ export function TicketsBoard({
               }}
               className="rounded-xl border border-[#36CFFF]/20 bg-[#102A43] px-3 py-2 font-mono text-xs text-[#F4F7FB] focus:border-[#36CFFF] focus:outline-none"
             >
-              <option value="todas">Todas as Docas</option>
+              <option value="todas">{t('Todas as Docas')}</option>
               {DOCK_IDS.map((dock) => (
                 <option key={dock} value={dock}>
-                  {dock} · {DOCK_METADATA[dock].shortTag}
+                  {dock} · {t(DOCK_METADATA[dock].shortTag)}
                 </option>
               ))}
             </select>
@@ -327,18 +332,18 @@ export function TicketsBoard({
             role="alert"
             className="rounded-xl border border-amber-400/35 bg-[#102A43] px-4 py-3 text-xs text-amber-300"
           >
-            {error}
+            {t(error)}
           </div>
         )}
 
         {/* High-Density Data Grid */}
         <div className="overflow-hidden rounded-2xl border border-[#36CFFF]/15 bg-[#0B1C33]">
           <div className="border-b border-[#36CFFF]/10 px-4 py-2 text-[11px] text-[#8AA7C2] xl:hidden">
-            Deslize horizontalmente para ver todas as colunas.
+            {t('Deslize horizontalmente para ver todas as colunas.')}
           </div>
           <div
             role="region"
-            aria-label="Tabela de tickets de viagem"
+            aria-label={t('Tabela de tickets de viagem')}
             tabIndex={0}
             className="overflow-x-auto focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#36CFFF]"
           >
@@ -355,15 +360,15 @@ export function TicketsBoard({
               </colgroup>
               <thead>
                 <tr className="border-b border-[#36CFFF]/15 bg-[#102A43]/70 text-[#94B8D8]">
-                  <th className="px-3 py-3 font-medium">Ticket / Carga</th>
-                  <th className="px-3 py-3 font-medium">Rota Logística</th>
-                  <th className="px-3 py-3 font-medium">Motorista / Veículo</th>
-                  <th className="px-3 py-3 font-medium">Doca</th>
-                  <th className="px-3 py-3 text-right font-medium">Peso</th>
-                  <th className="px-3 py-3 text-right font-medium">Cadeia Fria</th>
-                  <th className="px-3 py-3 font-medium">Status</th>
+                  <th className="px-3 py-3 font-medium">{t('Ticket / Carga')}</th>
+                  <th className="px-3 py-3 font-medium">{t('Rota Logística')}</th>
+                  <th className="px-3 py-3 font-medium">{t('Motorista / Veículo')}</th>
+                  <th className="px-3 py-3 font-medium">{t('Doca')}</th>
+                  <th className="px-3 py-3 text-right font-medium">{t('Peso')}</th>
+                  <th className="px-3 py-3 text-right font-medium">{t('Cadeia Fria')}</th>
+                  <th className="px-3 py-3 font-medium">{t('Status')}</th>
                   <th className="border-l border-[#36CFFF]/15 bg-[#102A43] px-3 py-3 text-right font-medium xl:sticky xl:right-0 xl:z-20">
-                    Ações
+                    {t('Ações')}
                   </th>
                 </tr>
               </thead>
@@ -371,17 +376,17 @@ export function TicketsBoard({
                 {loading && tickets.length === 0 ? (
                   <tr>
                     <td colSpan={8} className="px-3 py-12 text-center text-[#94B8D8]">
-                      Sincronizando tickets de viagem com a API Argos...
+                      {t('Sincronizando tickets de viagem com a API Argos...')}
                     </td>
                   </tr>
                 ) : filtered.length === 0 ? (
                   <tr>
                     <td colSpan={8} className="px-3 py-12 text-center">
                       <p className="text-sm font-medium text-[#F4F7FB]">
-                        Nenhum ticket encontrado para os filtros aplicados.
+                        {t('Nenhum ticket encontrado para os filtros aplicados.')}
                       </p>
                       <p className="mt-1 text-xs text-[#94B8D8]">
-                        Tickets são gerados pelas notas do Motor de Triagem quando a placa corresponde a um veículo encostado na Portaria.
+                        {t('Tickets são gerados pelas notas do Motor de Triagem quando a placa corresponde a um veículo encostado na Portaria.')}
                       </p>
                     </td>
                   </tr>
@@ -413,13 +418,13 @@ export function TicketsBoard({
                           {ticket.transportNoteNumbers &&
                             ticket.transportNoteNumbers.length > 0 && (
                               <div className="mt-1 text-[10px] text-emerald-300">
-                                NF-e vinculadas: {ticket.transportNoteNumbers.join(', ')}
+                                {t('NF-e vinculadas:')} {ticket.transportNoteNumbers.join(', ')}
                               </div>
                             )}
                           <div className="mt-0.5 flex flex-wrap items-center gap-x-1.5 text-[11px] text-[#94B8D8]">
                             <span className="font-mono text-[#36CFFF]">{ticket.code}</span>
                             <span aria-hidden="true">·</span>
-                            <span>Prioridade {PRIORITY_LABELS[ticket.priority]}</span>
+                            <span>{t('Prioridade')} {t(PRIORITY_LABELS[ticket.priority])}</span>
                           </div>
                         </td>
                         <td className="px-3 py-3.5">
@@ -428,13 +433,17 @@ export function TicketsBoard({
                           </div>
                           <div
                             className="mt-0.5 truncate text-[11px] text-[#8AA7C2]"
-                            title={`${ticket.origin} · Saída ${ticket.departureTime} · Prev. ${ticket.estimatedArrival}`}
+                            title={t('{origin} · Saída {departure} · Prev. {arrival}', {
+                              origin: ticket.origin,
+                              departure: ticket.departureTime,
+                              arrival: ticket.estimatedArrival,
+                            })}
                           >
-                            {ticket.origin} · Saída{' '}
+                            {ticket.origin} · {t('Saída')}{' '}
                             <span className="font-mono tabular-nums">
                               {ticket.departureTime}
                             </span>{' '}
-                            / Prev.{' '}
+                            / {t('Prev.')}{' '}
                             <span className="font-mono tabular-nums">
                               {ticket.estimatedArrival}
                             </span>
@@ -446,9 +455,9 @@ export function TicketsBoard({
                           </div>
                           <div
                             className="mt-0.5 truncate font-mono text-[11px] text-[#94B8D8]"
-                            title={`${ticket.vehiclePlate} · por ${ticket.createdByName}`}
+                            title={`${ticket.vehiclePlate} · ${t('por')} ${ticket.createdByName}`}
                           >
-                            {ticket.vehiclePlate} · por {ticket.createdByName}
+                            {ticket.vehiclePlate} · {t('por')} {ticket.createdByName}
                           </div>
                         </td>
                         <td className="whitespace-nowrap px-3 py-3.5">
@@ -462,11 +471,11 @@ export function TicketsBoard({
                                 : 'text-emerald-400'
                             }`}
                           >
-                            {DOCK_METADATA[ticket.dockId].shortTag} · Fria
+                            {t(DOCK_METADATA[ticket.dockId].shortTag)} · {t('Fria')}
                           </div>
                         </td>
                         <td className="whitespace-nowrap px-3 py-3.5 text-right font-mono tabular-nums text-[#E2ECF5]">
-                          {ticket.weightKg.toLocaleString('pt-BR')} kg
+                          {ticket.weightKg.toLocaleString(language)} kg
                         </td>
                         <td className="whitespace-nowrap px-3 py-3.5 text-right">
                           <div className="font-mono tabular-nums text-[#F4F7FB]">
@@ -484,14 +493,14 @@ export function TicketsBoard({
                                   : 'text-[#8AA7C2]'
                             }`}
                           >
-                            {THERMAL_LABELS[thermal]}
+                            {t(THERMAL_LABELS[thermal])}
                           </div>
                         </td>
                         <td className="px-3 py-3.5">
                           <div
                             className={`font-medium ${TICKET_STATUS_META[ticket.status].colorClass}`}
                           >
-                            {TICKET_STATUS_META[ticket.status].label}
+                            {t(TICKET_STATUS_META[ticket.status].label)}
                           </div>
                         </td>
                         <td className="border-l border-[#36CFFF]/10 bg-[#0B1C33] px-3 py-3.5 text-right transition-colors group-hover:bg-[#102A43]/60 xl:sticky xl:right-0 xl:z-10">
@@ -499,7 +508,7 @@ export function TicketsBoard({
                             <button
                               type="button"
                               onClick={() => onFocusDockIn3D(ticket.dockId, ticket.id)}
-                              aria-label={`Visualizar ${ticket.code} na ${ticket.dockId} em 3D`}
+                              aria-label={t('Visualizar {code} na {dock} em 3D', { code: ticket.code, dock: ticket.dockId })}
                               className="inline-flex items-center gap-1 whitespace-nowrap rounded-lg border border-[#36CFFF]/25 bg-[#071426] px-2.5 py-1.5 text-[11px] font-medium text-[#36CFFF] hover:border-[#36CFFF]/60"
                             >
                               <Eye className="h-3.5 w-3.5" aria-hidden="true" />
@@ -511,10 +520,10 @@ export function TicketsBoard({
                                 type="button"
                                 disabled={isBusy}
                                 onClick={() => onAdvanceStatus(ticket, nextStatus)}
-                                aria-label={`${NEXT_ACTION_LABELS[ticket.status]} ticket ${ticket.code}`}
+                                aria-label={t('{action} ticket {code}', { action: t(NEXT_ACTION_LABELS[ticket.status]), code: ticket.code })}
                                 className="inline-flex items-center gap-1 whitespace-nowrap rounded-lg bg-[#1677FF] px-2.5 py-1.5 text-[11px] font-medium text-[#F4F7FB] hover:bg-[#2382ff] disabled:opacity-50"
                               >
-                                <span>{NEXT_ACTION_LABELS[ticket.status]}</span>
+                                <span>{t(NEXT_ACTION_LABELS[ticket.status])}</span>
                                 <ArrowRight className="h-3 w-3" aria-hidden="true" />
                               </button>
                             )}
@@ -524,7 +533,7 @@ export function TicketsBoard({
                                 type="button"
                                 disabled={isBusy}
                                 onClick={() => onDeleteTicket(ticket)}
-                                aria-label={`Excluir ticket ${ticket.code}`}
+                                aria-label={t('Excluir ticket {code}', { code: ticket.code })}
                                 className="rounded-lg border border-rose-500/25 bg-[#071426] p-1.5 text-rose-300 hover:border-rose-400/60 disabled:opacity-50"
                               >
                                 <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
@@ -542,20 +551,20 @@ export function TicketsBoard({
           <div className="flex flex-col gap-3 border-t border-[#36CFFF]/10 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-[#94B8D8]">
               <span>
-                Exibindo{' '}
+                {t('Exibindo')}{' '}
                 <span className="font-mono tabular-nums text-[#F4F7FB]">
                   {firstTicketNumber}–{lastTicketNumber}
                 </span>{' '}
-                de{' '}
+                {t(' de ')}{' '}
                 <span className="font-mono tabular-nums text-[#F4F7FB]">
                   {filtered.length}
                 </span>{' '}
-                tickets
+                {t('tickets')}
               </span>
               <label className="flex items-center gap-2">
-                Itens por página
+                {t('Itens por página')}
                 <select
-                  aria-label="Itens por página"
+                  aria-label={t('Itens por página')}
                   value={pageSize}
                   onChange={(event) => {
                     setPageSize(Number(event.target.value));
@@ -572,12 +581,12 @@ export function TicketsBoard({
               </label>
             </div>
             <nav
-              aria-label="Paginação dos tickets"
+              aria-label={t('Paginação dos tickets')}
               className="flex items-center gap-3 self-end text-xs sm:self-auto"
             >
               <button
                 type="button"
-                aria-label="Página anterior"
+                aria-label={t('Página anterior')}
                 onClick={() => setCurrentPage(activePage - 1)}
                 disabled={activePage === 1}
                 className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#36CFFF]/20 bg-[#102A43] text-[#CFE0F0] transition-colors hover:border-[#36CFFF]/50 disabled:cursor-not-allowed disabled:opacity-40"
@@ -585,12 +594,12 @@ export function TicketsBoard({
                 <ChevronLeft className="h-4 w-4" aria-hidden="true" />
               </button>
               <span className="whitespace-nowrap text-[#94B8D8]">
-                Página <span className="font-mono text-[#F4F7FB]">{activePage}</span> de{' '}
+                {t('Página')} <span className="font-mono text-[#F4F7FB]">{activePage}</span>{t(' de ')}
                 <span className="font-mono text-[#F4F7FB]">{pageCount}</span>
               </span>
               <button
                 type="button"
-                aria-label="Próxima página"
+                aria-label={t('Próxima página')}
                 onClick={() => setCurrentPage(activePage + 1)}
                 disabled={activePage === pageCount}
                 className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#36CFFF]/20 bg-[#102A43] text-[#CFE0F0] transition-colors hover:border-[#36CFFF]/50 disabled:cursor-not-allowed disabled:opacity-40"

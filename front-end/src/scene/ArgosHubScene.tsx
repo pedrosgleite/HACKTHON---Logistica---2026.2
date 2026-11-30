@@ -14,6 +14,7 @@ import {
   TICKET_STATUS_META,
 } from "../utils/ticketsLogic.ts";
 import { computeDockAvailability } from "../utils/gatehouseLogic.ts";
+import { useLanguage } from "../i18n.tsx";
 import type {
   CameraPresetId,
   DockId,
@@ -124,6 +125,7 @@ export function ArgosHubScene({
   onStopCinematicTour,
   onSelectSector,
 }: ArgosHubSceneProps) {
+  const { t } = useLanguage();
   const mountRef = useRef<HTMLDivElement | null>(null);
   const [webglError, setWebglError] = useState<string | null>(null);
 
@@ -199,7 +201,7 @@ export function ArgosHubScene({
       });
     } catch {
       setWebglError(
-        "Não foi possível inicializar o contexto WebGL 3D neste navegador.",
+        t("Não foi possível inicializar o contexto WebGL 3D neste navegador."),
       );
       return;
     }
@@ -293,7 +295,7 @@ export function ArgosHubScene({
 
     // Build Procedural 9-Dock Refrigerated Logistics Complex
     const maxAnisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
-    const hub = buildArgosArchitecturalComplex(maxAnisotropy, isSoftwareGl);
+    const hub = buildArgosArchitecturalComplex(maxAnisotropy, isSoftwareGl, t);
     scene.add(hub.root);
 
     // Subtle Cinematic Post-Processing Pipeline (Hardware GPU only; bypassed cleanly on software WebGL)
@@ -356,7 +358,7 @@ export function ArgosHubScene({
 
     const onContextLost = (e: Event) => {
       e.preventDefault();
-      setWebglError("Contexto WebGL suspenso temporariamente.");
+      setWebglError(t("Contexto WebGL suspenso temporariamente."));
     };
     const onContextRestored = () => {
       setWebglError(null);
@@ -651,14 +653,14 @@ export function ArgosHubScene({
       envTarget.dispose();
       renderer.dispose();
     };
-  }, []);
+  }, [t]);
 
   if (webglError) {
     return (
       <div className="flex h-full w-full items-center justify-center bg-[#071426] p-8 text-center">
         <div className="max-w-md rounded-2xl border border-[#36CFFF]/20 bg-[#102A43] p-6">
           <h2 className="font-display text-lg font-semibold text-[#F4F7FB]">
-            Visualizador 3D Indisponível
+            {t("Visualizador 3D Indisponível")}
           </h2>
           <p className="mt-2 text-sm text-[#B7CCE0]">{webglError}</p>
         </div>
@@ -671,7 +673,7 @@ export function ArgosHubScene({
       ref={mountRef}
       data-testid="argos-3d-canvas"
       className="h-full w-full cursor-grab active:cursor-grabbing"
-      aria-label="Modelo arquitetônico 3D interativo com 10 docas refrigeradas (7 de coleta e 3 de entrega)"
+      aria-label={t("Modelo arquitetônico 3D interativo com 10 docas refrigeradas (7 de coleta e 3 de entrega)")}
     />
   );
 }

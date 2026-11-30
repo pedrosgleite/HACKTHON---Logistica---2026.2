@@ -1,6 +1,6 @@
 {
   "name": "ARGOS IA Logistic",
-  "description": "Módulo logístico hortigranjeiro com visualização arquitetônica 3D em Three.js, vigilância operacional e gestão de tickets de viagem via API.",
+  "description": "Plataforma Argos para gestão de operações logísticas, tickets de viagem, frota, rotas, portaria e monitoramento operacional.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

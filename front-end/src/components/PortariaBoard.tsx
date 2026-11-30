@@ -38,6 +38,7 @@ import {
   getActiveTransportNotes,
 } from '../utils/transportNoteAllocation.ts';
 import { WhatsAppRegistrationModal } from './WhatsAppRegistrationModal.tsx';
+import { useLanguage } from '../i18n.tsx';
 
 interface PortariaBoardProps {
   authToken: string;
@@ -98,6 +99,7 @@ export function PortariaBoard({
   onFocusDockIn3D,
   onOpenRiskManagement,
 }: PortariaBoardProps) {
+  const { t, language } = useLanguage();
   // LPR Camera Capture Form state
   const [plateInput, setPlateInput] = useState('');
   const [fleetType, setFleetType] = useState<FleetType>('terceirizada');
@@ -170,7 +172,7 @@ export function PortariaBoard({
           setTriageNotesError(
             requestError instanceof ApiError
               ? requestError.message
-              : 'Falha ao carregar as notas vinculadas à placa na Triagem.',
+              : t('Falha ao carregar as notas vinculadas à placa na Triagem.'),
           );
         }
       })
@@ -181,7 +183,7 @@ export function PortariaBoard({
     return () => {
       active = false;
     };
-  }, [authToken, waEntryId, waEntryPlate]);
+  }, [authToken, waEntryId, waEntryPlate, t]);
 
   const filteredEntries = useMemo(() => {
     return entries.filter((entry) => matchesGateFilter(entry, filter));
@@ -255,7 +257,7 @@ export function PortariaBoard({
       setWaModalEntry(null);
     } catch (err) {
       setWaServerError(
-        err instanceof Error ? err.message : 'Erro ao concluir cadastro via WhatsApp.',
+        err instanceof Error ? t(err.message) : t('Erro ao concluir cadastro via WhatsApp.'),
       );
     } finally {
       setWaSubmitting(false);
@@ -283,10 +285,10 @@ export function PortariaBoard({
         <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#36CFFF]/15 pb-5">
           <div>
             <p className="text-xs font-medium text-[#36CFFF]">
-              Portaria Inteligente Argos · Câmeras LPR, WhatsApp & Fila de Docas
+              {t('Portaria Inteligente Argos · Câmeras LPR, WhatsApp & Fila de Docas')}
             </p>
             <h1 className="mt-1 font-display text-2xl font-bold text-[#F4F7FB]">
-              Controle de Portaria e Encoste em Docas
+              {t('Controle de Portaria e Encoste em Docas')}
             </h1>
           </div>
           <div className="flex items-center gap-3">
@@ -296,7 +298,7 @@ export function PortariaBoard({
               className="inline-flex items-center gap-2 whitespace-nowrap rounded-xl border border-[#36CFFF]/25 bg-[#102A43] px-3.5 py-2 text-xs font-medium text-[#36CFFF] transition-colors hover:border-[#36CFFF]/60"
             >
               <Eye className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Ver Portaria em 3D</span>
+              <span>{t('Ver Portaria em 3D')}</span>
             </button>
             <button
               type="button"
@@ -308,7 +310,7 @@ export function PortariaBoard({
                 className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`}
                 aria-hidden="true"
               />
-              <span>Atualizar</span>
+              <span>{t('Atualizar')}</span>
             </button>
           </div>
         </div>
@@ -316,25 +318,25 @@ export function PortariaBoard({
         {/* Clean Unboxed KPI Strip */}
         <div className="grid grid-cols-2 gap-6 border-b border-[#36CFFF]/15 pb-5 md:grid-cols-4">
           <div>
-            <div className="text-xs text-[#94B8D8]">Docas Livres Agora</div>
+            <div className="text-xs text-[#94B8D8]">{t('Docas Livres Agora')}</div>
             <div className="mt-1 font-mono text-2xl font-semibold tabular-nums text-[#22C55E]">
               {availableDocks.length} / {DOCK_IDS.length}
             </div>
           </div>
           <div className="border-l border-[#36CFFF]/12 pl-5">
-            <div className="text-xs text-[#94B8D8]">Aguardando WhatsApp</div>
+            <div className="text-xs text-[#94B8D8]">{t('Aguardando WhatsApp')}</div>
             <div className="mt-1 font-mono text-2xl font-semibold tabular-nums text-[#F59E0B]">
               {pendingWaCount}
             </div>
           </div>
           <div className="border-l border-[#36CFFF]/12 pl-5">
-            <div className="text-xs text-[#94B8D8]">Na Fila para Encostar</div>
+            <div className="text-xs text-[#94B8D8]">{t('Na Fila para Encostar')}</div>
             <div className="mt-1 font-mono text-2xl font-semibold tabular-nums text-[#36CFFF]">
               {waitingQueue.length}
             </div>
           </div>
           <div className="border-l border-[#36CFFF]/12 pl-5">
-            <div className="text-xs text-[#94B8D8]">Chamados em Trânsito no Pátio</div>
+            <div className="text-xs text-[#94B8D8]">{t('Chamados em Trânsito no Pátio')}</div>
             <div className="mt-1 font-mono text-2xl font-semibold tabular-nums text-[#60A5FA]">
               {calledCount}
             </div>
@@ -346,15 +348,15 @@ export function PortariaBoard({
           <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-emerald-400/35 bg-[#0D253D] px-5 py-4">
             <div className="space-y-0.5">
               <div className="text-xs font-semibold text-emerald-400">
-                Doca vaga disponível · {availableDocks.join(', ')}
+                {t('Doca vaga disponível')} · {availableDocks.join(', ')}
               </div>
               <div className="text-sm font-medium text-[#F4F7FB]">
-                Próximo da fila:{' '}
+                {t('Próximo da fila:')}{' '}
                 <span className="font-mono text-[#36CFFF]">{nextInQueue.vehiclePlate}</span> —{' '}
                 {nextInQueue.driverName} ({nextInQueue.productName})
               </div>
               <div className="text-xs text-[#94B8D8]">
-                Ao chamar, o motorista recebe o aviso automático no WhatsApp ({nextInQueue.driverPhone}) e a cancela 3D libera o acesso.
+                {t('Ao chamar, o motorista recebe o aviso automático no WhatsApp ({phone}) e a cancela 3D libera o acesso.', { phone: nextInQueue.driverPhone })}
               </div>
             </div>
             <button
@@ -363,7 +365,7 @@ export function PortariaBoard({
               onClick={() => void onAssignDock(nextInQueue.id, availableDocks[0])}
               className="argos-btn-glow inline-flex items-center gap-2 whitespace-nowrap rounded-xl bg-[#1677FF] px-4 py-2.5 text-xs font-semibold text-[#F4F7FB] hover:bg-[#2382ff] disabled:opacity-50"
             >
-              <span>Chamar para {availableDocks[0]}</span>
+              <span>{t('Chamar para')} {availableDocks[0]}</span>
               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
             </button>
           </div>
@@ -374,7 +376,7 @@ export function PortariaBoard({
             role="alert"
             className="rounded-xl border border-amber-400/35 bg-[#102A43] px-4 py-3 text-xs text-amber-300"
           >
-            {error}
+            {t(error)}
           </div>
         )}
 
@@ -382,7 +384,7 @@ export function PortariaBoard({
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
           {/* LPR Camera Reader Panel */}
           <section
-            aria-label="Leitura automática de placa por câmera LPR"
+            aria-label={t('Leitura automática de placa por câmera LPR')}
             className="rounded-2xl border border-[#36CFFF]/18 bg-[#102A43] p-5 lg:col-span-6"
           >
             <div className="flex items-center justify-between gap-2 border-b border-[#36CFFF]/12 pb-3.5">
@@ -390,28 +392,28 @@ export function PortariaBoard({
                 <Camera className="h-4 w-4 text-[#36CFFF]" aria-hidden="true" />
                 <div>
                   <h2 className="font-display text-sm font-semibold text-[#F4F7FB]">
-                    Câmera LPR — Leitura de Placa na Chegada
+                    {t('Câmera LPR — Leitura de Placa na Chegada')}
                   </h2>
                   <p className="text-[11px] text-[#94B8D8]">
-                    Identifica a placa, localiza o WhatsApp do condutor e envia o auto-cadastro
+                    {t('Identifica a placa, localiza o WhatsApp do condutor e envia o auto-cadastro')}
                   </p>
                 </div>
               </div>
               <select
-                aria-label="Selecionar câmera da portaria"
+                aria-label={t('Selecionar câmera da portaria')}
                 value={cameraId}
                 onChange={(e) => setCameraId(e.target.value as 'CAM-LPR-01' | 'CAM-LPR-02')}
                 className="rounded-lg border border-[#36CFFF]/20 bg-[#071426] px-2.5 py-1.5 font-mono text-[11px] text-[#36CFFF] focus:border-[#36CFFF] focus:outline-none"
               >
-                <option value="CAM-LPR-01">CAM-LPR-01 (Entrada)</option>
-                <option value="CAM-LPR-02">CAM-LPR-02 (Balança)</option>
+                <option value="CAM-LPR-01">CAM-LPR-01 ({t('Entrada')})</option>
+                <option value="CAM-LPR-02">CAM-LPR-02 ({t('Balança')})</option>
               </select>
             </div>
 
             {/* Simulated Quick LPR Captures from Known Fleet */}
             <div className="mt-4">
               <div className="text-[11px] text-[#94B8D8]">
-                Simular leitura instantânea da câmera (frota cadastrada):
+                {t('Simular leitura instantânea da câmera (frota cadastrada):')}
               </div>
               <div className="mt-2 flex flex-wrap gap-2">
                 {PORTARIA_LPR_CONTACTS.map((item) => (
@@ -435,7 +437,7 @@ export function PortariaBoard({
                     htmlFor="lpr-fleet-type"
                     className="mb-1 block text-xs font-medium text-[#CFE0F0]"
                   >
-                    Tipo de Frota
+                    {t('Tipo de Frota')}
                   </label>
                   <select
                     id="lpr-fleet-type"
@@ -443,8 +445,8 @@ export function PortariaBoard({
                     onChange={(e) => setFleetType(e.target.value as FleetType)}
                     className="w-full rounded-xl border border-[#36CFFF]/20 bg-[#071426] px-3 py-2 text-xs text-[#F4F7FB] focus:border-[#36CFFF] focus:outline-none"
                   >
-                    <option value="terceirizada">Terceirizada (Vai para Análise GR)</option>
-                    <option value="propria">Própria / Da Casa (Cerca Eletrônica)</option>
+                    <option value="terceirizada">{t('Terceirizada (Vai para Análise GR)')}</option>
+                    <option value="propria">{t('Própria / Da Casa (Cerca Eletrônica)')}</option>
                   </select>
                 </div>
 
@@ -453,7 +455,7 @@ export function PortariaBoard({
                     htmlFor="lpr-combination"
                     className="mb-1 block text-xs font-medium text-[#CFE0F0]"
                   >
-                    É Cavalo Mecânico com Carreta?
+                    {t('É Cavalo Mecânico com Carreta?')}
                   </label>
                   <select
                     id="lpr-combination"
@@ -463,8 +465,8 @@ export function PortariaBoard({
                     }
                     className="w-full rounded-xl border border-[#36CFFF]/20 bg-[#071426] px-3 py-2 text-xs text-[#F4F7FB] focus:border-[#36CFFF] focus:outline-none"
                   >
-                    <option value="simples">Não / Veículo Simples (Só Cavalo)</option>
-                    <option value="cavalo_carreta">Sim — Com Carreta Acoplada</option>
+                    <option value="simples">{t('Não / Veículo Simples (Só Cavalo)')}</option>
+                    <option value="cavalo_carreta">{t('Sim — Com Carreta Acoplada')}</option>
                   </select>
                 </div>
               </div>
@@ -472,7 +474,7 @@ export function PortariaBoard({
               <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
                 <div>
                   <label htmlFor="lpr-plate" className="mb-1 block text-xs font-medium text-[#CFE0F0]">
-                    Placa do Veículo / Cavalo *
+                    {t('Placa do Veículo / Cavalo')} *
                   </label>
                   <input
                     id="lpr-plate"
@@ -483,7 +485,7 @@ export function PortariaBoard({
                     className="w-full rounded-xl border border-[#36CFFF]/25 bg-[#071426] px-3.5 py-2 font-mono text-sm uppercase text-[#F4F7FB] placeholder:text-[#5F7E9B] focus:border-[#36CFFF] focus:outline-none"
                   />
                   {captureErrors.vehiclePlate && (
-                    <p className="mt-1 text-xs text-amber-300">{captureErrors.vehiclePlate}</p>
+                    <p className="mt-1 text-xs text-amber-300">{t(captureErrors.vehiclePlate)}</p>
                   )}
                 </div>
 
@@ -493,7 +495,7 @@ export function PortariaBoard({
                       htmlFor="lpr-trailer-plate"
                       className="mb-1 block text-xs font-medium text-[#36CFFF]"
                     >
-                      Placa da Carreta Acoplada *
+                      {t('Placa da Carreta Acoplada')} *
                     </label>
                     <input
                       id="lpr-trailer-plate"
@@ -504,13 +506,13 @@ export function PortariaBoard({
                       className="w-full rounded-xl border border-[#36CFFF]/35 bg-[#071426] px-3.5 py-2 font-mono text-sm uppercase text-[#F4F7FB] placeholder:text-[#5F7E9B] focus:border-[#36CFFF] focus:outline-none"
                     />
                     {captureErrors.trailerPlate && (
-                      <p className="mt-1 text-xs text-amber-300">{captureErrors.trailerPlate}</p>
+                      <p className="mt-1 text-xs text-amber-300">{t(captureErrors.trailerPlate)}</p>
                     )}
                   </div>
                 ) : (
                   <div>
                     <label htmlFor="lpr-phone" className="mb-1 block text-xs font-medium text-[#CFE0F0]">
-                      WhatsApp / SMS do Condutor *
+                      {t('WhatsApp / SMS do Condutor')} *
                     </label>
                     <input
                       id="lpr-phone"
@@ -521,7 +523,7 @@ export function PortariaBoard({
                       className="w-full rounded-xl border border-[#36CFFF]/20 bg-[#071426] px-3.5 py-2 font-mono text-sm text-[#F4F7FB] placeholder:text-[#5F7E9B] focus:border-[#36CFFF] focus:outline-none"
                     />
                     {captureErrors.driverPhone && (
-                      <p className="mt-1 text-xs text-amber-300">{captureErrors.driverPhone}</p>
+                      <p className="mt-1 text-xs text-amber-300">{t(captureErrors.driverPhone)}</p>
                     )}
                   </div>
                 )}
@@ -530,7 +532,7 @@ export function PortariaBoard({
               {vehicleCombination === 'cavalo_carreta' && (
                 <div>
                   <label htmlFor="lpr-phone" className="mb-1 block text-xs font-medium text-[#CFE0F0]">
-                    WhatsApp / SMS do Condutor *
+                    {t('WhatsApp / SMS do Condutor')} *
                   </label>
                   <input
                     id="lpr-phone"
@@ -541,7 +543,7 @@ export function PortariaBoard({
                     className="w-full rounded-xl border border-[#36CFFF]/20 bg-[#071426] px-3.5 py-2 font-mono text-sm text-[#F4F7FB] placeholder:text-[#5F7E9B] focus:border-[#36CFFF] focus:outline-none"
                   />
                   {captureErrors.driverPhone && (
-                    <p className="mt-1 text-xs text-amber-300">{captureErrors.driverPhone}</p>
+                    <p className="mt-1 text-xs text-amber-300">{t(captureErrors.driverPhone)}</p>
                   )}
                 </div>
               )}
@@ -549,31 +551,31 @@ export function PortariaBoard({
               <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
                 <div>
                   <label htmlFor="lpr-driver" className="mb-1 block text-xs font-medium text-[#CFE0F0]">
-                    Nome do Condutor *
+                    {t('Nome do Condutor')} *
                   </label>
                   <input
                     id="lpr-driver"
                     type="text"
                     value={driverName}
                     onChange={(e) => setDriverName(e.target.value)}
-                    placeholder="Ex.: Marcos Vinícius Prado"
+                    placeholder={t('Ex.: Marcos Vinícius Prado')}
                     className="w-full rounded-xl border border-[#36CFFF]/20 bg-[#071426] px-3.5 py-2 text-sm text-[#F4F7FB] placeholder:text-[#5F7E9B] focus:border-[#36CFFF] focus:outline-none"
                   />
                   {captureErrors.driverName && (
-                    <p className="mt-1 text-xs text-amber-300">{captureErrors.driverName}</p>
+                    <p className="mt-1 text-xs text-amber-300">{t(captureErrors.driverName)}</p>
                   )}
                 </div>
 
                 <div>
                   <label htmlFor="lpr-carrier" className="mb-1 block text-xs font-medium text-[#CFE0F0]">
-                    Transportadora
+                    {t('Transportadora')}
                   </label>
                   <input
                     id="lpr-carrier"
                     type="text"
                     value={carrierName}
                     onChange={(e) => setCarrierName(e.target.value)}
-                    placeholder="Ex.: TransFrio Holambra Ltda"
+                    placeholder={t('Ex.: TransFrio Holambra Ltda')}
                     className="w-full rounded-xl border border-[#36CFFF]/20 bg-[#071426] px-3.5 py-2 text-sm text-[#F4F7FB] placeholder:text-[#5F7E9B] focus:border-[#36CFFF] focus:outline-none"
                   />
                 </div>
@@ -581,7 +583,7 @@ export function PortariaBoard({
 
               {autoMatched && (
                 <p className="text-xs text-emerald-400">
-                  Contato localizado automaticamente na base de frota pela placa {plateInput}.
+                  {t('Contato localizado automaticamente na base de frota pela placa {plate}', { plate: plateInput })}
                 </p>
               )}
 
@@ -594,10 +596,10 @@ export function PortariaBoard({
                   <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>
                     {capturing
-                      ? 'Registrando...'
+                      ? t('Registrando...')
                       : fleetType === 'propria'
-                        ? 'Registrar Entrada (Cerca Eletrônica)'
-                        : 'Registrar Chegada e Enviar ao GR'}
+                        ? t('Registrar Entrada (Cerca Eletrônica)')
+                        : t('Registrar Chegada e Enviar ao GR')}
                   </span>
                 </button>
               </div>
@@ -606,21 +608,21 @@ export function PortariaBoard({
 
           {/* Live 10-Dock Refrigerated Availability Monitor */}
           <section
-            aria-label="Monitor de disponibilidade das 10 docas refrigeradas"
+            aria-label={t('Monitor de disponibilidade das 10 docas refrigeradas')}
             className="lg:col-span-6"
           >
             <details className="group rounded-2xl border border-[#36CFFF]/18 bg-[#0B1C33]">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-3 rounded-2xl px-5 py-4 hover:bg-[#102A43]/60">
                 <span>
                   <span className="block font-display text-sm font-semibold text-[#F4F7FB]">
-                    Disponibilidade das docas
+                    {t('Disponibilidade das docas')}
                   </span>
                   <span className="mt-1 block text-[11px] text-[#94B8D8]">
-                    7 de coleta · 3 de entrega · todas refrigeradas
+                    {t('7 de coleta · 3 de entrega · todas refrigeradas')}
                   </span>
                 </span>
                 <span className="shrink-0 font-mono text-xs text-[#36CFFF]">
-                  {availableDocks.length} de {DOCK_IDS.length} livres
+                  {availableDocks.length} {t('de')} {DOCK_IDS.length} {t('livres')}
                 </span>
               </summary>
 
@@ -648,7 +650,7 @@ export function PortariaBoard({
                                 isColeta ? 'text-[#36CFFF]' : 'text-emerald-400'
                               }`}
                             >
-                              {meta.shortTag}
+                              {t(meta.shortTag)}
                             </span>
                           </div>
                           <div
@@ -656,13 +658,13 @@ export function PortariaBoard({
                               dock.available ? 'font-medium text-emerald-400' : 'text-[#94B8D8]'
                             }`}
                           >
-                            {dock.available ? 'Livre' : 'Ocupada'}
+                            {dock.available ? t('Livre') : t('Ocupada')}
                           </div>
                         </div>
                         <button
                           type="button"
                           onClick={() => onFocusDockIn3D(dock.dockId)}
-                          aria-label={`Inspecionar ${dock.dockId} no 3D`}
+                          aria-label={t('Inspecionar {dock} no 3D', { dock: dock.dockId })}
                           className="shrink-0 rounded-lg border border-[#36CFFF]/20 bg-[#102A43] px-2 py-1 text-[10px] font-medium text-[#36CFFF] hover:border-[#36CFFF]/55"
                         >
                           3D
@@ -671,7 +673,9 @@ export function PortariaBoard({
                       <div className="truncate text-[11px] text-[#CFE0F0]">
                         {dock.available
                           ? meta.tempRange
-                          : `${dock.occupantPlate} · ${dock.occupantLabel}`}
+                          : dock.occupantLabel
+                            ? `${dock.occupantPlate} · ${t(dock.occupantLabel)}`
+                            : dock.occupantPlate}
                       </div>
                     </div>
                   );
@@ -682,15 +686,15 @@ export function PortariaBoard({
         </div>
 
         {/* Gatehouse Vehicle Queue & Workflow Table */}
-        <section aria-label="Fila de veículos na portaria" className="space-y-4">
+        <section         aria-label={t('Fila de veículos na portaria')} className="space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <h2 className="font-display text-lg font-semibold text-[#F4F7FB]">
-              Fluxo de Veículos na Portaria ({filteredEntries.length})
+              {t('Fluxo de Veículos na Portaria')} ({filteredEntries.length})
             </h2>
             <div
               className="flex flex-wrap items-center gap-1 rounded-xl border border-[#36CFFF]/15 bg-[#0B1C33] p-1"
               role="tablist"
-              aria-label="Filtrar veículos na portaria"
+              aria-label={t('Filtrar veículos na portaria')}
             >
               {GATE_FILTERS.map((tab) => (
                 <button
@@ -705,7 +709,7 @@ export function PortariaBoard({
                       : 'text-[#94B8D8] hover:text-[#F4F7FB]'
                   }`}
                 >
-                  {tab.label}{' '}
+                  {t(tab.label)}{' '}
                   <span className="font-mono text-[10px] opacity-75">
                     {entries.filter((entry) => matchesGateFilter(entry, tab.value)).length}
                   </span>
@@ -717,7 +721,7 @@ export function PortariaBoard({
           <div className="space-y-3">
             {filteredEntries.length === 0 ? (
               <div className="rounded-2xl border border-[#36CFFF]/15 bg-[#0B1C33] px-6 py-10 text-center text-sm text-[#94B8D8]">
-                Nenhum veículo neste estágio da portaria. Use a câmera LPR acima para registrar uma chegada.
+                {t('Nenhum veículo neste estágio da portaria. Use a câmera LPR acima para registrar uma chegada.')}
               </div>
             ) : (
               filteredEntries.map((entry) => {
@@ -740,7 +744,7 @@ export function PortariaBoard({
                           </span>
                           {entry.trailerPlate && (
                             <span className="font-mono text-xs text-[#36CFFF]">
-                              + Carreta {entry.trailerPlate}
+                              + {t('Carreta')} {entry.trailerPlate}
                             </span>
                           )}
                           <span aria-hidden="true" className="text-[#5F7E9B]">
@@ -759,7 +763,7 @@ export function PortariaBoard({
                           <span
                             className={`font-semibold ${GATE_STATUS_META[entry.status].colorClass}`}
                           >
-                            {GATE_STATUS_META[entry.status].label}
+                            {t(GATE_STATUS_META[entry.status].label)}
                             {entry.assignedDockId ? ` (${entry.assignedDockId})` : ''}
                           </span>
                           {entry.riskAssessment?.releaseCode && (
@@ -779,27 +783,27 @@ export function PortariaBoard({
                         <div className="text-xs text-[#B7CCE0]">
                           {entry.status === 'em_analise_gr' ? (
                             <span className="text-[#C4B5FD]">
-                              Aguardando validação do Gerenciamento de Risco (Cavalo, Carreta e Condutor) antes do disparo de SMS e WhatsApp.
+                              {t('Aguardando validação do Gerenciamento de Risco (Cavalo, Carreta e Condutor) antes do disparo de SMS e WhatsApp.')}
                             </span>
                           ) : entry.status === 'bloqueado_gr' ? (
                             <span className="text-rose-300">
-                              Entrada bloqueada pelo GR: {entry.riskAssessment?.reason || 'Restrição operacional.'} (ADM Logístico notificado)
+                              {t('Entrada bloqueada pelo GR: {reason} (ADM Logístico notificado)', { reason: t(entry.riskAssessment?.reason || 'Restrição operacional.') })}
                             </span>
                           ) : entry.productName ? (
                             <>
-                              Carga: <span className="text-[#F4F7FB]">{entry.productName}</span> ·{' '}
+                              {t('Carga:')} <span className="text-[#F4F7FB]">{entry.productName}</span> ·{' '}
                               <span className="font-mono tabular-nums">
-                                {entry.estimatedWeightKg.toLocaleString('pt-BR')} kg
+                                {entry.estimatedWeightKg.toLocaleString(language)} kg
                               </span>{' '}
-                              · Baú{' '}
+                              · {t('Baú')}{' '}
                               <span className="font-mono tabular-nums">
                                 {entry.targetTempC.toFixed(1)}°C
                               </span>{' '}
-                              · Origem: {entry.origin} · Prioridade{' '}
-                              {PRIORITY_LABELS[entry.priority]}
+                              · {t('Origem:')} {entry.origin} · {t('Prioridade')}{' '}
+                              {t(PRIORITY_LABELS[entry.priority])}
                             </>
                           ) : (
-                            'Liberação GR emitida · Aguardando condutor finalizar cadastro no link enviado via SMS e WhatsApp.'
+                            t('Liberação GR emitida · Aguardando condutor finalizar cadastro no link enviado via SMS e WhatsApp.')
                           )}
                         </div>
                       </div>
@@ -813,7 +817,7 @@ export function PortariaBoard({
                           }
                           className="whitespace-nowrap rounded-lg border border-[#36CFFF]/20 bg-[#071426] px-2.5 py-1.5 text-xs font-medium text-[#CFE0F0] hover:border-[#36CFFF]/50"
                         >
-                          Logs ({entry.whatsappLogs.length})
+                          {t('Logs')} ({entry.whatsappLogs.length})
                         </button>
 
                         {(entry.status === 'em_analise_gr' ||
@@ -834,8 +838,8 @@ export function PortariaBoard({
                             )}
                             <span>
                               {entry.status === 'bloqueado_gr'
-                                ? 'Revisar Bloqueio GR'
-                                : 'Abrir Análise GR'}
+                                ? t('Revisar Bloqueio GR')
+                                : t('Abrir Análise GR')}
                             </span>
                           </button>
                         )}
@@ -848,7 +852,7 @@ export function PortariaBoard({
                               className="inline-flex items-center gap-1 whitespace-nowrap rounded-lg border border-[#36CFFF]/20 bg-[#071426] px-2.5 py-1.5 text-xs font-medium text-[#94B8D8] hover:text-[#F4F7FB]"
                             >
                               <Copy className="h-3.5 w-3.5" aria-hidden="true" />
-                              <span>{copiedId === entry.id ? 'Copiado' : 'Copiar Convite'}</span>
+                              <span>{copiedId === entry.id ? t('Copiado') : t('Copiar Convite')}</span>
                             </button>
                             <button
                               type="button"
@@ -856,11 +860,11 @@ export function PortariaBoard({
                                 setWaServerError(null);
                                 setWaModalEntry(entry);
                               }}
-                              aria-label={`Concluir cadastro via WhatsApp para ${entry.vehiclePlate}`}
+                              aria-label={t('Concluir cadastro via WhatsApp para {plate}', { plate: entry.vehiclePlate })}
                               className="argos-btn-glow inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg bg-[#1677FF] px-3 py-1.5 text-xs font-semibold text-[#F4F7FB] hover:bg-[#2382ff]"
                             >
                               <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
-                              <span>Concluir via WhatsApp</span>
+                              <span>{t('Concluir via WhatsApp')}</span>
                             </button>
                           </>
                         )}
@@ -869,7 +873,7 @@ export function PortariaBoard({
                           (availableDocks.length > 0 ? (
                             <div className="flex items-center gap-2">
                               <select
-                                aria-label={`Escolher doca livre para ${entry.vehiclePlate}`}
+                                aria-label={t('Escolher doca livre para {plate}', { plate: entry.vehiclePlate })}
                                 value={
                                   availableDocks.includes(chosenDock)
                                     ? chosenDock
@@ -885,7 +889,7 @@ export function PortariaBoard({
                               >
                                 {availableDocks.map((d) => (
                                   <option key={d} value={d}>
-                                    {d} · {DOCK_METADATA[d].shortTag}
+                                    {d} · {t(DOCK_METADATA[d].shortTag)}
                                   </option>
                                 ))}
                               </select>
@@ -900,16 +904,16 @@ export function PortariaBoard({
                                       : availableDocks[0],
                                   )
                                 }
-                                aria-label={`Chamar ${entry.vehiclePlate} para doca`}
+                                aria-label={t('Chamar {plate} para doca', { plate: entry.vehiclePlate })}
                                 className="argos-btn-glow inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg bg-[#1677FF] px-3 py-1.5 text-xs font-semibold text-[#F4F7FB] hover:bg-[#2382ff] disabled:opacity-50"
                               >
                                 <Truck className="h-3.5 w-3.5" aria-hidden="true" />
-                                <span>Chamar para Doca</span>
+                                <span>{t('Chamar para Doca')}</span>
                               </button>
                             </div>
                           ) : (
                             <span className="text-xs text-amber-300">
-                              Aguardando vagar doca...
+                              {t('Aguardando vagar doca...')}
                             </span>
                           ))}
 
@@ -921,17 +925,17 @@ export function PortariaBoard({
                               className="inline-flex items-center gap-1 whitespace-nowrap rounded-lg border border-[#36CFFF]/25 bg-[#071426] px-2.5 py-1.5 text-xs font-medium text-[#36CFFF]"
                             >
                               <Eye className="h-3.5 w-3.5" aria-hidden="true" />
-                              <span>Ver {entry.assignedDockId}</span>
+                              <span>{t('Ver')} {entry.assignedDockId}</span>
                             </button>
                             <button
                               type="button"
                               disabled={isBusy}
                               onClick={() => void onConfirmDock(entry.id)}
-                              aria-label={`Confirmar encoste de ${entry.vehiclePlate} na ${entry.assignedDockId}`}
+                              aria-label={t('Confirmar encoste de {plate} na {dock}', { plate: entry.vehiclePlate, dock: entry.assignedDockId })}
                               className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-[#F4F7FB] hover:bg-emerald-500 disabled:opacity-50"
                             >
                               <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
-                              <span>Confirmar Encoste</span>
+                              <span>{t('Confirmar Encoste')}</span>
                             </button>
                           </>
                         )}
@@ -944,17 +948,17 @@ export function PortariaBoard({
                               className="inline-flex items-center gap-1 whitespace-nowrap rounded-lg border border-[#36CFFF]/25 bg-[#071426] px-2.5 py-1.5 text-xs font-medium text-[#36CFFF]"
                             >
                               <Eye className="h-3.5 w-3.5" aria-hidden="true" />
-                              <span>Ver {entry.assignedDockId}</span>
+                              <span>{t('Ver')} {entry.assignedDockId}</span>
                             </button>
                             <button
                               type="button"
                               disabled={isBusy}
                               onClick={() => void onReleaseEntry(entry.id)}
-                              aria-label={`Liberar saída de ${entry.vehiclePlate}`}
+                              aria-label={t('Liberar saída de {plate}', { plate: entry.vehiclePlate })}
                               className="inline-flex items-center gap-1 whitespace-nowrap rounded-lg border border-[#36CFFF]/25 bg-[#102A43] px-3 py-1.5 text-xs font-medium text-[#F4F7FB] hover:border-[#36CFFF]/60 disabled:opacity-50"
                             >
                               <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
-                              <span>Liberar Saída</span>
+                              <span>{t('Liberar Saída')}</span>
                             </button>
                           </>
                         )}
@@ -975,7 +979,7 @@ export function PortariaBoard({
                           >
                             <span className="font-mono text-[10px] text-[#36CFFF]">
                               {msg.direction === 'enviada' ? 'ARGOS WhatsApp' : entry.driverName} ·{' '}
-                              {new Date(msg.timestamp).toLocaleTimeString('pt-BR', {
+                              {new Date(msg.timestamp).toLocaleTimeString(language, {
                                 hour: '2-digit',
                                 minute: '2-digit',
                               })}

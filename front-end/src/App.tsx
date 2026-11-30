@@ -19,6 +19,7 @@ import { TicketsBoard } from './components/TicketsBoard.tsx';
 import { TicketsDrawer } from './components/TicketsDrawer.tsx';
 import { ArgosHubScene } from './scene/ArgosHubScene.tsx';
 import { ARCHITECTURAL_SECTORS, DOCK_METADATA } from './utils/ticketsLogic.ts';
+import { LanguagePicker, useLanguage } from './i18n.tsx';
 import type {
   AdmRiskNotification,
   AuthUser,
@@ -44,6 +45,7 @@ type WorkspaceTab =
   | 'sectors';
 
 export default function App() {
+  const { t } = useLanguage();
   // Bearer session token is kept strictly in React memory (never persisted to localStorage)
   const [authUser, setAuthUser] = useState<AuthUser | null>(null);
   const [authToken, setAuthToken] = useState<string | null>(null);
@@ -54,7 +56,10 @@ export default function App() {
   const [ticketsError, setTicketsError] = useState<string | null>(null);
   const [busyTicketId, setBusyTicketId] = useState<string | null>(null);
   const [noteAllocationError, setNoteAllocationError] = useState<string | null>(null);
-  const [noteAllocationNotice, setNoteAllocationNotice] = useState<string | null>(null);
+  const [noteAllocationNotice, setNoteAllocationNotice] = useState<{
+    source: string;
+    values?: Record<string, string | number>;
+  } | null>(null);
 
   // Portaria (Gatehouse LPR + WhatsApp + Dock Queue) state
   const [gateEntries, setGateEntries] = useState<GateEntry[]>([]);
@@ -113,9 +118,15 @@ export default function App() {
               `${allocation.vehiclePlate}: NF ${allocation.noteNumbers.join(', ')}`,
           )
           .join(' · ');
-        setNoteAllocationNotice(
-          `${result.notesLinked} nota(s) alocada(s) automaticamente em ${result.ticketsUpdated} ticket(s). ${allocationSummary}`,
-        );
+        setNoteAllocationNotice({
+          source:
+            '{notesLinked} nota(s) alocada(s) automaticamente em {ticketsUpdated} ticket(s). {allocationSummary}',
+          values: {
+            notesLinked: result.notesLinked,
+            ticketsUpdated: result.ticketsUpdated,
+            allocationSummary,
+          },
+        });
       }
       return result;
     } catch (err) {
@@ -340,13 +351,18 @@ export default function App() {
         setNoteAllocationError(allocationWarning);
         setGateError(allocationWarning);
       } else if (ticket?.transportNoteNumbers?.length) {
-        setNoteAllocationNotice(
-          `NF ${ticket.transportNoteNumbers.join(', ')} alocadas automaticamente ao ticket ${ticket.code}.`,
-        );
+        setNoteAllocationNotice({
+          source: 'NF {notes} alocadas automaticamente ao ticket {code}.',
+          values: {
+            notes: ticket.transportNoteNumbers.join(', '),
+            code: ticket.code,
+          },
+        });
       } else {
-        setNoteAllocationNotice(
-          'Encoste confirmado. O ticket será criado quando houver nota da Triagem com placa correspondente e itens extraídos.',
-        );
+        setNoteAllocationNotice({
+          source:
+            'Encoste confirmado. O ticket será criado quando houver nota da Triagem com placa correspondente e itens extraídos.',
+        });
       }
     } catch (err) {
       setGateError(
@@ -484,7 +500,7 @@ export default function App() {
         {/* Zone 2: Clean single-line navigation links */}
         <nav
           className="flex min-w-0 items-center gap-4 overflow-x-auto text-sm font-medium"
-          aria-label="Navegação principal do módulo logístico"
+          aria-label={t('Navegação principal do módulo logístico')}
         >
           <button
             type="button"
@@ -495,7 +511,7 @@ export default function App() {
                 : 'border-transparent text-[#94B8D8] hover:text-[#F4F7FB]'
             }`}
           >
-            Visão 3D
+            {t('Visão 3D')}
           </button>
           <button
             type="button"
@@ -506,7 +522,7 @@ export default function App() {
                 : 'border-transparent text-[#94B8D8] hover:text-[#F4F7FB]'
             }`}
           >
-            Tickets de Viagem
+            {t('Tickets de Viagem')}
           </button>
           <button
             type="button"
@@ -517,7 +533,7 @@ export default function App() {
                 : 'border-transparent text-[#94B8D8] hover:text-[#F4F7FB]'
             }`}
           >
-            GPS & Rotas
+            {t('GPS & Rotas')}
           </button>
           <button
             type="button"
@@ -528,7 +544,7 @@ export default function App() {
                 : 'border-transparent text-[#94B8D8] hover:text-[#F4F7FB]'
             }`}
           >
-            Portaria
+            {t('Portaria')}
           </button>
           <button
             type="button"
@@ -542,7 +558,7 @@ export default function App() {
                 : 'border-transparent text-[#94B8D8] hover:text-[#F4F7FB]'
             }`}
           >
-            <span>Gerenc. Risco</span>
+            <span>{t('Gerenc. Risco')}</span>
             {gateEntries.filter((g) => g.status === 'em_analise_gr').length > 0 && (
               <span className="rounded-md bg-[#6D28D9] px-1.5 py-0.5 font-mono text-[10px] font-bold text-[#F4F7FB]">
                 {gateEntries.filter((g) => g.status === 'em_analise_gr').length}
@@ -558,23 +574,24 @@ export default function App() {
                 : 'border-transparent text-[#94B8D8] hover:text-[#F4F7FB]'
             }`}
           >
-            Setores & Docas
+            {t('Setores & Docas')}
           </button>
         </nav>
 
         {/* Zone 3: Primary Action + Sign Out */}
         <div className="flex shrink-0 items-center gap-3">
+          <LanguagePicker />
           <span className="hidden text-xs text-[#94B8D8] xl:inline whitespace-nowrap">
             {authUser.name}
           </span>
           <button
             type="button"
             onClick={handleLogout}
-            aria-label="Sair da conta"
+            aria-label={t('Sair da conta')}
             className="inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 rounded-xl border border-[#36CFFF]/20 bg-[#102A43] px-3 py-2 text-xs font-medium text-[#CFE0F0] hover:border-[#36CFFF]/45 hover:text-[#F4F7FB]"
           >
             <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
-            <span className="hidden sm:inline">Sair</span>
+            <span className="hidden sm:inline">{t('Sair')}</span>
           </button>
         </div>
       </header>
@@ -601,7 +618,7 @@ export default function App() {
               <div className="flex items-center gap-2 text-[11px] font-mono text-[#36CFFF]">
                 <span>
                   {cinematicTour
-                    ? 'TOUR CINEMA'
+                    ? t('TOUR CINEMA')
                     : (focusedDockId ?? activeSector.code)}
                 </span>
                 <span aria-hidden="true">·</span>
@@ -613,17 +630,17 @@ export default function App() {
               </div>
               <div className="mt-0.5 font-display text-sm font-semibold text-[#F4F7FB]">
                 {cinematicTour
-                  ? 'Apresentação Cinematográfica Contínua'
+                  ? t('Apresentação Cinematográfica Contínua')
                   : focusedDockId
-                    ? `${focusedDockId} — ${DOCK_METADATA[focusedDockId].operationLabel}`
-                    : activeSector.name}
+                    ? `${focusedDockId} — ${t(DOCK_METADATA[focusedDockId].operationLabel)}`
+                    : t(activeSector.name)}
               </div>
               <div className="mt-1 text-[11px] text-[#94B8D8]">
                 {cinematicTour
-                  ? '10 Docas Refrigeradas (7 Coleta · 3 Entrega) · Arraste para assumir a câmera'
+                  ? t('10 Docas Refrigeradas (7 Coleta · 3 Entrega) · Arraste para assumir a câmera')
                   : focusedDockId
-                    ? `${DOCK_METADATA[focusedDockId].sectorLabel} · Clique em outro setor ou arraste para orbitar`
-                    : `${activeSector.areaSqm.toLocaleString('pt-BR')} m² · 7 Coleta + 3 Entrega Refrigeradas`}
+                  ? `${t(DOCK_METADATA[focusedDockId].sectorLabel)} · ${t('Clique em outro setor ou arraste para orbitar')}`
+                  : `${activeSector.areaSqm.toLocaleString('pt-BR')} m² · ${t('7 Coleta + 3 Entrega Refrigeradas')}`}
               </div>
             </div>
 
@@ -656,12 +673,12 @@ export default function App() {
                 {dockCollapsed ? (
                   <>
                     <ChevronUp className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>Mostrar Controles 3D</span>
+                    <span>{t('Mostrar Controles 3D')}</span>
                   </>
                 ) : (
                   <>
                     <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>Ocultar Controles</span>
+                    <span>{t('Ocultar Controles')}</span>
                   </>
                 )}
               </button>
@@ -672,7 +689,7 @@ export default function App() {
                   <div
                     className="flex flex-wrap items-center gap-1"
                     role="group"
-                    aria-label="Câmeras arquitetônicas"
+                    aria-label={t('Câmeras arquitetônicas')}
                   >
                     {ARCHITECTURAL_SECTORS.map((sector) => {
                       const active =
@@ -716,7 +733,7 @@ export default function App() {
                       }`}
                     >
                       <Film className="h-3.5 w-3.5" aria-hidden="true" />
-                      <span>Tour Cinema</span>
+                      <span>{t('Tour Cinema')}</span>
                     </button>
 
                     <button
@@ -730,7 +747,7 @@ export default function App() {
                       }`}
                     >
                       <Route className="h-3.5 w-3.5" aria-hidden="true" />
-                      <span>Rotas</span>
+                      <span>{t('Rotas')}</span>
                     </button>
 
                     <button
@@ -744,7 +761,7 @@ export default function App() {
                       }`}
                     >
                       <Layers className="h-3.5 w-3.5" aria-hidden="true" />
-                      <span>Corte Telhado</span>
+                      <span>{t('Corte Telhado')}</span>
                     </button>
 
                     <button
@@ -758,7 +775,7 @@ export default function App() {
                       }`}
                     >
                       <Ticket className="h-3.5 w-3.5" aria-hidden="true" />
-                      <span>Tickets ({tickets.length})</span>
+                      <span>{t('Tickets')} ({tickets.length})</span>
                     </button>
                   </div>
                 </div>

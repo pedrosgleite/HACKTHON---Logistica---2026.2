@@ -5,6 +5,7 @@ import {
   TICKET_STATUS_META,
 } from '../utils/ticketsLogic.ts';
 import type { DockId, TicketStatus, TripTicket } from '../types/logistics.ts';
+import { useLanguage } from '../i18n.tsx';
 
 interface TicketsDrawerProps {
   open: boolean;
@@ -27,27 +28,28 @@ export function TicketsDrawer({
   onAdvanceStatus,
   onFocusDock,
 }: TicketsDrawerProps) {
+  const { t } = useLanguage();
   if (!open) return null;
 
   return (
     <aside
-      aria-label="Painel rápido de tickets de viagem"
+      aria-label={t('Painel rápido de tickets de viagem')}
       className="fixed bottom-4 right-4 top-[68px] z-30 flex w-[352px] max-w-[calc(100vw-2rem)] flex-col rounded-2xl border border-[#36CFFF]/22 bg-[#071426]/95 shadow-2xl"
     >
       <div className="flex items-center justify-between gap-2 border-b border-[#36CFFF]/15 px-4 py-3.5">
         <div>
           <h2 className="font-display text-sm font-semibold text-[#F4F7FB]">
-            Tickets de Viagem ({tickets.length})
+            {t('Tickets de Viagem')} ({tickets.length})
           </h2>
           <p className="text-[11px] text-[#94B8D8]">
-            Clique em um ticket para focar a doca no 3D
+            {t('Clique em um ticket para focar a doca no 3D')}
           </p>
         </div>
         <div className="flex items-center gap-1.5">
           <button
             type="button"
             onClick={onClose}
-            aria-label="Fechar painel de tickets"
+            aria-label={t('Fechar painel de tickets')}
             className="rounded-lg border border-[#36CFFF]/20 bg-[#102A43] p-1.5 text-[#94B8D8] hover:text-[#F4F7FB]"
           >
             <X className="h-3.5 w-3.5" aria-hidden="true" />
@@ -119,7 +121,7 @@ export function TicketsDrawer({
                   className="inline-flex items-center gap-1 text-[11px] font-medium text-[#36CFFF] hover:underline"
                 >
                   <Crosshair className="h-3 w-3" aria-hidden="true" />
-                  <span>Focar {ticket.dockId}</span>
+                  <span>{t('Focar')} {ticket.dockId}</span>
                 </button>
 
                 {nextStatus && (
@@ -129,7 +131,7 @@ export function TicketsDrawer({
                     onClick={() => onAdvanceStatus(ticket, nextStatus)}
                     className="inline-flex items-center gap-1 rounded-md border border-[#36CFFF]/25 bg-[#071426] px-2 py-1 text-[11px] font-medium text-[#F4F7FB] hover:border-[#36CFFF]/60 disabled:opacity-50"
                   >
-                    <span>Avançar</span>
+                    <span>{t('Avançar')}</span>
                     <ArrowRight className="h-3 w-3" aria-hidden="true" />
                   </button>
                 )}

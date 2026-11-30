@@ -4,6 +4,7 @@ import { ApiError, argosApi } from '../services/api.ts';
 import type { TransportPanelNote } from '../types/logistics.ts';
 import { PORTARIA_LPR_CONTACTS } from '../utils/gatehouseLogic.ts';
 import { normalizeBrazilianPlate } from '../utils/ticketsLogic.ts';
+import { useLanguage } from '../i18n.tsx';
 
 interface TransportNotePlateAssignmentProps {
   authToken: string;
@@ -14,6 +15,7 @@ export function TransportNotePlateAssignment({
   authToken,
   onAssigned,
 }: TransportNotePlateAssignmentProps) {
+  const { t } = useLanguage();
   const [notes, setNotes] = useState<TransportPanelNote[]>([]);
   const [selectedPlates, setSelectedPlates] = useState<Record<string, string>>({});
   const [loading, setLoading] = useState(true);
@@ -52,12 +54,12 @@ export function TransportNotePlateAssignment({
       setError(
         requestError instanceof ApiError
           ? requestError.message
-          : 'Falha ao carregar as notas pendentes da Triagem.',
+          : t('Falha ao carregar as notas pendentes da Triagem.'),
       );
     } finally {
       setLoading(false);
     }
-  }, [authToken, availableVehicles]);
+  }, [authToken, availableVehicles, t]);
 
   useEffect(() => {
     void loadNotes();
@@ -72,14 +74,17 @@ export function TransportNotePlateAssignment({
     setNotice(null);
     try {
       await argosApi.assignTransportNotePlate(authToken, note.id, vehiclePlate);
-      setNotice(`Placa ${vehiclePlate} associada à NF ${note.numeroNota}.`);
+      setNotice(t('Placa {plate} associada à NF {note}.', {
+        plate: vehiclePlate,
+        note: note.numeroNota,
+      }));
       await onAssigned();
       await loadNotes();
     } catch (requestError) {
       setError(
         requestError instanceof ApiError
           ? requestError.message
-          : 'Falha ao associar a placa à nota.',
+          : t('Falha ao associar a placa à nota.'),
       );
     } finally {
       setBusyNoteId(null);
@@ -91,18 +96,17 @@ export function TransportNotePlateAssignment({
       <summary className="flex cursor-pointer list-none flex-wrap items-center justify-between gap-3 px-5 py-4">
         <span className="flex items-center gap-2 font-semibold text-[#F4F7FB]">
           <Truck className="h-4 w-4 text-[#36CFFF]" aria-hidden="true" />
-          Associar placas da Portaria às notas
+          {t('Associar placas da Portaria às notas')}
         </span>
         <span className="text-xs text-[#94B8D8]">
-          {loading ? 'Carregando...' : `${notes.length} nota(s) pendente(s)`}
+          {loading ? t('Carregando...') : `${notes.length} ${t('nota(s) pendente(s)')}`}
         </span>
       </summary>
 
       <div className="space-y-3 border-t border-[#36CFFF]/10 px-5 py-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <p className="max-w-3xl text-xs leading-relaxed text-[#94B8D8]">
-            Selecione um veículo cadastrado na Portaria para cada nota. A placa fica
-            registrada como dado da Triagem; o XML fiscal original não é alterado.
+            {t('Selecione um veículo cadastrado na Portaria para cada nota. A placa fica registrada como dado da Triagem; o XML fiscal original não é alterado.')}
           </p>
           <button
             type="button"
@@ -114,7 +118,7 @@ export function TransportNotePlateAssignment({
               className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`}
               aria-hidden="true"
             />
-            Atualizar notas
+            {t('Atualizar notas')}
           </button>
         </div>
 
@@ -123,7 +127,7 @@ export function TransportNotePlateAssignment({
             role="alert"
             className="rounded-lg border border-rose-400/25 bg-rose-950/20 px-3 py-2 text-xs text-rose-200"
           >
-            {error}
+            {t(error)}
           </div>
         )}
         {notice && (
@@ -131,13 +135,13 @@ export function TransportNotePlateAssignment({
             role="status"
             className="rounded-lg border border-emerald-400/25 bg-emerald-950/20 px-3 py-2 text-xs text-emerald-200"
           >
-            {notice}
+            {t(notice)}
           </div>
         )}
 
         {!loading && notes.length === 0 && !error && (
           <p className="rounded-lg bg-[#102A43] px-3 py-4 text-center text-xs text-[#94B8D8]">
-            Não há notas pendentes sem vínculo com tickets.
+            {t('Não há notas pendentes sem vínculo com tickets.')}
           </p>
         )}
 
@@ -160,17 +164,17 @@ export function TransportNotePlateAssignment({
                       NF {note.numeroNota} · {note.clienteOuDestino}
                     </p>
                     <p className="mt-1 truncate text-xs text-[#94B8D8]">
-                      {productNames || 'Aguardando extração dos produtos'}
+                      {productNames || t('Aguardando extração dos produtos')}
                     </p>
                     <p className="mt-1 text-[11px] text-[#7695B3]">
                       {note.placaVeiculo
-                        ? `Placa atual na Triagem: ${note.placaVeiculo}`
-                        : 'A nota ainda não possui placa'}
+                        ? t('Placa atual na Triagem: {plate}', { plate: note.placaVeiculo })
+                        : t('A nota ainda não possui placa')}
                     </p>
                   </div>
 
                   <label className="block">
-                    <span className="sr-only">Veículo da Portaria para NF {note.numeroNota}</span>
+                    <span className="sr-only">{t('Veículo da Portaria para NF {note}', { note: note.numeroNota })}</span>
                     <select
                       value={selectedPlates[note.id] ?? ''}
                       onChange={(event) =>
@@ -182,7 +186,7 @@ export function TransportNotePlateAssignment({
                       disabled={busyNoteId === note.id}
                       className="w-full rounded-lg border border-[#36CFFF]/20 bg-[#102A43] px-3 py-2 text-xs text-[#F4F7FB] outline-none focus:border-[#36CFFF]/60 disabled:opacity-50"
                     >
-                      <option value="">Selecione placa da Portaria</option>
+                      <option value="">{t('Selecione placa da Portaria')}</option>
                       {availableVehicles.map((entry) => (
                         <option key={entry.plate} value={entry.plate}>
                           {entry.plate} · {entry.driverName}
@@ -200,7 +204,7 @@ export function TransportNotePlateAssignment({
                     }
                     className="rounded-lg bg-[#36CFFF] px-3 py-2 text-xs font-semibold text-[#071426] transition-colors hover:bg-[#7AE2FF] disabled:cursor-not-allowed disabled:opacity-45"
                   >
-                    {busyNoteId === note.id ? 'Salvando...' : 'Associar placa'}
+                    {busyNoteId === note.id ? t('Salvando...') : t('Associar placa')}
                   </button>
                 </div>
               );

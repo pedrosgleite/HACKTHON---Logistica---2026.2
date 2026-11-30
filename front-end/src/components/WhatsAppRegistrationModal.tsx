@@ -9,6 +9,7 @@ import type {
   TransportPanelNote,
   WhatsAppCompletePayload,
 } from '../types/logistics.ts';
+import { useLanguage } from '../i18n.tsx';
 
 interface WhatsAppRegistrationModalProps {
   entry: GateEntry | null;
@@ -31,6 +32,7 @@ export function WhatsAppRegistrationModal({
   onClose,
   onSubmit,
 }: WhatsAppRegistrationModalProps) {
+  const { t, language } = useLanguage();
   const [driverName, setDriverName] = useState('');
   const [driverDocument, setDriverDocument] = useState('');
   const [productName, setProductName] = useState('');
@@ -124,11 +126,11 @@ export function WhatsAppRegistrationModal({
                 id="wa-modal-title"
                 className="font-display text-lg font-semibold text-[#F4F7FB]"
               >
-                Auto-Cadastro do Condutor via WhatsApp
+                {t('Auto-Cadastro do Condutor via WhatsApp')}
               </h2>
               <p className="mt-0.5 text-xs text-[#94B8D8]">
                 <span className="font-mono text-[#36CFFF]">{entry.vehiclePlate}</span> ·{' '}
-                <span>{entry.driverPhone}</span> · Protocolo{' '}
+                <span>{entry.driverPhone}</span> · {t('Protocolo')}{' '}
                 <span className="font-mono">{entry.protocol}</span>
               </p>
             </div>
@@ -136,7 +138,7 @@ export function WhatsAppRegistrationModal({
           <button
             type="button"
             onClick={onClose}
-            aria-label="Fechar janela de cadastro WhatsApp"
+            aria-label={t('Fechar janela de cadastro WhatsApp')}
             className="rounded-lg border border-[#36CFFF]/20 bg-[#071426] p-2 text-[#94B8D8] hover:text-[#F4F7FB]"
           >
             <X className="h-4 w-4" aria-hidden="true" />
@@ -146,7 +148,7 @@ export function WhatsAppRegistrationModal({
         {/* WhatsApp Message Preview Thread */}
         <div className="mt-4 rounded-xl border border-emerald-500/20 bg-[#071426] p-4">
           <div className="mb-2.5 flex items-center justify-between text-[11px] text-[#94B8D8]">
-            <span>Canal Oficial WhatsApp · Portaria ARGOS</span>
+            <span>{t('Canal Oficial WhatsApp · Portaria ARGOS')}</span>
             <span className="font-mono text-emerald-400">{entry.driverPhone}</span>
           </div>
           <div className="space-y-2">
@@ -162,7 +164,7 @@ export function WhatsAppRegistrationModal({
                 <p>{msg.text}</p>
                 <div className="mt-1 flex items-center justify-end gap-1 font-mono text-[10px] text-[#8AA7C2]">
                   <span>
-                    {new Date(msg.timestamp).toLocaleTimeString('pt-BR', {
+                    {new Date(msg.timestamp).toLocaleTimeString(language, {
                       hour: '2-digit',
                       minute: '2-digit',
                     })}
@@ -176,17 +178,16 @@ export function WhatsAppRegistrationModal({
 
         <div className="mt-4 space-y-2">
           <span className="text-xs text-[#94B8D8]">
-            Selecione uma nota ativa da Triagem para associar a este condutor:
+            {t('Selecione uma nota ativa da Triagem para associar a este condutor:')}
           </span>
           <p className="text-[11px] text-[#7898B4]">
-            Notas já associadas à placa aparecem primeiro. Você também pode associar a mesma
-            nota a outros condutores.
+            {t('Notas já associadas à placa aparecem primeiro. Você também pode associar a mesma nota a outros condutores.')}
           </p>
           {triageNotesLoading ? (
-            <p className="text-xs text-[#94B8D8]">Carregando notas da Triagem...</p>
+            <p className="text-xs text-[#94B8D8]">{t('Carregando notas da Triagem...')}</p>
           ) : triageNotesError ? (
             <p role="alert" className="text-xs text-amber-300">
-              {triageNotesError}
+              {t(triageNotesError)}
             </p>
           ) : triageNotes.length > 0 ? (
             <div className="flex flex-wrap gap-2">
@@ -196,8 +197,8 @@ export function WhatsAppRegistrationModal({
                   .find(Boolean);
                 const selected = triageNoteId === note.id;
                 const notePlate = note.placaVeiculo
-                  ? `Placa: ${note.placaVeiculo}`
-                  : 'Sem placa associada';
+                  ? t('Placa: {plate}', { plate: note.placaVeiculo })
+                  : t('Sem placa associada');
                 return (
                   <button
                     key={note.id}
@@ -219,11 +220,11 @@ export function WhatsAppRegistrationModal({
             </div>
           ) : (
             <p className="text-xs text-amber-300">
-              Nenhuma nota ativa da Triagem está disponível para associar a este condutor.
+              {t('Nenhuma nota ativa da Triagem está disponível para associar a este condutor.')}
             </p>
           )}
           {fieldErrors.triageNoteId && (
-            <p className="text-xs text-amber-300">{fieldErrors.triageNoteId}</p>
+            <p className="text-xs text-amber-300">{t(fieldErrors.triageNoteId)}</p>
           )}
         </div>
 
@@ -232,7 +233,7 @@ export function WhatsAppRegistrationModal({
             role="alert"
             className="mt-4 rounded-xl border border-amber-400/35 bg-[#071426] px-4 py-3 text-xs text-amber-300"
           >
-            {serverError}
+            {t(serverError)}
           </div>
         )}
 
@@ -240,7 +241,7 @@ export function WhatsAppRegistrationModal({
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
               <label htmlFor="wa-driver" className="mb-1 block text-xs font-medium text-[#CFE0F0]">
-                Nome do Condutor *
+                {t('Nome do Condutor')} *
               </label>
               <input
                 id="wa-driver"
@@ -250,24 +251,24 @@ export function WhatsAppRegistrationModal({
                 className="w-full rounded-xl border border-[#36CFFF]/20 bg-[#071426] px-3.5 py-2 text-sm text-[#F4F7FB] focus:border-[#36CFFF] focus:outline-none"
               />
               {fieldErrors.driverName && (
-                <p className="mt-1 text-xs text-amber-300">{fieldErrors.driverName}</p>
+                <p className="mt-1 text-xs text-amber-300">{t(fieldErrors.driverName)}</p>
               )}
             </div>
 
             <div>
               <label htmlFor="wa-doc" className="mb-1 block text-xs font-medium text-[#CFE0F0]">
-                CNH / Documento *
+                {t('CNH / Documento')} *
               </label>
               <input
                 id="wa-doc"
                 type="text"
                 value={driverDocument}
                 onChange={(e) => setDriverDocument(e.target.value)}
-                placeholder="CNH 05819283741"
+                placeholder={t('CNH 05819283741')}
                 className="w-full rounded-xl border border-[#36CFFF]/20 bg-[#071426] px-3.5 py-2 font-mono text-sm text-[#F4F7FB] focus:border-[#36CFFF] focus:outline-none"
               />
               {fieldErrors.driverDocument && (
-                <p className="mt-1 text-xs text-amber-300">{fieldErrors.driverDocument}</p>
+                <p className="mt-1 text-xs text-amber-300">{t(fieldErrors.driverDocument)}</p>
               )}
             </div>
           </div>
@@ -275,24 +276,24 @@ export function WhatsAppRegistrationModal({
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
               <label htmlFor="wa-product" className="mb-1 block text-xs font-medium text-[#CFE0F0]">
-                Produto Hortigranjeiro *
+                {t('Produto Hortigranjeiro')} *
               </label>
               <input
                 id="wa-product"
                 type="text"
                 value={productName}
                 onChange={(e) => setProductName(e.target.value)}
-                placeholder="Ex.: Morango Orgânico de Atibaia"
+                placeholder={t('Ex.: Morango Orgânico de Atibaia')}
                 className="w-full rounded-xl border border-[#36CFFF]/20 bg-[#071426] px-3.5 py-2 text-sm text-[#F4F7FB] placeholder:text-[#5F7E9B] focus:border-[#36CFFF] focus:outline-none"
               />
               {fieldErrors.productName && (
-                <p className="mt-1 text-xs text-amber-300">{fieldErrors.productName}</p>
+                <p className="mt-1 text-xs text-amber-300">{t(fieldErrors.productName)}</p>
               )}
             </div>
 
             <div>
               <label htmlFor="wa-cat" className="mb-1 block text-xs font-medium text-[#CFE0F0]">
-                Categoria *
+                {t('Categoria')} *
               </label>
               <select
                 id="wa-cat"
@@ -307,7 +308,7 @@ export function WhatsAppRegistrationModal({
               >
                 {CARGO_CATEGORIES.map((c) => (
                   <option key={c.value} value={c.value}>
-                    {c.label}
+                    {t(c.label)}
                   </option>
                 ))}
               </select>
@@ -317,24 +318,24 @@ export function WhatsAppRegistrationModal({
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
               <label htmlFor="wa-origin" className="mb-1 block text-xs font-medium text-[#CFE0F0]">
-                Origem da Carga *
+                {t('Origem da Carga')} *
               </label>
               <input
                 id="wa-origin"
                 type="text"
                 value={origin}
                 onChange={(e) => setOrigin(e.target.value)}
-                placeholder="Ex.: Atibaia (SP)"
+                placeholder={t('Ex.: Atibaia (SP)')}
                 className="w-full rounded-xl border border-[#36CFFF]/20 bg-[#071426] px-3.5 py-2 text-sm text-[#F4F7FB] placeholder:text-[#5F7E9B] focus:border-[#36CFFF] focus:outline-none"
               />
               {fieldErrors.origin && (
-                <p className="mt-1 text-xs text-amber-300">{fieldErrors.origin}</p>
+                <p className="mt-1 text-xs text-amber-300">{t(fieldErrors.origin)}</p>
               )}
             </div>
 
             <div>
               <label htmlFor="wa-dest" className="mb-1 block text-xs font-medium text-[#CFE0F0]">
-                Destino / Operação *
+                {t('Destino / Operação')} *
               </label>
               <input
                 id="wa-dest"
@@ -344,7 +345,7 @@ export function WhatsAppRegistrationModal({
                 className="w-full rounded-xl border border-[#36CFFF]/20 bg-[#071426] px-3.5 py-2 text-sm text-[#F4F7FB] focus:border-[#36CFFF] focus:outline-none"
               />
               {fieldErrors.destination && (
-                <p className="mt-1 text-xs text-amber-300">{fieldErrors.destination}</p>
+                <p className="mt-1 text-xs text-amber-300">{t(fieldErrors.destination)}</p>
               )}
             </div>
           </div>
@@ -352,7 +353,7 @@ export function WhatsAppRegistrationModal({
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
             <div>
               <label htmlFor="wa-weight" className="mb-1 block text-xs font-medium text-[#CFE0F0]">
-                Peso Estimado (kg) *
+                {t('Peso Estimado (kg)')} *
               </label>
               <input
                 id="wa-weight"
@@ -364,13 +365,13 @@ export function WhatsAppRegistrationModal({
                 className="w-full rounded-xl border border-[#36CFFF]/20 bg-[#071426] px-3.5 py-2 font-mono text-sm tabular-nums text-[#F4F7FB] focus:border-[#36CFFF] focus:outline-none"
               />
               {fieldErrors.estimatedWeightKg && (
-                <p className="mt-1 text-xs text-amber-300">{fieldErrors.estimatedWeightKg}</p>
+                <p className="mt-1 text-xs text-amber-300">{t(fieldErrors.estimatedWeightKg)}</p>
               )}
             </div>
 
             <div>
               <label htmlFor="wa-temp" className="mb-1 block text-xs font-medium text-[#CFE0F0]">
-                Temperatura do Baú (°C) *
+                {t('Temperatura do Baú (°C)')} *
               </label>
               <input
                 id="wa-temp"
@@ -383,13 +384,13 @@ export function WhatsAppRegistrationModal({
                 className="w-full rounded-xl border border-[#36CFFF]/20 bg-[#071426] px-3.5 py-2 font-mono text-sm tabular-nums text-[#F4F7FB] focus:border-[#36CFFF] focus:outline-none"
               />
               {fieldErrors.targetTempC && (
-                <p className="mt-1 text-xs text-amber-300">{fieldErrors.targetTempC}</p>
+                <p className="mt-1 text-xs text-amber-300">{t(fieldErrors.targetTempC)}</p>
               )}
             </div>
 
             <div>
               <label htmlFor="wa-priority" className="mb-1 block text-xs font-medium text-[#CFE0F0]">
-                Prioridade Perecível *
+                {t('Prioridade Perecível')} *
               </label>
               <select
                 id="wa-priority"
@@ -399,7 +400,7 @@ export function WhatsAppRegistrationModal({
               >
                 {(['normal', 'alta', 'urgente'] as TicketPriority[]).map((p) => (
                   <option key={p} value={p}>
-                    {PRIORITY_LABELS[p]}
+                    {t(PRIORITY_LABELS[p])}
                   </option>
                 ))}
               </select>
@@ -412,7 +413,7 @@ export function WhatsAppRegistrationModal({
               onClick={onClose}
               className="rounded-xl border border-[#36CFFF]/20 bg-[#071426] px-4 py-2 text-xs font-medium text-[#CFE0F0] hover:text-[#F4F7FB]"
             >
-              Cancelar
+              {t('Cancelar')}
             </button>
             <button
               type="submit"
@@ -421,7 +422,7 @@ export function WhatsAppRegistrationModal({
             >
               <Send className="h-3.5 w-3.5" aria-hidden="true" />
               <span>
-                {submitting ? 'Confirmando...' : 'Concluir Cadastro e Entrar na Fila'}
+                {submitting ? t('Confirmando...') : t('Concluir Cadastro e Entrar na Fila')}
               </span>
             </button>
           </div>
