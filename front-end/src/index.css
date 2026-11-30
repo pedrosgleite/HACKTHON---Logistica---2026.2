@@ -58,6 +58,78 @@
   background: rgba(54, 207, 255, 0.42);
 }
 
+.argos-language-transition {
+  position: fixed;
+  z-index: 100;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: rgba(3, 10, 20, 0.78);
+  animation: argos-language-fade 1250ms ease-out forwards;
+}
+
+.argos-language-rain {
+  position: absolute;
+  top: -2rem;
+  color: #36cfff;
+  font-family: var(--font-mono);
+  font-size: clamp(0.75rem, 1.5vw, 1.25rem);
+  opacity: 0;
+  text-shadow: 0 0 10px rgba(54, 207, 255, 0.8);
+  animation: argos-language-fall 1250ms linear forwards;
+  will-change: transform, opacity;
+}
+
+.argos-language-scramble {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  color: #f4f7fb;
+  font-family: var(--font-mono);
+  font-size: clamp(0.8rem, 2vw, 1.25rem);
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-align: center;
+  text-shadow: 0 0 18px rgba(54, 207, 255, 0.85);
+  transform: translate(-50%, -50%);
+}
+
+@keyframes argos-language-fall {
+  0% {
+    opacity: 0;
+    transform: translateY(-5vh);
+  }
+  12% {
+    opacity: 0.82;
+  }
+  82% {
+    opacity: 0.55;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(110vh);
+  }
+}
+
+@keyframes argos-language-fade {
+  0% {
+    opacity: 1;
+  }
+  68% {
+    opacity: 0.72;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .argos-language-transition,
+  .argos-language-rain {
+    animation-duration: 1ms;
+  }
+}
+
 /* Leaflet GPS Map dark architectural theme overrides */
 .argos-leaflet-map.leaflet-container {
   background-color: #071426;

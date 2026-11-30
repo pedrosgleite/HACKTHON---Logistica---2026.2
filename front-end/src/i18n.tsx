@@ -1,4 +1,11 @@
-import { createContext, useContext, useEffect, useMemo, useState } from 'react';
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+} from 'react';
 import type { ReactNode } from 'react';
 
 export type Language = 'pt-BR' | 'en' | 'es';
@@ -1105,16 +1112,27 @@ interface LanguageContextValue {
 
 const LanguageContext = createContext<LanguageContextValue | null>(null);
 const STORAGE_KEY = 'argos-language';
+const SCRAMBLE_CHARACTERS = '!<>-_\\/[]{}—=+*^?#ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
 
 function isLanguage(value: string | null): value is Language {
   return value === 'pt-BR' || value === 'en' || value === 'es';
 }
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [language, setLanguage] = useState<Language>(() => {
+  const [language, setLanguageState] = useState<Language>(() => {
     const stored = window.localStorage.getItem(STORAGE_KEY);
     return isLanguage(stored) ? stored : 'pt-BR';
   });
+  const [transitionId, setTransitionId] = useState(0);
+
+  const setLanguage = useCallback(
+    (nextLanguage: Language) => {
+      if (nextLanguage === language) return;
+      setLanguageState(nextLanguage);
+      setTransitionId((current) => current + 1);
+    },
+    [language],
+  );
 
   useEffect(() => {
     window.localStorage.setItem(STORAGE_KEY, language);
@@ -1138,11 +1156,111 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
         return translated;
       },
     }),
-    [language],
+    [language, setLanguage],
   );
 
   return (
-    <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>
+    <LanguageContext.Provider value={value}>
+      {children}
+      <LanguageTransition
+        transitionId={transitionId}
+        label={`${value.t('Idioma do site')} · ${value.t(
+          language === 'pt-BR'
+            ? 'Português'
+            : language === 'en'
+              ? 'Inglês'
+              : 'Espanhol',
+        )}`}
+      />
+    </LanguageContext.Provider>
+  );
+}
+
+function LanguageTransition({
+  transitionId,
+  label,
+}: {
+  transitionId: number;
+  label: string;
+}) {
+  const [visible, setVisible] = useState(false);
+  const [scrambledLabel, setScrambledLabel] = useState(label);
+  const rain = useMemo(
+    () =>
+      Array.from({ length: 72 }, (_, index) => ({
+        id: index,
+        char: SCRAMBLE_CHARACTERS[
+          Math.floor(Math.random() * SCRAMBLE_CHARACTERS.length)
+        ],
+        left: `${Math.random() * 100}%`,
+        delay: `${Math.random() * 220}ms`,
+        duration: `${900 + Math.random() * 400}ms`,
+      })),
+    [transitionId],
+  );
+
+  useEffect(() => {
+    if (!transitionId) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setVisible(false);
+      return;
+    }
+
+    setVisible(true);
+    const timeoutId = window.setTimeout(() => setVisible(false), 1250);
+    return () => window.clearTimeout(timeoutId);
+  }, [transitionId]);
+
+  useEffect(() => {
+    if (!transitionId || !visible) {
+      setScrambledLabel(label);
+      return;
+    }
+
+    let frame = 0;
+    let frameRequest = 0;
+    const totalFrames = 28;
+    const scramble = () => {
+      frame += 1;
+      const progress = frame / totalFrames;
+      setScrambledLabel(
+        Array.from(label, (char) => {
+          if (char === ' ' || Math.random() < progress) return char;
+          return SCRAMBLE_CHARACTERS[
+            Math.floor(Math.random() * SCRAMBLE_CHARACTERS.length)
+          ];
+        }).join(''),
+      );
+      if (frame < totalFrames) {
+        frameRequest = window.requestAnimationFrame(scramble);
+      } else {
+        setScrambledLabel(label);
+      }
+    };
+
+    frameRequest = window.requestAnimationFrame(scramble);
+    return () => window.cancelAnimationFrame(frameRequest);
+  }, [label, transitionId, visible]);
+
+  if (!visible) return null;
+
+  return (
+    <div className="argos-language-transition" aria-hidden="true">
+      {rain.map((character) => (
+        <span
+          key={`${transitionId}-${character.id}`}
+          className="argos-language-rain"
+          style={{
+            left: character.left,
+            animationDelay: character.delay,
+            animationDuration: character.duration,
+          }}
+        >
+          {character.char}
+        </span>
+      ))}
+      <span className="argos-language-scramble">{scrambledLabel}</span>
+    </div>
   );
 }
 
